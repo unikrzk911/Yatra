@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../models/package_model.dart';
 import '../../services/firestore_service.dart';
 import '../../theme/app_theme.dart';
@@ -129,7 +130,7 @@ class _TravelDatesScreenState extends State<TravelDatesScreen> {
 
   String formatDate(DateTime? date) {
     if (date == null) {
-      return 'Select date';
+      return context.l10n.datesSelect;
     }
 
     return '${date.day}/${date.month}/${date.year}';
@@ -183,12 +184,7 @@ class _TravelDatesScreenState extends State<TravelDatesScreen> {
       // selected during account setup after the first login.
       if (touristType == null || touristType.trim().isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Your tourist type is not set. Please log in again '
-              'to complete your account setup.',
-            ),
-          ),
+          SnackBar(content: Text(context.l10n.datesTouristTypeMissing)),
         );
         return;
       }
@@ -212,9 +208,7 @@ class _TravelDatesScreenState extends State<TravelDatesScreen> {
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Unable to load your profile. Please try again.'),
-        ),
+        SnackBar(content: Text(context.l10n.datesProfileLoadFailed)),
       );
     } finally {
       if (mounted) {
@@ -236,7 +230,7 @@ class _TravelDatesScreenState extends State<TravelDatesScreen> {
     final TextTheme textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Travel Dates')),
+      appBar: AppBar(title: Text(context.l10n.datesTitle)),
       body: SafeArea(
         child: Column(
           children: [
@@ -250,11 +244,11 @@ class _TravelDatesScreenState extends State<TravelDatesScreen> {
                     // HEADER
                     // ==================================================
 
-                    const YatraWizardHeader(
+                    YatraWizardHeader(
                       step: 1,
                       totalSteps: 4,
-                      title: 'When are you travelling?',
-                      subtitle: 'Select your departure and return dates.',
+                      title: context.l10n.datesQuestion,
+                      subtitle: context.l10n.datesHint,
                     ),
 
                     const SizedBox(height: AppSpacing.xxl),
@@ -262,13 +256,16 @@ class _TravelDatesScreenState extends State<TravelDatesScreen> {
                     // ==================================================
                     // DEPARTURE DATE
                     // ==================================================
-                    Text('Departure Date', style: textTheme.titleLarge),
+                    Text(
+                      context.l10n.datesDepartureDate,
+                      style: textTheme.titleLarge,
+                    ),
 
                     const SizedBox(height: AppSpacing.md),
 
                     _DateSelectorCard(
                       icon: Icons.flight_takeoff,
-                      label: 'Departure',
+                      label: context.l10n.datesDeparture,
                       value: formatDate(departureDate),
                       selected: departureDate != null,
                       enabled: true,
@@ -280,13 +277,16 @@ class _TravelDatesScreenState extends State<TravelDatesScreen> {
                     // ==================================================
                     // RETURN DATE
                     // ==================================================
-                    Text('Return Date', style: textTheme.titleLarge),
+                    Text(
+                      context.l10n.datesReturnDate,
+                      style: textTheme.titleLarge,
+                    ),
 
                     const SizedBox(height: AppSpacing.md),
 
                     _DateSelectorCard(
                       icon: Icons.flight_land,
-                      label: 'Return',
+                      label: context.l10n.datesReturn,
                       value: formatDate(returnDate),
                       selected: returnDate != null,
                       enabled: departureDate != null,
@@ -319,9 +319,9 @@ class _TravelDatesScreenState extends State<TravelDatesScreen> {
                               ),
                               const SizedBox(width: AppSpacing.sm),
                               Text(
-                                'Trip Duration: '
-                                '$tripDuration '
-                                '${tripDuration == 1 ? 'day' : 'days'}',
+                                context.l10n.datesTripDuration(
+                                  tripDuration ?? 0,
+                                ),
                                 style: AppType.bodyEmphasis.copyWith(
                                   color: scheme.primary,
                                 ),
@@ -339,7 +339,7 @@ class _TravelDatesScreenState extends State<TravelDatesScreen> {
                         padding: const EdgeInsets.only(top: AppSpacing.md),
                         child: Center(
                           child: Text(
-                            'Now select your return date.',
+                            context.l10n.datesSelectReturn,
                             style: textTheme.bodyMedium?.copyWith(
                               color: scheme.primary,
                             ),
@@ -384,7 +384,7 @@ class _TravelDatesScreenState extends State<TravelDatesScreen> {
         ),
       ),
       child: YatraPrimaryButton(
-        label: _loadingProfile ? 'Loading...' : 'Continue',
+        label: _loadingProfile ? 'Loading...' : context.l10n.commonContinue,
         onPressed: _canContinue && !_loadingProfile
             ? _continueToTravelGroup
             : null,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../models/itinerary_booking.dart';
 import '../../models/travel_route_model.dart';
 import '../../services/preview_mode.dart';
@@ -14,9 +15,8 @@ import 'booking_details_screen.dart';
 /// Shown when the booking could not be written to the backend.
 ///
 /// The raw backend exception is never surfaced to the tourist.
-const String kBookingSubmitFailureMessage =
-    'Could not submit your booking request. Please check your connection and '
-    'try again.';
+String kBookingSubmitFailureMessage(BuildContext context) =>
+    context.l10n.reviewSubmitFailed;
 
 /// Review step shown before an itinerary booking request is submitted.
 ///
@@ -132,7 +132,7 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
 
     if (created == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text(kBookingSubmitFailureMessage)),
+        SnackBar(content: Text(kBookingSubmitFailureMessage(context))),
       );
 
       return;
@@ -146,11 +146,11 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Booking request submitted.'),
+          title: Text(context.l10n.reviewSubmitted),
           content: Text(
-            'Status: ${BookingStatus.pending.label}\n\n'
-            'A travel coordinator will be assigned after the booking is '
-            'reviewed.',
+            context.l10n.reviewSubmittedBody(
+              context.l10n.bookingStatus(BookingStatus.pending),
+            ),
           ),
           actions: [
             FilledButton(
@@ -168,7 +168,7 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
                   ),
                 );
               },
-              child: const Text('View Booking'),
+              child: Text(context.l10n.reviewViewBooking),
             ),
           ],
         );
@@ -181,67 +181,63 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Review Your Trip')),
+      appBar: AppBar(title: Text(context.l10n.reviewTitle)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.screen),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Confirm the details below before submitting your trip '
-                'booking request.',
-                style: textTheme.bodyLarge,
-              ),
+              Text(context.l10n.reviewSubtitle, style: textTheme.bodyLarge),
 
               const SizedBox(height: AppSpacing.xl),
 
-              YatraSectionTitle(title: 'Trip Summary'),
+              YatraSectionTitle(title: context.l10n.bookingTripSummary),
               const SizedBox(height: AppSpacing.md),
               YatraCard(
                 child: Column(
                   children: [
                     YatraInfoRow(
-                      label: 'Destination',
+                      label: context.l10n.commonDestination,
                       value: widget.destination,
                     ),
                     YatraInfoRow(
-                      label: 'Trip Dates',
+                      label: context.l10n.commonTripDates,
                       value:
                           '${_formatDate(widget.startDate)} – '
                           '${_formatDate(widget.endDate)}',
                     ),
                     YatraInfoRow(
-                      label: 'Trip Type',
+                      label: context.l10n.commonTripType,
                       value: widget.route.tripDirectionDescription,
                     ),
                     YatraInfoRow(
-                      label: 'Duration',
-                      value: '${widget.duration} days',
+                      label: context.l10n.commonDuration,
+                      value: context.l10n.commonDays(widget.duration),
                     ),
                     YatraInfoRow(
-                      label: 'Traveler Count',
+                      label: context.l10n.reviewTravelerCount,
                       value: '${widget.groupSize}',
                     ),
                     YatraInfoRow(
-                      label: 'Adults',
+                      label: context.l10n.commonAdults,
                       value: '${widget.adultCount}',
                     ),
                     YatraInfoRow(
-                      label: 'Children',
+                      label: context.l10n.commonChildren,
                       value: '${widget.childCount}',
                     ),
                     YatraInfoRow(
-                      label: 'Tourist Type',
-                      value: widget.touristType,
+                      label: context.l10n.commonTouristType,
+                      value: context.l10n.touristType(widget.touristType),
                     ),
                     YatraInfoRow(
-                      label: 'Travel Type',
-                      value: widget.travelType,
+                      label: context.l10n.commonTravelType,
+                      value: context.l10n.travelType(widget.travelType),
                     ),
                     if (widget.packageTitle != null)
                       YatraInfoRow(
-                        label: 'Package',
+                        label: context.l10n.commonPackage,
                         value: widget.packageTitle!,
                       ),
                   ],
@@ -250,17 +246,23 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
 
               const SizedBox(height: AppSpacing.xl),
 
-              YatraSectionTitle(title: 'Trip Route'),
+              YatraSectionTitle(title: context.l10n.commonTripRoute),
               const SizedBox(height: AppSpacing.md),
               YatraCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _routeLine('Going', widget.route.routeDescription),
+                    _routeLine(
+                      context.l10n.commonGoing,
+                      widget.route.routeDescription,
+                    ),
                     if (widget.route.isRoundTrip &&
                         widget.route.returnSegments.isNotEmpty) ...[
                       const SizedBox(height: AppSpacing.sm),
-                      _routeLine('Coming Back', _returnRouteDescription()),
+                      _routeLine(
+                        context.l10n.commonComingBack,
+                        _returnRouteDescription(),
+                      ),
                     ],
                   ],
                 ),
@@ -268,37 +270,33 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
 
               const SizedBox(height: AppSpacing.xl),
 
-              YatraSectionTitle(title: 'Estimated Trip Cost'),
+              YatraSectionTitle(title: context.l10n.commonEstimatedCost),
               const SizedBox(height: AppSpacing.sm),
-              Text(
-                'This is an estimate based on the trip you planned. No '
-                'payment is taken when you submit a booking request.',
-                style: textTheme.bodySmall,
-              ),
+              Text(context.l10n.reviewEstimateNote, style: textTheme.bodySmall),
               const SizedBox(height: AppSpacing.md),
               YatraCard(
                 child: Column(
                   children: [
                     YatraInfoRow(
-                      label: 'Transport',
+                      label: context.l10n.commonTransport,
                       value: _currency(widget.estimate.transport),
                     ),
                     YatraInfoRow(
-                      label: 'Stay',
+                      label: context.l10n.commonStay,
                       value: _currency(widget.estimate.stay),
                     ),
                     YatraInfoRow(
-                      label: 'Activities',
+                      label: context.l10n.commonActivities,
                       value: _currency(widget.estimate.activity),
                     ),
                     if (widget.estimate.packagePrice > 0)
                       YatraInfoRow(
-                        label: 'Package',
+                        label: context.l10n.commonPackage,
                         value: _currency(widget.estimate.packagePrice),
                       ),
                     const Divider(height: AppSpacing.xl),
                     YatraInfoRow(
-                      label: 'Estimated Trip Cost',
+                      label: context.l10n.commonEstimatedCost,
                       value: _currency(widget.estimate.total),
                       emphasized: true,
                     ),
@@ -308,7 +306,7 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
 
               const SizedBox(height: AppSpacing.xl),
 
-              YatraSectionTitle(title: 'Selected Itinerary'),
+              YatraSectionTitle(title: context.l10n.reviewSelectedItinerary),
               const SizedBox(height: AppSpacing.md),
               YatraCard(
                 child: Column(
@@ -318,7 +316,10 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                         child: Text(
-                          'Day ${day.day} — ${_daySummary(day)}',
+                          context.l10n.bookingDaySummary(
+                            day.day,
+                            _daySummary(day),
+                          ),
                           style: textTheme.bodyMedium,
                         ),
                       ),
@@ -329,7 +330,7 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
               const SizedBox(height: AppSpacing.xxl),
 
               YatraPrimaryButton(
-                label: 'Submit Booking Request',
+                label: context.l10n.reviewSubmit,
                 icon: Icons.event_available_outlined,
                 loading: _submitting,
                 onPressed: _submit,
@@ -352,7 +353,7 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
   }
 
   String _daySummary(DayPlan day) {
-    if (day.items.isEmpty) return 'Rest / free time';
+    if (day.items.isEmpty) return context.l10n.commonRestDay;
 
     return day.items.map((item) => item.title).take(2).join(' • ');
   }

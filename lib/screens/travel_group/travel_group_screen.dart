@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../models/package_model.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/yatra_components.dart';
@@ -72,7 +73,7 @@ class _TravelGroupScreenState extends State<TravelGroupScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Travel Group')),
+      appBar: AppBar(title: Text(context.l10n.groupTitle)),
       body: SafeArea(
         child: Column(
           children: [
@@ -82,11 +83,11 @@ class _TravelGroupScreenState extends State<TravelGroupScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const YatraWizardHeader(
+                    YatraWizardHeader(
                       step: 2,
                       totalSteps: 4,
-                      title: 'How are you travelling?',
-                      subtitle: 'Tell us who you are travelling with.',
+                      title: context.l10n.groupQuestion,
+                      subtitle: context.l10n.groupHint,
                     ),
                     const SizedBox(height: AppSpacing.xxl),
 
@@ -94,12 +95,15 @@ class _TravelGroupScreenState extends State<TravelGroupScreen> {
                       selected: selectedTravelType == 'Solo',
                       leadingIcon: Icons.person,
                       onTap: () => selectTravelType('Solo'),
-                      child: const Column(
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Solo', style: AppType.bodyEmphasis),
+                          Text(
+                            context.l10n.travelTypeSolo,
+                            style: AppType.bodyEmphasis,
+                          ),
                           SizedBox(height: AppSpacing.xs),
-                          Text('I am travelling alone', style: AppType.body),
+                          Text(context.l10n.groupSoloHint, style: AppType.body),
                         ],
                       ),
                     ),
@@ -109,13 +113,16 @@ class _TravelGroupScreenState extends State<TravelGroupScreen> {
                       selected: selectedTravelType == 'Group',
                       leadingIcon: Icons.groups,
                       onTap: () => selectTravelType('Group'),
-                      child: const Column(
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Group', style: AppType.bodyEmphasis),
+                          Text(
+                            context.l10n.travelTypeGroup,
+                            style: AppType.bodyEmphasis,
+                          ),
                           SizedBox(height: AppSpacing.xs),
                           Text(
-                            'I am travelling with others',
+                            context.l10n.groupGroupHint,
                             style: AppType.body,
                           ),
                         ],
@@ -124,11 +131,11 @@ class _TravelGroupScreenState extends State<TravelGroupScreen> {
 
                     if (selectedTravelType == 'Group') ...[
                       const SizedBox(height: AppSpacing.xxl),
-                      Text('Who is travelling?', style: textTheme.titleMedium),
+                      Text(context.l10n.groupWho, style: textTheme.titleMedium),
                       const SizedBox(height: AppSpacing.md),
                       _TravellerCounter(
-                        label: 'Adults',
-                        subtitle: '18 years and above',
+                        label: context.l10n.commonAdults,
+                        subtitle: context.l10n.groupAdultsHint,
                         value: adultCount,
                         onRemove: adultCount > 1
                             ? () => setState(() => adultCount--)
@@ -139,8 +146,8 @@ class _TravelGroupScreenState extends State<TravelGroupScreen> {
                       ),
                       const SizedBox(height: AppSpacing.md),
                       _TravellerCounter(
-                        label: 'Children',
-                        subtitle: 'Under 18 years',
+                        label: context.l10n.commonChildren,
+                        subtitle: context.l10n.groupChildrenHint,
                         value: childCount,
                         onRemove: childCount > 0
                             ? () => setState(() => childCount--)
@@ -172,7 +179,7 @@ class _TravelGroupScreenState extends State<TravelGroupScreen> {
                 ),
               ),
               child: YatraPrimaryButton(
-                label: 'Continue',
+                label: context.l10n.commonContinue,
                 onPressed: selectedTravelType == null
                     ? null
                     : continueToAgeScreen,

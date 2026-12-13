@@ -298,11 +298,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     ),
                     YatraInfoRow(
                       label: context.l10n.commonTouristType,
-                      value: booking.touristType,
+                      value: context.l10n.touristType(booking.touristType),
                     ),
                     YatraInfoRow(
                       label: context.l10n.commonTravelType,
-                      value: booking.travelType,
+                      value: context.l10n.travelType(booking.travelType),
                     ),
                     YatraInfoRow(
                       label: context.l10n.commonTravelersLabel,

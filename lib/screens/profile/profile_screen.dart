@@ -486,7 +486,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   YatraInfoRow(
                     label: context.l10n.commonTouristType,
-                    value: touristType ?? context.l10n.profileNotSetYet,
+                    value: touristType == null
+                        ? context.l10n.profileNotSetYet
+                        : context.l10n.touristType(touristType),
                     emphasized:
                         touristType != null && touristType.trim().isNotEmpty,
                   ),

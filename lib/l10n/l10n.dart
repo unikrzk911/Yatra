@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../models/itinerary_booking.dart';
 import 'app_localizations.dart';
 
 export 'app_localizations.dart';
@@ -14,4 +15,27 @@ Locale localeForLanguage(String? language) =>
 extension AppLocalizationsContext on BuildContext {
   /// Translated strings for the current locale: `context.l10n.someKey`.
   AppLocalizations get l10n => AppLocalizations.of(this);
+}
+
+/// Translated labels for values that are stored in English (Firestore,
+/// navigation arguments). The stored value itself never changes.
+extension StoredValueLabels on AppLocalizations {
+  String touristType(String value) => switch (value) {
+    'Domestic Tourist' => touristTypeDomestic,
+    'International Tourist' => touristTypeInternational,
+    _ => value,
+  };
+
+  String travelType(String value) => switch (value) {
+    'Solo' => travelTypeSolo,
+    'Group' => travelTypeGroup,
+    _ => value,
+  };
+
+  String bookingStatus(BookingStatus status) => switch (status) {
+    BookingStatus.pending => bookingStatusPending,
+    BookingStatus.confirmed => bookingStatusConfirmed,
+    BookingStatus.cancelled => bookingStatusCancelled,
+    BookingStatus.completed => bookingStatusCompleted,
+  };
 }

@@ -699,4 +699,299 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get commonLocalExplorationNote =>
       'Local exploration: use the transportation you selected in the Route Builder.';
+
+  @override
+  String get bookingStatusPending => 'Pending';
+
+  @override
+  String get bookingStatusConfirmed => 'Confirmed';
+
+  @override
+  String get bookingStatusCancelled => 'Cancelled';
+
+  @override
+  String get bookingStatusCompleted => 'Completed';
+
+  @override
+  String get reviewSubmitFailed =>
+      'Could not submit your booking request. Please check your connection and try again.';
+
+  @override
+  String get reviewSubmitted => 'Booking request submitted.';
+
+  @override
+  String reviewSubmittedBody(String status) {
+    return 'Status: $status\n\nA travel coordinator will be assigned after the booking is reviewed.';
+  }
+
+  @override
+  String get reviewViewBooking => 'View Booking';
+
+  @override
+  String get reviewTitle => 'Review Your Trip';
+
+  @override
+  String get reviewSubtitle =>
+      'Confirm the details below before submitting your trip booking request.';
+
+  @override
+  String get reviewTravelerCount => 'Traveler Count';
+
+  @override
+  String get reviewEstimateNote =>
+      'This is an estimate based on the trip you planned. No payment is taken when you submit a booking request.';
+
+  @override
+  String get commonTransport => 'Transport';
+
+  @override
+  String get commonStay => 'Stay';
+
+  @override
+  String get commonActivities => 'Activities';
+
+  @override
+  String get reviewSelectedItinerary => 'Selected Itinerary';
+
+  @override
+  String get reviewSubmit => 'Submit Booking Request';
+
+  @override
+  String get commonRestDay => 'Rest / free time';
+
+  @override
+  String get datesSelect => 'Select date';
+
+  @override
+  String get datesTouristTypeMissing =>
+      'Your tourist type is not set. Please log in again to complete your account setup.';
+
+  @override
+  String get datesProfileLoadFailed =>
+      'Unable to load your profile. Please try again.';
+
+  @override
+  String get datesTitle => 'Travel Dates';
+
+  @override
+  String get datesQuestion => 'When are you travelling?';
+
+  @override
+  String get datesHint => 'Select your departure and return dates.';
+
+  @override
+  String get datesDepartureDate => 'Departure Date';
+
+  @override
+  String get datesDeparture => 'Departure';
+
+  @override
+  String get datesReturnDate => 'Return Date';
+
+  @override
+  String get datesReturn => 'Return';
+
+  @override
+  String datesTripDuration(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return 'Trip Duration: $_temp0';
+  }
+
+  @override
+  String get datesSelectReturn => 'Now select your return date.';
+
+  @override
+  String get groupTitle => 'Travel Group';
+
+  @override
+  String get groupQuestion => 'How are you travelling?';
+
+  @override
+  String get groupHint => 'Tell us who you are travelling with.';
+
+  @override
+  String get travelTypeSolo => 'Solo';
+
+  @override
+  String get groupSoloHint => 'I am travelling alone';
+
+  @override
+  String get travelTypeGroup => 'Group';
+
+  @override
+  String get groupGroupHint => 'I am travelling with others';
+
+  @override
+  String get groupWho => 'Who is travelling?';
+
+  @override
+  String get groupAdultsHint => '18 years and above';
+
+  @override
+  String get groupChildrenHint => 'Under 18 years';
+
+  @override
+  String get ageUnder18 => 'Under 18';
+
+  @override
+  String get ageTitle => 'Traveller Ages';
+
+  @override
+  String get ageQuestionSolo => 'How old are you?';
+
+  @override
+  String get ageQuestionGroup => 'How old are the travellers?';
+
+  @override
+  String get ageHintSolo =>
+      'Your age helps Yatra suggest a suitable travel pace and experience.';
+
+  @override
+  String get ageHintGroup =>
+      'The ages of all travellers help Yatra calculate a suitable travel pace and duration for the whole group.';
+
+  @override
+  String get ageYourAge => 'Your Age';
+
+  @override
+  String ageAdultN(int n) {
+    return 'Adult $n';
+  }
+
+  @override
+  String ageChildN(int n) {
+    return 'Child $n';
+  }
+
+  @override
+  String get ageEnterAdult => 'Enter adult age';
+
+  @override
+  String get ageEnterChild => 'Enter child age';
+
+  @override
+  String get ageAdultInvalid => 'Adults must be 18 or older';
+
+  @override
+  String get ageChildInvalid => 'Children must be aged 1–17';
+
+  @override
+  String ageGroup(String group) {
+    return 'Age group: $group';
+  }
+
+  @override
+  String get touristTypeAsQuestion => 'Who are you travelling as?';
+
+  @override
+  String get touristTypeAsHint =>
+      'Choose the option that best describes your trip.';
+
+  @override
+  String get touristTypeDomesticLong =>
+      'I am travelling within Nepal as a domestic tourist.';
+
+  @override
+  String get budgetNotProvided => 'Not provided';
+
+  @override
+  String budgetYears(int age) {
+    return '$age years';
+  }
+
+  @override
+  String get budgetTitle => 'Travel Budget';
+
+  @override
+  String get budgetQuestion => 'What is your travel budget?';
+
+  @override
+  String get budgetHint =>
+      'Enter the total amount you are comfortable spending on this trip.';
+
+  @override
+  String get budgetCurrency => 'Currency';
+
+  @override
+  String get budgetCurrencyNpr => 'NPR - Nepalese Rupee';
+
+  @override
+  String get budgetCurrencyUsd => 'USD - US Dollar';
+
+  @override
+  String get budgetCurrencyInr => 'INR - Indian Rupee';
+
+  @override
+  String get budgetCurrencyEur => 'EUR - Euro';
+
+  @override
+  String get budgetCurrencyGbp => 'GBP - British Pound';
+
+  @override
+  String get budgetDomesticNpr => 'Domestic tourists plan and pay in NPR.';
+
+  @override
+  String get budgetTotal => 'Total Budget';
+
+  @override
+  String get budgetEnterTotal => 'Enter your total budget';
+
+  @override
+  String get budgetInvalid => 'Enter a valid budget amount';
+
+  @override
+  String get budgetTripProfile => 'Trip Profile';
+
+  @override
+  String get budgetTouristType => 'Tourist type';
+
+  @override
+  String get budgetAge => 'Age';
+
+  @override
+  String get budgetTravellerAges => 'Traveller ages';
+
+  @override
+  String get budgetTravelType => 'Travel type';
+
+  @override
+  String get budgetTravellers => 'Travellers';
+
+  @override
+  String budgetPackageEstimate(String title, String total, String price) {
+    return 'Estimated total for $title: $total (package NPR $price + transport + activities).';
+  }
+
+  @override
+  String get destTitle => 'Choose Destination';
+
+  @override
+  String get destHeading => 'Choose Your Destination';
+
+  @override
+  String get destHint =>
+      'Where would you like to journey in Nepal? Pick a destination and we\'ll tailor the rest of your trip around it.';
+
+  @override
+  String get destPopular => 'Popular Destinations';
+
+  @override
+  String get destTapHint => 'Tap a destination to select it.';
+
+  @override
+  String get destNone => 'No destinations available yet.';
+
+  @override
+  String destEstimate(String total) {
+    return 'Estimated total for this trip: $total.';
+  }
+
+  @override
+  String get destIncreaseBudget =>
+      'Increase the budget above or choose a shorter trip.';
 }

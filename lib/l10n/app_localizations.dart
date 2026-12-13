@@ -1312,6 +1312,528 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Local exploration: use the transportation you selected in the Route Builder.'**
   String get commonLocalExplorationNote;
+
+  /// No description provided for @bookingStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get bookingStatusPending;
+
+  /// No description provided for @bookingStatusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get bookingStatusConfirmed;
+
+  /// No description provided for @bookingStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get bookingStatusCancelled;
+
+  /// No description provided for @bookingStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get bookingStatusCompleted;
+
+  /// No description provided for @reviewSubmitFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not submit your booking request. Please check your connection and try again.'**
+  String get reviewSubmitFailed;
+
+  /// No description provided for @reviewSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking request submitted.'**
+  String get reviewSubmitted;
+
+  /// No description provided for @reviewSubmittedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Status: {status}\n\nA travel coordinator will be assigned after the booking is reviewed.'**
+  String reviewSubmittedBody(String status);
+
+  /// No description provided for @reviewViewBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'View Booking'**
+  String get reviewViewBooking;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Your Trip'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the details below before submitting your trip booking request.'**
+  String get reviewSubtitle;
+
+  /// No description provided for @reviewTravelerCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler Count'**
+  String get reviewTravelerCount;
+
+  /// No description provided for @reviewEstimateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an estimate based on the trip you planned. No payment is taken when you submit a booking request.'**
+  String get reviewEstimateNote;
+
+  /// No description provided for @commonTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get commonTransport;
+
+  /// No description provided for @commonStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get commonStay;
+
+  /// No description provided for @commonActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get commonActivities;
+
+  /// No description provided for @reviewSelectedItinerary.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected Itinerary'**
+  String get reviewSelectedItinerary;
+
+  /// No description provided for @reviewSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Booking Request'**
+  String get reviewSubmit;
+
+  /// No description provided for @commonRestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest / free time'**
+  String get commonRestDay;
+
+  /// No description provided for @datesSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get datesSelect;
+
+  /// No description provided for @datesTouristTypeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tourist type is not set. Please log in again to complete your account setup.'**
+  String get datesTouristTypeMissing;
+
+  /// No description provided for @datesProfileLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load your profile. Please try again.'**
+  String get datesProfileLoadFailed;
+
+  /// No description provided for @datesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel Dates'**
+  String get datesTitle;
+
+  /// No description provided for @datesQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'When are you travelling?'**
+  String get datesQuestion;
+
+  /// No description provided for @datesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your departure and return dates.'**
+  String get datesHint;
+
+  /// No description provided for @datesDepartureDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure Date'**
+  String get datesDepartureDate;
+
+  /// No description provided for @datesDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure'**
+  String get datesDeparture;
+
+  /// No description provided for @datesReturnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Return Date'**
+  String get datesReturnDate;
+
+  /// No description provided for @datesReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get datesReturn;
+
+  /// No description provided for @datesTripDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Duration: {count, plural, =1{1 day} other{{count} days}}'**
+  String datesTripDuration(int count);
+
+  /// No description provided for @datesSelectReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Now select your return date.'**
+  String get datesSelectReturn;
+
+  /// No description provided for @groupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel Group'**
+  String get groupTitle;
+
+  /// No description provided for @groupQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you travelling?'**
+  String get groupQuestion;
+
+  /// No description provided for @groupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us who you are travelling with.'**
+  String get groupHint;
+
+  /// No description provided for @travelTypeSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo'**
+  String get travelTypeSolo;
+
+  /// No description provided for @groupSoloHint.
+  ///
+  /// In en, this message translates to:
+  /// **'I am travelling alone'**
+  String get groupSoloHint;
+
+  /// No description provided for @travelTypeGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get travelTypeGroup;
+
+  /// No description provided for @groupGroupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'I am travelling with others'**
+  String get groupGroupHint;
+
+  /// No description provided for @groupWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is travelling?'**
+  String get groupWho;
+
+  /// No description provided for @groupAdultsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'18 years and above'**
+  String get groupAdultsHint;
+
+  /// No description provided for @groupChildrenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 18 years'**
+  String get groupChildrenHint;
+
+  /// No description provided for @ageUnder18.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 18'**
+  String get ageUnder18;
+
+  /// No description provided for @ageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller Ages'**
+  String get ageTitle;
+
+  /// No description provided for @ageQuestionSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'How old are you?'**
+  String get ageQuestionSolo;
+
+  /// No description provided for @ageQuestionGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'How old are the travellers?'**
+  String get ageQuestionGroup;
+
+  /// No description provided for @ageHintSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your age helps Yatra suggest a suitable travel pace and experience.'**
+  String get ageHintSolo;
+
+  /// No description provided for @ageHintGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'The ages of all travellers help Yatra calculate a suitable travel pace and duration for the whole group.'**
+  String get ageHintGroup;
+
+  /// No description provided for @ageYourAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Age'**
+  String get ageYourAge;
+
+  /// No description provided for @ageAdultN.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult {n}'**
+  String ageAdultN(int n);
+
+  /// No description provided for @ageChildN.
+  ///
+  /// In en, this message translates to:
+  /// **'Child {n}'**
+  String ageChildN(int n);
+
+  /// No description provided for @ageEnterAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter adult age'**
+  String get ageEnterAdult;
+
+  /// No description provided for @ageEnterChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter child age'**
+  String get ageEnterChild;
+
+  /// No description provided for @ageAdultInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Adults must be 18 or older'**
+  String get ageAdultInvalid;
+
+  /// No description provided for @ageChildInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Children must be aged 1–17'**
+  String get ageChildInvalid;
+
+  /// No description provided for @ageGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Age group: {group}'**
+  String ageGroup(String group);
+
+  /// No description provided for @touristTypeAsQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you travelling as?'**
+  String get touristTypeAsQuestion;
+
+  /// No description provided for @touristTypeAsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the option that best describes your trip.'**
+  String get touristTypeAsHint;
+
+  /// No description provided for @touristTypeDomesticLong.
+  ///
+  /// In en, this message translates to:
+  /// **'I am travelling within Nepal as a domestic tourist.'**
+  String get touristTypeDomesticLong;
+
+  /// No description provided for @budgetNotProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not provided'**
+  String get budgetNotProvided;
+
+  /// No description provided for @budgetYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} years'**
+  String budgetYears(int age);
+
+  /// No description provided for @budgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel Budget'**
+  String get budgetTitle;
+
+  /// No description provided for @budgetQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your travel budget?'**
+  String get budgetQuestion;
+
+  /// No description provided for @budgetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the total amount you are comfortable spending on this trip.'**
+  String get budgetHint;
+
+  /// No description provided for @budgetCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get budgetCurrency;
+
+  /// No description provided for @budgetCurrencyNpr.
+  ///
+  /// In en, this message translates to:
+  /// **'NPR - Nepalese Rupee'**
+  String get budgetCurrencyNpr;
+
+  /// No description provided for @budgetCurrencyUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'USD - US Dollar'**
+  String get budgetCurrencyUsd;
+
+  /// No description provided for @budgetCurrencyInr.
+  ///
+  /// In en, this message translates to:
+  /// **'INR - Indian Rupee'**
+  String get budgetCurrencyInr;
+
+  /// No description provided for @budgetCurrencyEur.
+  ///
+  /// In en, this message translates to:
+  /// **'EUR - Euro'**
+  String get budgetCurrencyEur;
+
+  /// No description provided for @budgetCurrencyGbp.
+  ///
+  /// In en, this message translates to:
+  /// **'GBP - British Pound'**
+  String get budgetCurrencyGbp;
+
+  /// No description provided for @budgetDomesticNpr.
+  ///
+  /// In en, this message translates to:
+  /// **'Domestic tourists plan and pay in NPR.'**
+  String get budgetDomesticNpr;
+
+  /// No description provided for @budgetTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Budget'**
+  String get budgetTotal;
+
+  /// No description provided for @budgetEnterTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your total budget'**
+  String get budgetEnterTotal;
+
+  /// No description provided for @budgetInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid budget amount'**
+  String get budgetInvalid;
+
+  /// No description provided for @budgetTripProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Profile'**
+  String get budgetTripProfile;
+
+  /// No description provided for @budgetTouristType.
+  ///
+  /// In en, this message translates to:
+  /// **'Tourist type'**
+  String get budgetTouristType;
+
+  /// No description provided for @budgetAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get budgetAge;
+
+  /// No description provided for @budgetTravellerAges.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller ages'**
+  String get budgetTravellerAges;
+
+  /// No description provided for @budgetTravelType.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel type'**
+  String get budgetTravelType;
+
+  /// No description provided for @budgetTravellers.
+  ///
+  /// In en, this message translates to:
+  /// **'Travellers'**
+  String get budgetTravellers;
+
+  /// No description provided for @budgetPackageEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated total for {title}: {total} (package NPR {price} + transport + activities).'**
+  String budgetPackageEstimate(String title, String total, String price);
+
+  /// No description provided for @destTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Destination'**
+  String get destTitle;
+
+  /// No description provided for @destHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Your Destination'**
+  String get destHeading;
+
+  /// No description provided for @destHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Where would you like to journey in Nepal? Pick a destination and we\'ll tailor the rest of your trip around it.'**
+  String get destHint;
+
+  /// No description provided for @destPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular Destinations'**
+  String get destPopular;
+
+  /// No description provided for @destTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a destination to select it.'**
+  String get destTapHint;
+
+  /// No description provided for @destNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No destinations available yet.'**
+  String get destNone;
+
+  /// No description provided for @destEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated total for this trip: {total}.'**
+  String destEstimate(String total);
+
+  /// No description provided for @destIncreaseBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase the budget above or choose a shorter trip.'**
+  String get destIncreaseBudget;
 }
 
 class _AppLocalizationsDelegate

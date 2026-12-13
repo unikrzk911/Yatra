@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../travel_dates/travel_dates_screen.dart';
 
 class TouristTypeScreen extends StatefulWidget {
@@ -20,7 +21,7 @@ class _TouristTypeScreenState extends State<TouristTypeScreen> {
     final bool canContinue = selectedTouristType != null;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Tourist Type')),
+      appBar: AppBar(title: Text(context.l10n.commonTouristType)),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -30,24 +31,20 @@ class _TouristTypeScreenState extends State<TouristTypeScreen> {
               const SizedBox(height: 20),
 
               Text(
-                'Who are you travelling as?',
+                context.l10n.touristTypeAsQuestion,
                 style: textTheme.headlineMedium,
               ),
 
               const SizedBox(height: 12),
 
-              Text(
-                'Choose the option that best describes your trip.',
-                style: textTheme.bodyLarge,
-              ),
+              Text(context.l10n.touristTypeAsHint, style: textTheme.bodyLarge),
 
               const SizedBox(height: 32),
 
               _touristTypeCard(
                 context: context,
-                title: 'Domestic Tourist',
-                description:
-                    'I am travelling within Nepal as a domestic tourist.',
+                title: context.l10n.touristTypeDomestic,
+                description: context.l10n.touristTypeDomesticLong,
                 icon: Icons.location_on_outlined,
                 value: 'Domestic Tourist',
                 scheme: scheme,
@@ -57,8 +54,8 @@ class _TouristTypeScreenState extends State<TouristTypeScreen> {
 
               _touristTypeCard(
                 context: context,
-                title: 'International Tourist',
-                description: 'I am visiting Nepal from another country.',
+                title: context.l10n.touristTypeInternational,
+                description: context.l10n.touristTypeInternationalHint,
                 icon: Icons.public,
                 value: 'International Tourist',
                 scheme: scheme,
@@ -79,7 +76,7 @@ class _TouristTypeScreenState extends State<TouristTypeScreen> {
                           );
                         }
                       : null,
-                  child: const Text('Continue'),
+                  child: Text(context.l10n.commonContinue),
                 ),
               ),
             ],

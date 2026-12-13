@@ -680,4 +680,294 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get commonLocalExplorationNote =>
       'स्थानीय भ्रमण: रुट बिल्डरमा छानेको यातायात प्रयोग गर्नुहोस्।';
+
+  @override
+  String get bookingStatusPending => 'बाँकी';
+
+  @override
+  String get bookingStatusConfirmed => 'पुष्टि भयो';
+
+  @override
+  String get bookingStatusCancelled => 'रद्द भयो';
+
+  @override
+  String get bookingStatusCompleted => 'सम्पन्न';
+
+  @override
+  String get reviewSubmitFailed =>
+      'बुकिङ अनुरोध पठाउन सकिएन। कृपया इन्टरनेट जडान जाँच गरी फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get reviewSubmitted => 'बुकिङ अनुरोध पठाइयो।';
+
+  @override
+  String reviewSubmittedBody(String status) {
+    return 'अवस्था: $status\n\nबुकिङ समीक्षा भएपछि ट्राभल कोर्डिनेटर तोकिनेछ।';
+  }
+
+  @override
+  String get reviewViewBooking => 'बुकिङ हेर्नुहोस्';
+
+  @override
+  String get reviewTitle => 'आफ्नो यात्रा समीक्षा गर्नुहोस्';
+
+  @override
+  String get reviewSubtitle =>
+      'यात्रा बुकिङ अनुरोध पठाउनुअघि तलका विवरणहरू पुष्टि गर्नुहोस्।';
+
+  @override
+  String get reviewTravelerCount => 'यात्री संख्या';
+
+  @override
+  String get reviewEstimateNote =>
+      'यो तपाईंले योजना गरेको यात्रामा आधारित अनुमान हो। बुकिङ अनुरोध पठाउँदा कुनै भुक्तानी लिइँदैन।';
+
+  @override
+  String get commonTransport => 'यातायात';
+
+  @override
+  String get commonStay => 'बसाइ';
+
+  @override
+  String get commonActivities => 'गतिविधिहरू';
+
+  @override
+  String get reviewSelectedItinerary => 'छानिएको यात्रा तालिका';
+
+  @override
+  String get reviewSubmit => 'बुकिङ अनुरोध पठाउनुहोस्';
+
+  @override
+  String get commonRestDay => 'आराम / खाली समय';
+
+  @override
+  String get datesSelect => 'मिति छान्नुहोस्';
+
+  @override
+  String get datesTouristTypeMissing =>
+      'तपाईंको पर्यटक प्रकार सेट गरिएको छैन। खाता सेटअप पूरा गर्न कृपया फेरि लगइन गर्नुहोस्।';
+
+  @override
+  String get datesProfileLoadFailed =>
+      'तपाईंको प्रोफाइल लोड गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get datesTitle => 'यात्रा मितिहरू';
+
+  @override
+  String get datesQuestion => 'तपाईं कहिले यात्रा गर्दै हुनुहुन्छ?';
+
+  @override
+  String get datesHint => 'प्रस्थान र फर्कने मिति छान्नुहोस्।';
+
+  @override
+  String get datesDepartureDate => 'प्रस्थान मिति';
+
+  @override
+  String get datesDeparture => 'प्रस्थान';
+
+  @override
+  String get datesReturnDate => 'फर्कने मिति';
+
+  @override
+  String get datesReturn => 'फर्कने';
+
+  @override
+  String datesTripDuration(int count) {
+    return 'यात्रा अवधि: $count दिन';
+  }
+
+  @override
+  String get datesSelectReturn => 'अब फर्कने मिति छान्नुहोस्।';
+
+  @override
+  String get groupTitle => 'यात्रा समूह';
+
+  @override
+  String get groupQuestion => 'तपाईं कसरी यात्रा गर्दै हुनुहुन्छ?';
+
+  @override
+  String get groupHint => 'तपाईं कोसँग यात्रा गर्दै हुनुहुन्छ, बताउनुहोस्।';
+
+  @override
+  String get travelTypeSolo => 'एक्लै';
+
+  @override
+  String get groupSoloHint => 'म एक्लै यात्रा गर्दैछु';
+
+  @override
+  String get travelTypeGroup => 'समूह';
+
+  @override
+  String get groupGroupHint => 'म अरूसँग यात्रा गर्दैछु';
+
+  @override
+  String get groupWho => 'को-को यात्रा गर्दै हुनुहुन्छ?';
+
+  @override
+  String get groupAdultsHint => '१८ वर्ष वा माथि';
+
+  @override
+  String get groupChildrenHint => '१८ वर्षमुनि';
+
+  @override
+  String get ageUnder18 => '१८ मुनि';
+
+  @override
+  String get ageTitle => 'यात्रीहरूको उमेर';
+
+  @override
+  String get ageQuestionSolo => 'तपाईंको उमेर कति हो?';
+
+  @override
+  String get ageQuestionGroup => 'यात्रीहरूको उमेर कति हो?';
+
+  @override
+  String get ageHintSolo =>
+      'तपाईंको उमेरले यात्रालाई उपयुक्त यात्रा गति र अनुभव सुझाउन मद्दत गर्छ।';
+
+  @override
+  String get ageHintGroup =>
+      'सबै यात्रीहरूको उमेरले यात्रालाई पूरै समूहका लागि उपयुक्त गति र अवधि निकाल्न मद्दत गर्छ।';
+
+  @override
+  String get ageYourAge => 'तपाईंको उमेर';
+
+  @override
+  String ageAdultN(int n) {
+    return 'वयस्क $n';
+  }
+
+  @override
+  String ageChildN(int n) {
+    return 'बालबालिका $n';
+  }
+
+  @override
+  String get ageEnterAdult => 'वयस्कको उमेर लेख्नुहोस्';
+
+  @override
+  String get ageEnterChild => 'बच्चाको उमेर लेख्नुहोस्';
+
+  @override
+  String get ageAdultInvalid => 'वयस्क १८ वर्ष वा माथिको हुनुपर्छ';
+
+  @override
+  String get ageChildInvalid => 'बच्चाको उमेर १–१७ हुनुपर्छ';
+
+  @override
+  String ageGroup(String group) {
+    return 'उमेर समूह: $group';
+  }
+
+  @override
+  String get touristTypeAsQuestion => 'तपाईं कुन रूपमा यात्रा गर्दै हुनुहुन्छ?';
+
+  @override
+  String get touristTypeAsHint =>
+      'तपाईंको यात्रालाई सबैभन्दा राम्रोसँग जनाउने विकल्प छान्नुहोस्।';
+
+  @override
+  String get touristTypeDomesticLong =>
+      'म आन्तरिक पर्यटकका रूपमा नेपालभित्र यात्रा गर्दैछु।';
+
+  @override
+  String get budgetNotProvided => 'दिइएको छैन';
+
+  @override
+  String budgetYears(int age) {
+    return '$age वर्ष';
+  }
+
+  @override
+  String get budgetTitle => 'यात्रा बजेट';
+
+  @override
+  String get budgetQuestion => 'तपाईंको यात्रा बजेट कति हो?';
+
+  @override
+  String get budgetHint =>
+      'यो यात्रामा तपाईं सहज रूपमा खर्च गर्न सक्ने कुल रकम लेख्नुहोस्।';
+
+  @override
+  String get budgetCurrency => 'मुद्रा';
+
+  @override
+  String get budgetCurrencyNpr => 'NPR - नेपाली रुपैयाँ';
+
+  @override
+  String get budgetCurrencyUsd => 'USD - अमेरिकी डलर';
+
+  @override
+  String get budgetCurrencyInr => 'INR - भारतीय रुपैयाँ';
+
+  @override
+  String get budgetCurrencyEur => 'EUR - युरो';
+
+  @override
+  String get budgetCurrencyGbp => 'GBP - ब्रिटिश पाउन्ड';
+
+  @override
+  String get budgetDomesticNpr =>
+      'आन्तरिक पर्यटकले NPR मा योजना र भुक्तानी गर्छन्।';
+
+  @override
+  String get budgetTotal => 'कुल बजेट';
+
+  @override
+  String get budgetEnterTotal => 'आफ्नो कुल बजेट लेख्नुहोस्';
+
+  @override
+  String get budgetInvalid => 'मान्य बजेट रकम लेख्नुहोस्';
+
+  @override
+  String get budgetTripProfile => 'यात्रा प्रोफाइल';
+
+  @override
+  String get budgetTouristType => 'पर्यटक प्रकार';
+
+  @override
+  String get budgetAge => 'उमेर';
+
+  @override
+  String get budgetTravellerAges => 'यात्रीहरूको उमेर';
+
+  @override
+  String get budgetTravelType => 'यात्रा शैली';
+
+  @override
+  String get budgetTravellers => 'यात्रीहरू';
+
+  @override
+  String budgetPackageEstimate(String title, String total, String price) {
+    return '$title को अनुमानित कुल: $total (प्याकेज NPR $price + यातायात + गतिविधि)।';
+  }
+
+  @override
+  String get destTitle => 'गन्तव्य छान्नुहोस्';
+
+  @override
+  String get destHeading => 'आफ्नो गन्तव्य छान्नुहोस्';
+
+  @override
+  String get destHint =>
+      'नेपालमा कहाँ घुम्न चाहनुहुन्छ? गन्तव्य छान्नुहोस्, बाँकी यात्रा हामी त्यसैअनुसार मिलाउँछौं।';
+
+  @override
+  String get destPopular => 'लोकप्रिय गन्तव्यहरू';
+
+  @override
+  String get destTapHint => 'छान्न गन्तव्यमा थिच्नुहोस्।';
+
+  @override
+  String get destNone => 'अहिलेसम्म कुनै गन्तव्य उपलब्ध छैन।';
+
+  @override
+  String destEstimate(String total) {
+    return 'यो यात्राको अनुमानित कुल: $total।';
+  }
+
+  @override
+  String get destIncreaseBudget =>
+      'माथि बजेट बढाउनुहोस् वा छोटो यात्रा छान्नुहोस्।';
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../models/package_model.dart';
 import '../../models/travel_route_model.dart';
 import '../../services/trip_cost_estimator.dart';
@@ -112,11 +113,11 @@ class _BudgetScreenState extends State<BudgetScreen> {
 
   String _ageText() {
     if (widget.ages.isEmpty) {
-      return 'Not provided';
+      return context.l10n.budgetNotProvided;
     }
 
     if (widget.travelType == 'Solo') {
-      return '${widget.ages.first} years';
+      return context.l10n.budgetYears(widget.ages.first);
     }
 
     return widget.ages.join(', ');
@@ -141,7 +142,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Travel Budget')),
+      appBar: AppBar(title: Text(context.l10n.budgetTitle)),
       body: SafeArea(
         child: Column(
           children: [
@@ -151,40 +152,41 @@ class _BudgetScreenState extends State<BudgetScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const YatraWizardHeader(
+                    YatraWizardHeader(
                       step: 4,
                       totalSteps: 4,
-                      title: 'What is your travel budget?',
-                      subtitle:
-                          'Enter the total amount you are comfortable '
-                          'spending on this trip.',
+                      title: context.l10n.budgetQuestion,
+                      subtitle: context.l10n.budgetHint,
                     ),
                     const SizedBox(height: AppSpacing.xxl),
 
-                    Text('Currency', style: textTheme.titleMedium),
+                    Text(
+                      context.l10n.budgetCurrency,
+                      style: textTheme.titleMedium,
+                    ),
                     const SizedBox(height: AppSpacing.md),
                     DropdownButtonFormField<String>(
                       initialValue: selectedCurrency,
-                      items: const [
+                      items: [
                         DropdownMenuItem(
                           value: 'NPR',
-                          child: Text('NPR - Nepalese Rupee'),
+                          child: Text(context.l10n.budgetCurrencyNpr),
                         ),
                         DropdownMenuItem(
                           value: 'USD',
-                          child: Text('USD - US Dollar'),
+                          child: Text(context.l10n.budgetCurrencyUsd),
                         ),
                         DropdownMenuItem(
                           value: 'INR',
-                          child: Text('INR - Indian Rupee'),
+                          child: Text(context.l10n.budgetCurrencyInr),
                         ),
                         DropdownMenuItem(
                           value: 'EUR',
-                          child: Text('EUR - Euro'),
+                          child: Text(context.l10n.budgetCurrencyEur),
                         ),
                         DropdownMenuItem(
                           value: 'GBP',
-                          child: Text('GBP - British Pound'),
+                          child: Text(context.l10n.budgetCurrencyGbp),
                         ),
                       ],
                       onChanged: _isDomestic
@@ -200,13 +202,16 @@ class _BudgetScreenState extends State<BudgetScreen> {
                     if (_isDomestic) ...[
                       const SizedBox(height: AppSpacing.sm),
                       Text(
-                        'Domestic tourists plan and pay in NPR.',
+                        context.l10n.budgetDomesticNpr,
                         style: AppType.caption,
                       ),
                     ],
                     const SizedBox(height: AppSpacing.xl),
 
-                    Text('Total Budget', style: textTheme.titleMedium),
+                    Text(
+                      context.l10n.budgetTotal,
+                      style: textTheme.titleMedium,
+                    ),
                     const SizedBox(height: AppSpacing.md),
                     TextField(
                       controller: budgetController,
@@ -215,7 +220,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                       ),
                       decoration: InputDecoration(
                         prefixText: '$selectedCurrency ',
-                        hintText: 'Enter your total budget',
+                        hintText: context.l10n.budgetEnterTotal,
                         suffixIcon: isValidBudget
                             ? Icon(
                                 Icons.check_circle,
@@ -226,7 +231,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                             ? null
                             : (isValidBudget
                                   ? null
-                                  : 'Enter a valid budget amount'),
+                                  : context.l10n.budgetInvalid),
                       ),
                       onChanged: (_) {
                         setState(() {});
@@ -258,27 +263,30 @@ class _BudgetScreenState extends State<BudgetScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Trip Profile', style: textTheme.titleMedium),
+                          Text(
+                            context.l10n.budgetTripProfile,
+                            style: textTheme.titleMedium,
+                          ),
                           const SizedBox(height: AppSpacing.md),
                           _ProfileRow(
-                            label: 'Tourist type',
-                            value: widget.touristType,
+                            label: context.l10n.budgetTouristType,
+                            value: context.l10n.touristType(widget.touristType),
                           ),
                           const SizedBox(height: AppSpacing.sm),
                           _ProfileRow(
                             label: widget.travelType == 'Solo'
-                                ? 'Age'
-                                : 'Traveller ages',
+                                ? context.l10n.budgetAge
+                                : context.l10n.budgetTravellerAges,
                             value: _ageText(),
                           ),
                           const SizedBox(height: AppSpacing.sm),
                           _ProfileRow(
-                            label: 'Travel type',
-                            value: widget.travelType,
+                            label: context.l10n.budgetTravelType,
+                            value: context.l10n.travelType(widget.travelType),
                           ),
                           const SizedBox(height: AppSpacing.sm),
                           _ProfileRow(
-                            label: 'Travellers',
+                            label: context.l10n.budgetTravellers,
                             value: '${widget.groupSize}',
                           ),
                         ],
@@ -306,7 +314,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                 ),
               ),
               child: YatraPrimaryButton(
-                label: 'Continue',
+                label: context.l10n.commonContinue,
                 onPressed: !isValidBudget || !budgetPasses
                     ? null
                     : () {
@@ -460,10 +468,11 @@ class _BudgetGateInfoBox extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Estimated total for ${package.title}: '
-            '${TripCostEstimator.formatNprAmount(estimate.total)} '
-            '(package NPR ${package.priceFor(touristType).toStringAsFixed(0)} + '
-            'transport + activities).',
+            context.l10n.budgetPackageEstimate(
+              package.title,
+              TripCostEstimator.formatNprAmount(estimate.total),
+              package.priceFor(touristType).toStringAsFixed(0),
+            ),
             style: textTheme.bodySmall,
           ),
           const SizedBox(height: AppSpacing.sm),

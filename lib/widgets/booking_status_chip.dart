@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/itinerary_booking.dart';
+import '../l10n/l10n.dart';
 import '../theme/app_theme.dart';
 import 'yatra_components.dart';
 
@@ -28,7 +29,7 @@ class BookingStatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return YatraStatusBadge(
-      label: status.label,
+      label: context.l10n.bookingStatus(status),
       color: bookingStatusColor(status),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../models/package_model.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/yatra_components.dart';
@@ -56,7 +57,7 @@ class _AgeScreenState extends State<AgeScreen> {
   }
 
   String getAgeCategory(int age) {
-    if (age < 18) return 'Under 18';
+    if (age < 18) return context.l10n.ageUnder18;
     if (age <= 30) return '18–30';
     if (age <= 45) return '31–45';
     if (age <= 60) return '46–60';
@@ -113,7 +114,7 @@ class _AgeScreenState extends State<AgeScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Traveller Ages')),
+      appBar: AppBar(title: Text(context.l10n.ageTitle)),
       body: SafeArea(
         child: Column(
           children: [
@@ -127,14 +128,11 @@ class _AgeScreenState extends State<AgeScreen> {
                       step: 3,
                       totalSteps: 4,
                       title: isSolo
-                          ? 'How old are you?'
-                          : 'How old are the travellers?',
+                          ? context.l10n.ageQuestionSolo
+                          : context.l10n.ageQuestionGroup,
                       subtitle: isSolo
-                          ? 'Your age helps Yatra suggest a suitable '
-                                'travel pace and experience.'
-                          : 'The ages of all travellers help Yatra '
-                                'calculate a suitable travel pace and duration '
-                                'for the whole group.',
+                          ? context.l10n.ageHintSolo
+                          : context.l10n.ageHintGroup,
                     ),
                     const SizedBox(height: AppSpacing.xxl),
 
@@ -174,7 +172,7 @@ class _AgeScreenState extends State<AgeScreen> {
                 ),
               ),
               child: YatraPrimaryButton(
-                label: 'Continue',
+                label: context.l10n.commonContinue,
                 onPressed: _allAgesValid ? _continue : null,
               ),
             ),
@@ -213,18 +211,20 @@ class _AgeField extends StatelessWidget {
     final valid = enteredAge != null && isValidAge(controller.text);
 
     final title = isSolo
-        ? 'Your Age'
+        ? context.l10n.ageYourAge
         : index < adultCount
-        ? 'Adult ${index + 1}'
-        : 'Child ${index - adultCount + 1}';
+        ? context.l10n.ageAdultN(index + 1)
+        : context.l10n.ageChildN(index - adultCount + 1);
 
-    final hint = index < adultCount ? 'Enter adult age' : 'Enter child age';
+    final hint = index < adultCount
+        ? context.l10n.ageEnterAdult
+        : context.l10n.ageEnterChild;
 
     final errorText = (isEmpty || valid)
         ? null
         : index < adultCount
-        ? 'Adults must be 18 or older'
-        : 'Children must be aged 1–17';
+        ? context.l10n.ageAdultInvalid
+        : context.l10n.ageChildInvalid;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -264,7 +264,7 @@ class _AgeField extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xs),
             child: Text(
-              'Age group: ${getAgeCategory(enteredAge)}',
+              context.l10n.ageGroup(getAgeCategory(context, enteredAge)),
               style: theme.bodyMedium?.copyWith(color: scheme.primary),
             ),
           ),
@@ -272,8 +272,8 @@ class _AgeField extends StatelessWidget {
     );
   }
 
-  String getAgeCategory(int age) {
-    if (age < 18) return 'Under 18';
+  String getAgeCategory(BuildContext context, int age) {
+    if (age < 18) return context.l10n.ageUnder18;
     if (age <= 30) return '18–30';
     if (age <= 45) return '31–45';
     if (age <= 60) return '46–60';

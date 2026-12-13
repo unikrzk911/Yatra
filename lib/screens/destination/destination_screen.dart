@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../models/travel_route_model.dart';
 import '../../services/trip_cost_estimator.dart';
 import '../../services/tourist_catalog_controller.dart';
@@ -146,7 +147,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
     final destinations = _destinationsFor(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Choose Destination')),
+      appBar: AppBar(title: Text(context.l10n.destTitle)),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -162,34 +163,29 @@ class _DestinationScreenState extends State<DestinationScreen> {
                     // HEADER
                     // ============================================
                     Text(
-                      'Choose Your Destination',
+                      context.l10n.destHeading,
                       style: textTheme.headlineMedium,
                     ),
 
                     const SizedBox(height: AppSpacing.sm),
 
-                    Text(
-                      'Where would you like to journey in Nepal? '
-                      'Pick a destination and we\'ll tailor the rest '
-                      'of your trip around it.',
-                      style: textTheme.bodyLarge,
-                    ),
+                    Text(context.l10n.destHint, style: textTheme.bodyLarge),
 
                     if (destinations.isNotEmpty) ...[
                       const SizedBox(height: AppSpacing.xl),
 
                       YatraSectionTitle(
-                        title: 'Popular Destinations',
-                        subtitle: 'Tap a destination to select it.',
+                        title: context.l10n.destPopular,
+                        subtitle: context.l10n.destTapHint,
                       ),
                     ],
 
                     const SizedBox(height: AppSpacing.md),
 
                     if (destinations.isEmpty)
-                      const YatraEmptyState(
+                      YatraEmptyState(
                         icon: Icons.place_outlined,
-                        message: 'No destinations available yet.',
+                        message: context.l10n.destNone,
                       )
                     else
                       LayoutBuilder(
@@ -280,7 +276,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
               child: SafeArea(
                 top: false,
                 child: YatraPrimaryButton(
-                  label: 'Continue',
+                  label: context.l10n.commonContinue,
                   icon: Icons.arrow_forward,
                   onPressed: selectedDestination == null || !_budgetPasses
                       ? null
@@ -384,8 +380,9 @@ class _BudgetStatusCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Estimated total for this trip: '
-            '${TripCostEstimator.formatNprAmount(estimate.total)}.',
+            context.l10n.destEstimate(
+              TripCostEstimator.formatNprAmount(estimate.total),
+            ),
             style: textTheme.bodySmall,
           ),
           const SizedBox(height: AppSpacing.sm),
@@ -393,7 +390,7 @@ class _BudgetStatusCard extends StatelessWidget {
           if (isInsufficient) ...[
             const SizedBox(height: AppSpacing.md),
             Text(
-              'Increase the budget above or choose a shorter trip.',
+              context.l10n.destIncreaseBudget,
               style: textTheme.bodySmall?.copyWith(color: accent),
             ),
           ],

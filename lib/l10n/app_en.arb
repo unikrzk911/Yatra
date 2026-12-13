@@ -282,5 +282,154 @@
       }
     }
   },
-  "commonLocalExplorationNote": "Local exploration: use the transportation you selected in the Route Builder."
+  "commonLocalExplorationNote": "Local exploration: use the transportation you selected in the Route Builder.",
+  "bookingStatusPending": "Pending",
+  "bookingStatusConfirmed": "Confirmed",
+  "bookingStatusCancelled": "Cancelled",
+  "bookingStatusCompleted": "Completed",
+  "reviewSubmitFailed": "Could not submit your booking request. Please check your connection and try again.",
+  "reviewSubmitted": "Booking request submitted.",
+  "reviewSubmittedBody": "Status: {status}\n\nA travel coordinator will be assigned after the booking is reviewed.",
+  "@reviewSubmittedBody": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewViewBooking": "View Booking",
+  "reviewTitle": "Review Your Trip",
+  "reviewSubtitle": "Confirm the details below before submitting your trip booking request.",
+  "reviewTravelerCount": "Traveler Count",
+  "reviewEstimateNote": "This is an estimate based on the trip you planned. No payment is taken when you submit a booking request.",
+  "commonTransport": "Transport",
+  "commonStay": "Stay",
+  "commonActivities": "Activities",
+  "reviewSelectedItinerary": "Selected Itinerary",
+  "reviewSubmit": "Submit Booking Request",
+  "commonRestDay": "Rest / free time",
+  "datesSelect": "Select date",
+  "datesTouristTypeMissing": "Your tourist type is not set. Please log in again to complete your account setup.",
+  "datesProfileLoadFailed": "Unable to load your profile. Please try again.",
+  "datesTitle": "Travel Dates",
+  "datesQuestion": "When are you travelling?",
+  "datesHint": "Select your departure and return dates.",
+  "datesDepartureDate": "Departure Date",
+  "datesDeparture": "Departure",
+  "datesReturnDate": "Return Date",
+  "datesReturn": "Return",
+  "datesTripDuration": "Trip Duration: {count, plural, =1{1 day} other{{count} days}}",
+  "@datesTripDuration": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "datesSelectReturn": "Now select your return date.",
+  "groupTitle": "Travel Group",
+  "groupQuestion": "How are you travelling?",
+  "groupHint": "Tell us who you are travelling with.",
+  "travelTypeSolo": "Solo",
+  "groupSoloHint": "I am travelling alone",
+  "travelTypeGroup": "Group",
+  "groupGroupHint": "I am travelling with others",
+  "groupWho": "Who is travelling?",
+  "groupAdultsHint": "18 years and above",
+  "groupChildrenHint": "Under 18 years",
+  "ageUnder18": "Under 18",
+  "ageTitle": "Traveller Ages",
+  "ageQuestionSolo": "How old are you?",
+  "ageQuestionGroup": "How old are the travellers?",
+  "ageHintSolo": "Your age helps Yatra suggest a suitable travel pace and experience.",
+  "ageHintGroup": "The ages of all travellers help Yatra calculate a suitable travel pace and duration for the whole group.",
+  "ageYourAge": "Your Age",
+  "ageAdultN": "Adult {n}",
+  "@ageAdultN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ageChildN": "Child {n}",
+  "@ageChildN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ageEnterAdult": "Enter adult age",
+  "ageEnterChild": "Enter child age",
+  "ageAdultInvalid": "Adults must be 18 or older",
+  "ageChildInvalid": "Children must be aged 1–17",
+  "ageGroup": "Age group: {group}",
+  "@ageGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "touristTypeAsQuestion": "Who are you travelling as?",
+  "touristTypeAsHint": "Choose the option that best describes your trip.",
+  "touristTypeDomesticLong": "I am travelling within Nepal as a domestic tourist.",
+  "budgetNotProvided": "Not provided",
+  "budgetYears": "{age} years",
+  "@budgetYears": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetTitle": "Travel Budget",
+  "budgetQuestion": "What is your travel budget?",
+  "budgetHint": "Enter the total amount you are comfortable spending on this trip.",
+  "budgetCurrency": "Currency",
+  "budgetCurrencyNpr": "NPR - Nepalese Rupee",
+  "budgetCurrencyUsd": "USD - US Dollar",
+  "budgetCurrencyInr": "INR - Indian Rupee",
+  "budgetCurrencyEur": "EUR - Euro",
+  "budgetCurrencyGbp": "GBP - British Pound",
+  "budgetDomesticNpr": "Domestic tourists plan and pay in NPR.",
+  "budgetTotal": "Total Budget",
+  "budgetEnterTotal": "Enter your total budget",
+  "budgetInvalid": "Enter a valid budget amount",
+  "budgetTripProfile": "Trip Profile",
+  "budgetTouristType": "Tourist type",
+  "budgetAge": "Age",
+  "budgetTravellerAges": "Traveller ages",
+  "budgetTravelType": "Travel type",
+  "budgetTravellers": "Travellers",
+  "budgetPackageEstimate": "Estimated total for {title}: {total} (package NPR {price} + transport + activities).",
+  "@budgetPackageEstimate": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "destTitle": "Choose Destination",
+  "destHeading": "Choose Your Destination",
+  "destHint": "Where would you like to journey in Nepal? Pick a destination and we'll tailor the rest of your trip around it.",
+  "destPopular": "Popular Destinations",
+  "destTapHint": "Tap a destination to select it.",
+  "destNone": "No destinations available yet.",
+  "destEstimate": "Estimated total for this trip: {total}.",
+  "@destEstimate": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "destIncreaseBudget": "Increase the budget above or choose a shorter trip."
 }
