@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../theme/app_theme.dart';
 import '../../services/google_maps_launcher.dart';
@@ -7,6 +8,7 @@ import '../../services/trip_cost_estimator.dart';
 import '../../widgets/yatra_components.dart';
 import '../booking/booking_review_screen.dart';
 import '../place_details/place_details_screen.dart';
+import '../../l10n/l10n.dart';
 import '../../models/package_model.dart';
 import '../../models/place_model.dart';
 import '../../models/travel_route_model.dart';
@@ -101,28 +103,10 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
 
   bool _editing = false;
 
-  static const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
-  static const _months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-
-  String _formatDate(DateTime date) {
-    final weekday = _days[date.weekday - 1];
-    final month = _months[date.month - 1];
-    return '$weekday, $month ${date.day}, ${date.year}';
-  }
+  /// Long date in the app locale, e.g. "Mon, Oct 5, 2027" / Nepali script.
+  String _formatDate(DateTime date) => DateFormat.yMMMEd(
+    Localizations.localeOf(context).toString(),
+  ).format(date);
 
   /// Plans shown for the current mode: the edit draft while editing,
   /// otherwise the committed display plans.
@@ -514,7 +498,10 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               YatraCard(
                 child: Column(
                   children: [
-                    YatraInfoRow(label: 'Tourist Type', value: touristType),
+                    YatraInfoRow(
+                      label: 'Tourist Type',
+                      value: context.l10n.touristType(touristType),
+                    ),
                     YatraInfoRow(label: 'Destination', value: destination),
                     YatraInfoRow(
                       label: 'Dates',
@@ -526,12 +513,18 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                     YatraInfoRow(label: 'Travelers', value: '$groupSize'),
                     YatraInfoRow(label: 'Adults', value: '$adultCount'),
                     YatraInfoRow(label: 'Children', value: '$childCount'),
-                    YatraInfoRow(label: 'Travel Type', value: travelType),
+                    YatraInfoRow(
+                      label: 'Travel Type',
+                      value: context.l10n.travelType(travelType),
+                    ),
                     YatraInfoRow(
                       label: 'Budget',
                       value: '$currency ${budget.toStringAsFixed(0)}',
                     ),
-                    YatraInfoRow(label: 'Season', value: season),
+                    YatraInfoRow(
+                      label: 'Season',
+                      value: context.l10n.season(season),
+                    ),
                   ],
                 ),
               ),
@@ -643,8 +636,14 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                 child: Column(
                   children: [
                     YatraInfoRow(label: 'Destination', value: destination),
-                    YatraInfoRow(label: 'Season', value: season),
-                    YatraInfoRow(label: 'Suitability', value: suitability),
+                    YatraInfoRow(
+                      label: 'Season',
+                      value: context.l10n.season(season),
+                    ),
+                    YatraInfoRow(
+                      label: 'Suitability',
+                      value: context.l10n.suitability(suitability),
+                    ),
                     YatraInfoRow(
                       label: 'Budget',
                       value: '$currency ${budget.toStringAsFixed(0)}',
@@ -653,7 +652,10 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                       label: 'Transportation',
                       value: route.transportationDescription,
                     ),
-                    YatraInfoRow(label: 'Travel Type', value: travelType),
+                    YatraInfoRow(
+                      label: 'Travel Type',
+                      value: context.l10n.travelType(travelType),
+                    ),
                   ],
                 ),
               ),
