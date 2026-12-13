@@ -60,13 +60,36 @@ class TripCostEstimator {
   // CURRENCY
   // ==========================================================
 
-  static const Map<String, double> _exchangeRates = {
+  /// Fallback NPR value of one unit of each currency, used until
+  /// [ExchangeRateService] fetches today's rates (or when offline).
+  static const Map<String, double> _fallbackRates = {
     'NPR': 1,
     'USD': 133,
     'INR': 1.6,
     'EUR': 145,
     'GBP': 168,
   };
+
+  static Map<String, double> _exchangeRates = Map.of(_fallbackRates);
+
+  /// Currencies the app offers.
+  static Iterable<String> get supportedCurrencies => _fallbackRates.keys;
+
+  /// Replaces rates for known currencies; NPR always stays 1.
+  static void updateRates(Map<String, double> nprPerUnit) {
+    final next = Map.of(_exchangeRates);
+    nprPerUnit.forEach((currency, rate) {
+      if (currency != 'NPR' &&
+          _fallbackRates.containsKey(currency) &&
+          rate > 0) {
+        next[currency] = rate;
+      }
+    });
+    _exchangeRates = next;
+  }
+
+  /// Restores the built-in rates (tests).
+  static void resetRates() => _exchangeRates = Map.of(_fallbackRates);
 
   /// Convert an amount in [currency] to NPR.
   static double toNpr(double amount, String currency) {

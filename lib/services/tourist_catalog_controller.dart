@@ -8,12 +8,7 @@ import 'place_repository.dart';
 import 'route_repository.dart';
 
 /// Where a catalog load currently stands.
-enum CatalogStatus {
-  idle,
-  loading,
-  ready,
-  error,
-}
+enum CatalogStatus { idle, loading, ready, error }
 
 /// Shared read model for the places, packages and routes available
 /// to the tourist application.
@@ -102,8 +97,7 @@ class TouristCatalogController extends ChangeNotifier {
 
   /// Whether the initial places and packages load is in progress.
   bool get isLoading =>
-      _status == CatalogStatus.loading &&
-      _placeCatalog.isEmpty;
+      _status == CatalogStatus.loading && _placeCatalog.isEmpty;
 
   /// Whether the loaded places and packages catalogs are both empty.
   bool get isEmpty =>
@@ -115,8 +109,7 @@ class TouristCatalogController extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
 
   /// Whether places and packages are currently being refreshed.
-  bool get isRefreshing =>
-      _refreshStatus == CatalogStatus.loading;
+  bool get isRefreshing => _refreshStatus == CatalogStatus.loading;
 
   // ------------------------------------------------------------
   // ROUTE GETTERS
@@ -132,8 +125,7 @@ class TouristCatalogController extends ChangeNotifier {
   String? get routeErrorMessage => _routeErrorMessage;
 
   /// Whether the route catalog is currently loading.
-  bool get isRouteLoading =>
-      _routeStatus == CatalogStatus.loading;
+  bool get isRouteLoading => _routeStatus == CatalogStatus.loading;
 
   /// Whether at least one route configuration is available.
   bool get hasRouteData => _routeCatalog.isNotEmpty;
@@ -278,15 +270,13 @@ class TouristCatalogController extends ChangeNotifier {
       _errorMessage = null;
     } catch (_) {
       // Preserve previously loaded data if the request fails.
-      _status =
-          _placeCatalog.isEmpty && _packageCatalog.isEmpty
-              ? CatalogStatus.error
-              : CatalogStatus.ready;
+      _status = _placeCatalog.isEmpty && _packageCatalog.isEmpty
+          ? CatalogStatus.error
+          : CatalogStatus.ready;
 
       _refreshStatus = CatalogStatus.idle;
 
-      _errorMessage =
-          'Unable to load travel information. Please try again.';
+      _errorMessage = 'Unable to load travel information. Please try again.';
     }
 
     notifyListeners();
@@ -369,8 +359,7 @@ class TouristCatalogController extends ChangeNotifier {
 ///
 /// The same controller can be accessed by Home, package screens,
 /// the trip planner and recommendation screens.
-class TouristCatalogScope
-    extends InheritedNotifier<TouristCatalogController> {
+class TouristCatalogScope extends InheritedNotifier<TouristCatalogController> {
   const TouristCatalogScope({
     super.key,
     required TouristCatalogController controller,
@@ -380,9 +369,7 @@ class TouristCatalogScope
   /// Gets the controller and subscribes the caller to its changes.
   ///
   /// Use inside build() or didChangeDependencies().
-  static TouristCatalogController? controllerOf(
-    BuildContext context,
-  ) {
+  static TouristCatalogController? controllerOf(BuildContext context) {
     return context
         .dependOnInheritedWidgetOfExactType<TouristCatalogScope>()
         ?.notifier;
@@ -391,9 +378,7 @@ class TouristCatalogScope
   /// Gets the controller without subscribing to its changes.
   ///
   /// Useful in event handlers and ordinary getters.
-  static TouristCatalogController? maybeOf(
-    BuildContext context,
-  ) {
+  static TouristCatalogController? maybeOf(BuildContext context) {
     return context
         .getInheritedWidgetOfExactType<TouristCatalogScope>()
         ?.notifier;

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -8,6 +10,7 @@ import 'screens/splash/splash_screen.dart';
 import 'services/firestore_package_service.dart';
 import 'services/firestore_place_service.dart';
 import 'services/firestore_route_service.dart';
+import 'services/exchange_rate_service.dart';
 import 'services/firestore_service.dart';
 import 'services/profile_session.dart';
 import 'services/session_manager.dart';
@@ -32,6 +35,9 @@ Future<void> main() async {
   );
 
   SessionManager.instance.initialize(navigatorKey);
+
+  // Today's exchange rates for cost estimates; falls back silently offline.
+  unawaited(ExchangeRateService.refresh());
 
   runApp(const YatraApp());
 }
