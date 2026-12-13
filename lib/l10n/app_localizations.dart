@@ -706,6 +706,612 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All'**
   String get homeAllRegions;
+
+  /// No description provided for @commonName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get commonName;
+
+  /// No description provided for @commonPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get commonPhone;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @commonNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get commonNotSet;
+
+  /// No description provided for @profileLogOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get profileLogOut;
+
+  /// No description provided for @commonEmergencyContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Contact'**
+  String get commonEmergencyContact;
+
+  /// No description provided for @profileLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load your profile.'**
+  String get profileLoadFailed;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get profileEdit;
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated.'**
+  String get profileUpdated;
+
+  /// No description provided for @profileUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to update profile. Please try again.'**
+  String get profileUpdateFailed;
+
+  /// No description provided for @profileContactUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contact updated.'**
+  String get profileContactUpdated;
+
+  /// No description provided for @profileContactUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to update emergency contact. Please try again.'**
+  String get profileContactUpdateFailed;
+
+  /// No description provided for @profileLanguageSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save language preference.'**
+  String get profileLanguageSaveFailed;
+
+  /// No description provided for @profileLogOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get profileLogOutTitle;
+
+  /// No description provided for @profileLogOutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to log out?'**
+  String get profileLogOutConfirm;
+
+  /// No description provided for @profilePersonalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Info'**
+  String get profilePersonalInfo;
+
+  /// No description provided for @profilePersonalInfoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account information is saved to your Yatra profile.'**
+  String get profilePersonalInfoHint;
+
+  /// No description provided for @profileTravelPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel Preferences'**
+  String get profileTravelPreferences;
+
+  /// No description provided for @commonTouristType.
+  ///
+  /// In en, this message translates to:
+  /// **'Tourist Type'**
+  String get commonTouristType;
+
+  /// No description provided for @profileNotSetYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set yet'**
+  String get profileNotSetYet;
+
+  /// No description provided for @profileNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get profileNote;
+
+  /// No description provided for @profileTouristTypeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your default tourist type is used to personalize pricing. Each planned trip keeps its own tourist type.'**
+  String get profileTouristTypeNote;
+
+  /// No description provided for @profileContactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Included in your SOS share message.'**
+  String get profileContactHint;
+
+  /// No description provided for @profileNoContact.
+  ///
+  /// In en, this message translates to:
+  /// **'No emergency contact saved. Add one so SOS can include it.'**
+  String get profileNoContact;
+
+  /// No description provided for @profileEditContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Emergency Contact'**
+  String get profileEditContact;
+
+  /// No description provided for @profileLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get profileLanguage;
+
+  /// No description provided for @profileLanguageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the app language. Some trip details are still shown in English.'**
+  String get profileLanguageHint;
+
+  /// No description provided for @profileYourStuff.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Stuff'**
+  String get profileYourStuff;
+
+  /// No description provided for @profileAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get profileAdmin;
+
+  /// No description provided for @profileAdminHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Role-protected admin dashboard'**
+  String get profileAdminHint;
+
+  /// No description provided for @profileAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get profileAccount;
+
+  /// No description provided for @profileSignOutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of Yatra on this device.'**
+  String get profileSignOutHint;
+
+  /// No description provided for @profileDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Yatra traveler'**
+  String get profileDefaultName;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
+  /// No description provided for @sosPolice.
+  ///
+  /// In en, this message translates to:
+  /// **'Police'**
+  String get sosPolice;
+
+  /// No description provided for @sosFire.
+  ///
+  /// In en, this message translates to:
+  /// **'Fire'**
+  String get sosFire;
+
+  /// No description provided for @sosAmbulance.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambulance'**
+  String get sosAmbulance;
+
+  /// No description provided for @sosTouristPolice.
+  ///
+  /// In en, this message translates to:
+  /// **'Tourist Police'**
+  String get sosTouristPolice;
+
+  /// No description provided for @sosProfileLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved profile information could not be loaded. You can still share your current location.'**
+  String get sosProfileLoadFailed;
+
+  /// No description provided for @sosLocationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read your location. Check location permissions and try again.'**
+  String get sosLocationFailed;
+
+  /// No description provided for @sosIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS never sends anything automatically. You review and share your location + emergency contact message below.'**
+  String get sosIntro;
+
+  /// No description provided for @sosEmergencyNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Numbers'**
+  String get sosEmergencyNumbers;
+
+  /// No description provided for @sosCurrentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Location'**
+  String get sosCurrentLocation;
+
+  /// No description provided for @sosLocationNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Location access is not allowed. Allow location permission for Yatra so SOS can pin where you are.'**
+  String get sosLocationNotAllowed;
+
+  /// No description provided for @sosOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Location Settings'**
+  String get sosOpenSettings;
+
+  /// No description provided for @sosShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share SOS Message'**
+  String get sosShare;
+
+  /// No description provided for @sosOpenMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open My Location in Google Maps'**
+  String get sosOpenMaps;
+
+  /// No description provided for @sosLoadingContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading emergency contact…'**
+  String get sosLoadingContact;
+
+  /// No description provided for @sosContactInProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add or update an emergency contact in Profile.'**
+  String get sosContactInProfile;
+
+  /// No description provided for @sosNoContact.
+  ///
+  /// In en, this message translates to:
+  /// **'No emergency contact saved yet.'**
+  String get sosNoContact;
+
+  /// No description provided for @sosNoContactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one in Profile so it is included in your SOS share message.'**
+  String get sosNoContactHint;
+
+  /// No description provided for @sosCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String sosCall(String name);
+
+  /// No description provided for @sosLocating.
+  ///
+  /// In en, this message translates to:
+  /// **'Locating you…'**
+  String get sosLocating;
+
+  /// No description provided for @sosNoLocationAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'No location access.'**
+  String get sosNoLocationAccess;
+
+  /// No description provided for @sosLocationApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not pin your exact location. Share message will note this and still work.'**
+  String get sosLocationApprox;
+
+  /// No description provided for @sosLocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Located. Your SOS message includes a Google Maps pin.'**
+  String get sosLocated;
+
+  /// No description provided for @sosDialFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the dialer. Dial {number}.'**
+  String sosDialFailed(String number);
+
+  /// No description provided for @offlineIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These features are coming with the offline-sync phase. This screen is a preview of the roadmap.'**
+  String get offlineIntro;
+
+  /// No description provided for @offlineComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming with Offline Sync'**
+  String get offlineComing;
+
+  /// No description provided for @offlineMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Google Maps'**
+  String get offlineMaps;
+
+  /// No description provided for @offlineMapsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the Google Maps area for your destination so it works without a connection during an emergency or in remote areas.'**
+  String get offlineMapsHint;
+
+  /// No description provided for @offlineComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get offlineComingSoon;
+
+  /// No description provided for @offlineSavedPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Tour Plans'**
+  String get offlineSavedPlans;
+
+  /// No description provided for @offlineSavedPlansHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your generated itineraries readable without data — route, stops, costs and your booked itinerary status.'**
+  String get offlineSavedPlansHint;
+
+  /// No description provided for @offlineSos.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline SOS Data'**
+  String get offlineSos;
+
+  /// No description provided for @offlineSosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the last-known location and emergency contact cached so SOS guidance is available without a connection.'**
+  String get offlineSosHint;
+
+  /// No description provided for @offlineWorksToday.
+  ///
+  /// In en, this message translates to:
+  /// **'What works today'**
+  String get offlineWorksToday;
+
+  /// No description provided for @offlineWorksMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps links open for legs you tap.'**
+  String get offlineWorksMaps;
+
+  /// No description provided for @offlineWorksView.
+  ///
+  /// In en, this message translates to:
+  /// **'View in Google Maps from both itinerary review and booking details.'**
+  String get offlineWorksView;
+
+  /// No description provided for @offlineWorksRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route is generated offline, no connection needed.'**
+  String get offlineWorksRoute;
+
+  /// No description provided for @commonTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Again'**
+  String get commonTryAgain;
+
+  /// No description provided for @bookingsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your bookings. Please try again.'**
+  String get bookingsLoadFailed;
+
+  /// No description provided for @bookingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 booking} other{{count} bookings}}'**
+  String bookingsCount(int count);
+
+  /// No description provided for @commonTravelers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 traveler} other{{count} travelers}}'**
+  String commonTravelers(int count);
+
+  /// No description provided for @bookingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking is no longer available.'**
+  String get bookingUnavailable;
+
+  /// No description provided for @bookingLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this booking. Please try again.'**
+  String get bookingLoadFailed;
+
+  /// No description provided for @bookingCancelFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel this booking request. Please try again.'**
+  String get bookingCancelFailed;
+
+  /// No description provided for @commonActionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this action on the device.'**
+  String get commonActionUnavailable;
+
+  /// No description provided for @bookingCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Booking Request?'**
+  String get bookingCancelTitle;
+
+  /// No description provided for @bookingCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pending booking request will be cancelled. The booking will remain in your booking history.'**
+  String get bookingCancelBody;
+
+  /// No description provided for @bookingKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Booking'**
+  String get bookingKeep;
+
+  /// No description provided for @bookingCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Booking'**
+  String get bookingCancel;
+
+  /// No description provided for @bookingCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking request cancelled.'**
+  String get bookingCancelled;
+
+  /// No description provided for @bookingReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking Reference: {code}'**
+  String bookingReference(String code);
+
+  /// No description provided for @bookingTripSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Summary'**
+  String get bookingTripSummary;
+
+  /// No description provided for @commonDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get commonDestination;
+
+  /// No description provided for @commonPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Package'**
+  String get commonPackage;
+
+  /// No description provided for @commonTripDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Dates'**
+  String get commonTripDates;
+
+  /// No description provided for @commonTripType.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Type'**
+  String get commonTripType;
+
+  /// No description provided for @commonDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get commonDuration;
+
+  /// No description provided for @commonTravelType.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel Type'**
+  String get commonTravelType;
+
+  /// No description provided for @commonTravelersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travelers'**
+  String get commonTravelersLabel;
+
+  /// No description provided for @commonAdults.
+  ///
+  /// In en, this message translates to:
+  /// **'Adults'**
+  String get commonAdults;
+
+  /// No description provided for @commonChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get commonChildren;
+
+  /// No description provided for @commonEstimatedCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated Trip Cost'**
+  String get commonEstimatedCost;
+
+  /// No description provided for @commonTripRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Route'**
+  String get commonTripRoute;
+
+  /// No description provided for @commonGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Going'**
+  String get commonGoing;
+
+  /// No description provided for @commonComingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Back'**
+  String get commonComingBack;
+
+  /// No description provided for @commonItinerary.
+  ///
+  /// In en, this message translates to:
+  /// **'Itinerary'**
+  String get commonItinerary;
+
+  /// No description provided for @bookingDaySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} — {items}'**
+  String bookingDaySummary(int day, String items);
+
+  /// No description provided for @commonLocalExplorationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Local exploration: use the transportation you selected in the Route Builder.'**
+  String get commonLocalExplorationNote;
 }
 
 class _AppLocalizationsDelegate

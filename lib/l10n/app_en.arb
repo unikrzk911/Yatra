@@ -136,5 +136,151 @@
       }
     }
   },
-  "homeAllRegions": "All"
+  "homeAllRegions": "All",
+  "commonName": "Name",
+  "commonPhone": "Phone",
+  "commonCancel": "Cancel",
+  "commonNotSet": "Not set",
+  "profileLogOut": "Log Out",
+  "commonEmergencyContact": "Emergency Contact",
+  "profileLoadFailed": "Unable to load your profile.",
+  "profileEdit": "Edit Profile",
+  "profileUpdated": "Profile updated.",
+  "profileUpdateFailed": "Unable to update profile. Please try again.",
+  "profileContactUpdated": "Emergency contact updated.",
+  "profileContactUpdateFailed": "Unable to update emergency contact. Please try again.",
+  "profileLanguageSaveFailed": "Unable to save language preference.",
+  "profileLogOutTitle": "Log out?",
+  "profileLogOutConfirm": "Are you sure you want to log out?",
+  "profilePersonalInfo": "Personal Info",
+  "profilePersonalInfoHint": "Your account information is saved to your Yatra profile.",
+  "profileTravelPreferences": "Travel Preferences",
+  "commonTouristType": "Tourist Type",
+  "profileNotSetYet": "Not set yet",
+  "profileNote": "Note",
+  "profileTouristTypeNote": "Your default tourist type is used to personalize pricing. Each planned trip keeps its own tourist type.",
+  "profileContactHint": "Included in your SOS share message.",
+  "profileNoContact": "No emergency contact saved. Add one so SOS can include it.",
+  "profileEditContact": "Edit Emergency Contact",
+  "profileLanguage": "Language",
+  "profileLanguageHint": "Choose the app language. Some trip details are still shown in English.",
+  "profileYourStuff": "Your Stuff",
+  "profileAdmin": "Admin",
+  "profileAdminHint": "Role-protected admin dashboard",
+  "profileAccount": "Account",
+  "profileSignOutHint": "Sign out of Yatra on this device.",
+  "profileDefaultName": "Yatra traveler",
+  "commonSave": "Save",
+  "sosPolice": "Police",
+  "sosFire": "Fire",
+  "sosAmbulance": "Ambulance",
+  "sosTouristPolice": "Tourist Police",
+  "sosProfileLoadFailed": "Saved profile information could not be loaded. You can still share your current location.",
+  "sosLocationFailed": "Could not read your location. Check location permissions and try again.",
+  "sosIntro": "SOS never sends anything automatically. You review and share your location + emergency contact message below.",
+  "sosEmergencyNumbers": "Emergency Numbers",
+  "sosCurrentLocation": "Current Location",
+  "sosLocationNotAllowed": "Location access is not allowed. Allow location permission for Yatra so SOS can pin where you are.",
+  "sosOpenSettings": "Open Location Settings",
+  "sosShare": "Share SOS Message",
+  "sosOpenMaps": "Open My Location in Google Maps",
+  "sosLoadingContact": "Loading emergency contact…",
+  "sosContactInProfile": "You can add or update an emergency contact in Profile.",
+  "sosNoContact": "No emergency contact saved yet.",
+  "sosNoContactHint": "Add one in Profile so it is included in your SOS share message.",
+  "sosCall": "Call {name}",
+  "@sosCall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sosLocating": "Locating you…",
+  "sosNoLocationAccess": "No location access.",
+  "sosLocationApprox": "Could not pin your exact location. Share message will note this and still work.",
+  "sosLocated": "Located. Your SOS message includes a Google Maps pin.",
+  "sosDialFailed": "Could not open the dialer. Dial {number}.",
+  "@sosDialFailed": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineIntro": "These features are coming with the offline-sync phase. This screen is a preview of the roadmap.",
+  "offlineComing": "Coming with Offline Sync",
+  "offlineMaps": "Offline Google Maps",
+  "offlineMapsHint": "Download the Google Maps area for your destination so it works without a connection during an emergency or in remote areas.",
+  "offlineComingSoon": "Coming soon",
+  "offlineSavedPlans": "Saved Tour Plans",
+  "offlineSavedPlansHint": "Keep your generated itineraries readable without data — route, stops, costs and your booked itinerary status.",
+  "offlineSos": "Offline SOS Data",
+  "offlineSosHint": "Keep the last-known location and emergency contact cached so SOS guidance is available without a connection.",
+  "offlineWorksToday": "What works today",
+  "offlineWorksMaps": "Google Maps links open for legs you tap.",
+  "offlineWorksView": "View in Google Maps from both itinerary review and booking details.",
+  "offlineWorksRoute": "Route is generated offline, no connection needed.",
+  "commonTryAgain": "Try Again",
+  "bookingsLoadFailed": "Could not load your bookings. Please try again.",
+  "bookingsCount": "{count, plural, =1{1 booking} other{{count} bookings}}",
+  "@bookingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonTravelers": "{count, plural, =1{1 traveler} other{{count} travelers}}",
+  "@commonTravelers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingUnavailable": "This booking is no longer available.",
+  "bookingLoadFailed": "Could not load this booking. Please try again.",
+  "bookingCancelFailed": "Could not cancel this booking request. Please try again.",
+  "commonActionUnavailable": "Could not open this action on the device.",
+  "bookingCancelTitle": "Cancel Booking Request?",
+  "bookingCancelBody": "Your pending booking request will be cancelled. The booking will remain in your booking history.",
+  "bookingKeep": "Keep Booking",
+  "bookingCancel": "Cancel Booking",
+  "bookingCancelled": "Booking request cancelled.",
+  "bookingReference": "Booking Reference: {code}",
+  "@bookingReference": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingTripSummary": "Trip Summary",
+  "commonDestination": "Destination",
+  "commonPackage": "Package",
+  "commonTripDates": "Trip Dates",
+  "commonTripType": "Trip Type",
+  "commonDuration": "Duration",
+  "commonTravelType": "Travel Type",
+  "commonTravelersLabel": "Travelers",
+  "commonAdults": "Adults",
+  "commonChildren": "Children",
+  "commonEstimatedCost": "Estimated Trip Cost",
+  "commonTripRoute": "Trip Route",
+  "commonGoing": "Going",
+  "commonComingBack": "Coming Back",
+  "commonItinerary": "Itinerary",
+  "bookingDaySummary": "Day {day} — {items}",
+  "@bookingDaySummary": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "commonLocalExplorationNote": "Local exploration: use the transportation you selected in the Route Builder."
 }

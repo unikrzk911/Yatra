@@ -340,4 +340,344 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get homeAllRegions => 'सबै';
+
+  @override
+  String get commonName => 'नाम';
+
+  @override
+  String get commonPhone => 'फोन';
+
+  @override
+  String get commonCancel => 'रद्द गर्नुहोस्';
+
+  @override
+  String get commonNotSet => 'सेट गरिएको छैन';
+
+  @override
+  String get profileLogOut => 'लग आउट';
+
+  @override
+  String get commonEmergencyContact => 'आपतकालीन सम्पर्क';
+
+  @override
+  String get profileLoadFailed => 'तपाईंको प्रोफाइल लोड गर्न सकिएन।';
+
+  @override
+  String get profileEdit => 'प्रोफाइल सम्पादन';
+
+  @override
+  String get profileUpdated => 'प्रोफाइल अद्यावधिक भयो।';
+
+  @override
+  String get profileUpdateFailed =>
+      'प्रोफाइल अद्यावधिक गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get profileContactUpdated => 'आपतकालीन सम्पर्क अद्यावधिक भयो।';
+
+  @override
+  String get profileContactUpdateFailed =>
+      'आपतकालीन सम्पर्क अद्यावधिक गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get profileLanguageSaveFailed => 'भाषा रोजाइ सुरक्षित गर्न सकिएन।';
+
+  @override
+  String get profileLogOutTitle => 'लग आउट गर्ने?';
+
+  @override
+  String get profileLogOutConfirm => 'के तपाईं पक्का लग आउट गर्न चाहनुहुन्छ?';
+
+  @override
+  String get profilePersonalInfo => 'व्यक्तिगत जानकारी';
+
+  @override
+  String get profilePersonalInfoHint =>
+      'तपाईंको खाताको जानकारी यात्रा प्रोफाइलमा सुरक्षित हुन्छ।';
+
+  @override
+  String get profileTravelPreferences => 'यात्रा रोजाइहरू';
+
+  @override
+  String get commonTouristType => 'पर्यटक प्रकार';
+
+  @override
+  String get profileNotSetYet => 'अहिलेसम्म सेट गरिएको छैन';
+
+  @override
+  String get profileNote => 'नोट';
+
+  @override
+  String get profileTouristTypeNote =>
+      'तपाईंको पूर्वनिर्धारित पर्यटक प्रकारले मूल्य निर्धारणमा मद्दत गर्छ। हरेक योजनाबद्ध यात्राले आफ्नै पर्यटक प्रकार राख्छ।';
+
+  @override
+  String get profileContactHint => 'तपाईंको SOS सन्देशमा समावेश हुन्छ।';
+
+  @override
+  String get profileNoContact =>
+      'कुनै आपतकालीन सम्पर्क सुरक्षित छैन। SOS मा समावेश गर्न एउटा थप्नुहोस्।';
+
+  @override
+  String get profileEditContact => 'आपतकालीन सम्पर्क सम्पादन';
+
+  @override
+  String get profileLanguage => 'भाषा';
+
+  @override
+  String get profileLanguageHint =>
+      'एपको भाषा छान्नुहोस्। केही यात्रा विवरणहरू अझै अंग्रेजीमा देखिन्छन्।';
+
+  @override
+  String get profileYourStuff => 'तपाईंका सामग्री';
+
+  @override
+  String get profileAdmin => 'प्रशासक';
+
+  @override
+  String get profileAdminHint => 'भूमिका-सुरक्षित प्रशासक ड्यासबोर्ड';
+
+  @override
+  String get profileAccount => 'खाता';
+
+  @override
+  String get profileSignOutHint => 'यो उपकरणमा यात्राबाट साइन आउट गर्नुहोस्।';
+
+  @override
+  String get profileDefaultName => 'यात्रा यात्री';
+
+  @override
+  String get commonSave => 'सुरक्षित गर्नुहोस्';
+
+  @override
+  String get sosPolice => 'प्रहरी';
+
+  @override
+  String get sosFire => 'दमकल';
+
+  @override
+  String get sosAmbulance => 'एम्बुलेन्स';
+
+  @override
+  String get sosTouristPolice => 'पर्यटक प्रहरी';
+
+  @override
+  String get sosProfileLoadFailed =>
+      'सुरक्षित प्रोफाइल जानकारी लोड हुन सकेन। तपाईं अझै आफ्नो हालको स्थान साझा गर्न सक्नुहुन्छ।';
+
+  @override
+  String get sosLocationFailed =>
+      'तपाईंको स्थान पढ्न सकिएन। स्थान अनुमति जाँच गरी फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get sosIntro =>
+      'SOS ले केही पनि आफैं पठाउँदैन। तलको स्थान र आपतकालीन सम्पर्क सन्देश तपाईं आफैं हेरेर साझा गर्नुहुन्छ।';
+
+  @override
+  String get sosEmergencyNumbers => 'आपतकालीन नम्बरहरू';
+
+  @override
+  String get sosCurrentLocation => 'हालको स्थान';
+
+  @override
+  String get sosLocationNotAllowed =>
+      'स्थान पहुँच अनुमति छैन। SOS ले तपाईं कहाँ हुनुहुन्छ भनी देखाउन यात्रालाई स्थान अनुमति दिनुहोस्।';
+
+  @override
+  String get sosOpenSettings => 'स्थान सेटिङ खोल्नुहोस्';
+
+  @override
+  String get sosShare => 'SOS सन्देश साझा गर्नुहोस्';
+
+  @override
+  String get sosOpenMaps => 'मेरो स्थान गुगल नक्सामा खोल्नुहोस्';
+
+  @override
+  String get sosLoadingContact => 'आपतकालीन सम्पर्क लोड हुँदैछ…';
+
+  @override
+  String get sosContactInProfile =>
+      'तपाईं प्रोफाइलमा आपतकालीन सम्पर्क थप्न वा परिवर्तन गर्न सक्नुहुन्छ।';
+
+  @override
+  String get sosNoContact => 'अहिलेसम्म कुनै आपतकालीन सम्पर्क सुरक्षित छैन।';
+
+  @override
+  String get sosNoContactHint =>
+      'SOS सन्देशमा समावेश गर्न प्रोफाइलमा एउटा थप्नुहोस्।';
+
+  @override
+  String sosCall(String name) {
+    return '$name लाई फोन गर्नुहोस्';
+  }
+
+  @override
+  String get sosLocating => 'तपाईंको स्थान खोज्दै…';
+
+  @override
+  String get sosNoLocationAccess => 'स्थान पहुँच छैन।';
+
+  @override
+  String get sosLocationApprox =>
+      'तपाईंको ठ्याक्कै स्थान पत्ता लागेन। सन्देशमा यो उल्लेख हुनेछ र साझा गर्न अझै मिल्छ।';
+
+  @override
+  String get sosLocated =>
+      'स्थान भेटियो। तपाईंको SOS सन्देशमा गुगल नक्साको पिन समावेश छ।';
+
+  @override
+  String sosDialFailed(String number) {
+    return 'डायलर खोल्न सकिएन। $number मा डायल गर्नुहोस्।';
+  }
+
+  @override
+  String get offlineIntro =>
+      'यी सुविधाहरू अफलाइन-सिंक चरणमा आउँदैछन्। यो स्क्रिन आगामी योजनाको झलक हो।';
+
+  @override
+  String get offlineComing => 'अफलाइन सिंकसँगै आउँदैछ';
+
+  @override
+  String get offlineMaps => 'अफलाइन गुगल नक्सा';
+
+  @override
+  String get offlineMapsHint =>
+      'आपतकाल वा दुर्गम क्षेत्रमा इन्टरनेट बिना पनि चलोस् भनी आफ्नो गन्तव्यको गुगल नक्सा क्षेत्र डाउनलोड गर्नुहोस्।';
+
+  @override
+  String get offlineComingSoon => 'छिट्टै आउँदैछ';
+
+  @override
+  String get offlineSavedPlans => 'सुरक्षित यात्रा योजनाहरू';
+
+  @override
+  String get offlineSavedPlansHint =>
+      'डाटा बिना पनि आफ्ना यात्रा योजनाहरू पढ्न मिल्ने बनाउनुहोस् — मार्ग, बिसौनी, खर्च र बुकिङको अवस्था।';
+
+  @override
+  String get offlineSos => 'अफलाइन SOS डाटा';
+
+  @override
+  String get offlineSosHint =>
+      'अन्तिम ज्ञात स्थान र आपतकालीन सम्पर्क सुरक्षित राख्नुहोस्, ताकि इन्टरनेट बिना पनि SOS सहायता उपलब्ध होस्।';
+
+  @override
+  String get offlineWorksToday => 'आज के चल्छ';
+
+  @override
+  String get offlineWorksMaps =>
+      'तपाईंले थिचेको यात्रा खण्डका लागि गुगल नक्सा लिङ्क खुल्छ।';
+
+  @override
+  String get offlineWorksView =>
+      'यात्रा योजना र बुकिङ विवरण दुवैबाट गुगल नक्सामा हेर्न सकिन्छ।';
+
+  @override
+  String get offlineWorksRoute => 'मार्ग अफलाइन बनाइन्छ, इन्टरनेट चाहिँदैन।';
+
+  @override
+  String get commonTryAgain => 'फेरि प्रयास गर्नुहोस्';
+
+  @override
+  String get bookingsLoadFailed =>
+      'तपाईंका बुकिङहरू लोड गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String bookingsCount(int count) {
+    return '$count बुकिङ';
+  }
+
+  @override
+  String commonTravelers(int count) {
+    return '$count यात्री';
+  }
+
+  @override
+  String get bookingUnavailable => 'यो बुकिङ अब उपलब्ध छैन।';
+
+  @override
+  String get bookingLoadFailed =>
+      'यो बुकिङ लोड गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get bookingCancelFailed =>
+      'यो बुकिङ अनुरोध रद्द गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get commonActionUnavailable => 'यो उपकरणमा यो काम खोल्न सकिएन।';
+
+  @override
+  String get bookingCancelTitle => 'बुकिङ अनुरोध रद्द गर्ने?';
+
+  @override
+  String get bookingCancelBody =>
+      'तपाईंको बाँकी बुकिङ अनुरोध रद्द हुनेछ। बुकिङ तपाईंको इतिहासमा रहनेछ।';
+
+  @override
+  String get bookingKeep => 'बुकिङ राख्नुहोस्';
+
+  @override
+  String get bookingCancel => 'बुकिङ रद्द गर्नुहोस्';
+
+  @override
+  String get bookingCancelled => 'बुकिङ अनुरोध रद्द भयो।';
+
+  @override
+  String bookingReference(String code) {
+    return 'बुकिङ सन्दर्भ: $code';
+  }
+
+  @override
+  String get bookingTripSummary => 'यात्रा सारांश';
+
+  @override
+  String get commonDestination => 'गन्तव्य';
+
+  @override
+  String get commonPackage => 'प्याकेज';
+
+  @override
+  String get commonTripDates => 'यात्रा मितिहरू';
+
+  @override
+  String get commonTripType => 'यात्रा प्रकार';
+
+  @override
+  String get commonDuration => 'अवधि';
+
+  @override
+  String get commonTravelType => 'यात्रा शैली';
+
+  @override
+  String get commonTravelersLabel => 'यात्रीहरू';
+
+  @override
+  String get commonAdults => 'वयस्कहरू';
+
+  @override
+  String get commonChildren => 'बालबालिका';
+
+  @override
+  String get commonEstimatedCost => 'अनुमानित यात्रा खर्च';
+
+  @override
+  String get commonTripRoute => 'यात्रा मार्ग';
+
+  @override
+  String get commonGoing => 'जाँदा';
+
+  @override
+  String get commonComingBack => 'फर्कंदा';
+
+  @override
+  String get commonItinerary => 'यात्रा तालिका';
+
+  @override
+  String bookingDaySummary(int day, String items) {
+    return 'दिन $day — $items';
+  }
+
+  @override
+  String get commonLocalExplorationNote =>
+      'स्थानीय भ्रमण: रुट बिल्डरमा छानेको यातायात प्रयोग गर्नुहोस्।';
 }

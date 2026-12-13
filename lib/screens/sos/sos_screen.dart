@@ -119,9 +119,7 @@ class _SosScreenState extends State<SosScreen> {
       setState(() {
         _profile = null;
         _profileLoading = false;
-        _profileError =
-            'Saved profile information could not be loaded. You can still '
-            'share your current location.';
+        _profileError = context.l10n.sosProfileLoadFailed;
       });
     }
   }
@@ -159,8 +157,7 @@ class _SosScreenState extends State<SosScreen> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error =
-            'Could not read your location. Check location permissions and try again.';
+        _error = context.l10n.sosLocationFailed;
       });
     }
   }
@@ -207,7 +204,6 @@ class _SosScreenState extends State<SosScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.sosTitle)),
       body: SafeArea(
@@ -224,9 +220,7 @@ class _SosScreenState extends State<SosScreen> {
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Text(
-                        'SOS never sends anything automatically. You review '
-                        'and share your location + emergency contact message '
-                        'below.',
+                        context.l10n.sosIntro,
                         style: AppType.bodyEmphasis,
                       ),
                     ),
@@ -235,7 +229,7 @@ class _SosScreenState extends State<SosScreen> {
               ),
               const SizedBox(height: AppSpacing.xl),
 
-              YatraSectionTitle(title: 'Emergency Numbers'),
+              YatraSectionTitle(title: context.l10n.sosEmergencyNumbers),
               const SizedBox(height: AppSpacing.md),
               YatraCard(
                 child: Column(
@@ -248,13 +242,13 @@ class _SosScreenState extends State<SosScreen> {
 
               const SizedBox(height: AppSpacing.xl),
 
-              YatraSectionTitle(title: 'Emergency Contact'),
+              YatraSectionTitle(title: context.l10n.commonEmergencyContact),
               const SizedBox(height: AppSpacing.md),
               YatraCard(child: _buildEmergencyContactCard()),
 
               const SizedBox(height: AppSpacing.xl),
 
-              YatraSectionTitle(title: 'Current Location'),
+              YatraSectionTitle(title: context.l10n.sosCurrentLocation),
               const SizedBox(height: AppSpacing.md),
               YatraCard(child: _buildLocationCard()),
 
@@ -272,14 +266,12 @@ class _SosScreenState extends State<SosScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _error ??
-                          'Location access is not allowed. Allow location '
-                              'permission for Yatra so SOS can pin where you are.',
+                      _error ?? context.l10n.sosLocationNotAllowed,
                       style: AppType.bodyEmphasis,
                     ),
                     const SizedBox(height: AppSpacing.lg),
                     YatraSecondaryButton(
-                      label: 'Open Location Settings',
+                      label: context.l10n.sosOpenSettings,
                       icon: Icons.settings,
                       onPressed: _openSettings,
                     ),
@@ -292,13 +284,13 @@ class _SosScreenState extends State<SosScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     YatraPrimaryButton(
-                      label: 'Share SOS Message',
+                      label: context.l10n.sosShare,
                       icon: Icons.emergency_share,
                       onPressed: _shareSos,
                     ),
                     const SizedBox(height: AppSpacing.md),
                     YatraSecondaryButton(
-                      label: 'Open My Location in Google Maps',
+                      label: context.l10n.sosOpenMaps,
                       icon: Icons.map_outlined,
                       onPressed: _openGoogleMaps,
                     ),
@@ -313,7 +305,7 @@ class _SosScreenState extends State<SosScreen> {
 
   Widget _buildEmergencyContactCard() {
     if (_profileLoading) {
-      return const Row(
+      return Row(
         children: [
           SizedBox(
             width: 18,
@@ -321,7 +313,7 @@ class _SosScreenState extends State<SosScreen> {
             child: CircularProgressIndicator(strokeWidth: 2),
           ),
           SizedBox(width: AppSpacing.md),
-          Text('Loading emergency contact…'),
+          Text(context.l10n.sosLoadingContact),
         ],
       );
     }
@@ -332,10 +324,7 @@ class _SosScreenState extends State<SosScreen> {
         children: [
           Text(_profileError!, style: AppType.caption),
           const SizedBox(height: AppSpacing.xs),
-          Text(
-            'You can add or update an emergency contact in Profile.',
-            style: AppType.caption,
-          ),
+          Text(context.l10n.sosContactInProfile, style: AppType.caption),
         ],
       );
     }
@@ -346,12 +335,9 @@ class _SosScreenState extends State<SosScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('No emergency contact saved yet.', style: AppType.bodyEmphasis),
+          Text(context.l10n.sosNoContact, style: AppType.bodyEmphasis),
           const SizedBox(height: AppSpacing.xs),
-          Text(
-            'Add one in Profile so it is included in your SOS share message.',
-            style: AppType.caption,
-          ),
+          Text(context.l10n.sosNoContactHint, style: AppType.caption),
         ],
       );
     }
@@ -375,7 +361,7 @@ class _SosScreenState extends State<SosScreen> {
               IconButton(
                 onPressed: () => _call(contactPhone),
                 icon: Icon(Icons.call, color: AppColors.primary),
-                tooltip: 'Call $contactName',
+                tooltip: context.l10n.sosCall(contactName),
               ),
           ],
         ),
@@ -385,7 +371,7 @@ class _SosScreenState extends State<SosScreen> {
 
   Widget _buildLocationCard() {
     if (_loading) {
-      return const Row(
+      return Row(
         children: [
           SizedBox(
             width: 18,
@@ -393,7 +379,7 @@ class _SosScreenState extends State<SosScreen> {
             child: CircularProgressIndicator(strokeWidth: 2),
           ),
           SizedBox(width: AppSpacing.md),
-          Text('Locating you…'),
+          Text(context.l10n.sosLocating),
         ],
       );
     }
@@ -403,23 +389,18 @@ class _SosScreenState extends State<SosScreen> {
         children: [
           Icon(Icons.location_off, color: AppColors.danger),
           const SizedBox(width: AppSpacing.md),
-          Expanded(child: Text(_error ?? 'No location access.')),
+          Expanded(child: Text(_error ?? context.l10n.sosNoLocationAccess)),
         ],
       );
     }
 
     final position = _position;
     if (position == null) {
-      return const Row(
+      return Row(
         children: [
           Icon(Icons.location_disabled, color: AppColors.warning),
           SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Text(
-              'Could not pin your exact location. Share message will note '
-              'this and still work.',
-            ),
-          ),
+          Expanded(child: Text(context.l10n.sosLocationApprox)),
         ],
       );
     }
@@ -439,10 +420,7 @@ class _SosScreenState extends State<SosScreen> {
           ],
         ),
         const SizedBox(height: AppSpacing.xs),
-        Text(
-          'Located. Your SOS message includes a Google Maps pin.',
-          style: AppType.caption,
-        ),
+        Text(context.l10n.sosLocated, style: AppType.caption),
       ],
     );
   }
@@ -455,13 +433,13 @@ class _SosScreenState extends State<SosScreen> {
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
         child: Row(
           children: [
-            Expanded(child: Text(label)),
+            Expanded(child: Text(_emergencyLabel(label))),
             Text(number, style: AppType.label),
             const SizedBox(width: AppSpacing.md),
             Icon(
               Icons.call,
               color: AppColors.primary,
-              semanticLabel: 'Call $label',
+              semanticLabel: context.l10n.sosCall(_emergencyLabel(label)),
             ),
           ],
         ),
@@ -469,14 +447,27 @@ class _SosScreenState extends State<SosScreen> {
     );
   }
 
+  /// Translated name for an entry of [kNepalEmergencyNumbers].
+  String _emergencyLabel(String label) {
+    final l10n = context.l10n;
+    return switch (label) {
+      'Police' => l10n.sosPolice,
+      'Fire' => l10n.sosFire,
+      'Ambulance' => l10n.sosAmbulance,
+      'Tourist Police' => l10n.sosTouristPolice,
+      _ => label,
+    };
+  }
+
   /// Opens the dialer with [number] filled in.
   Future<void> _call(String number) async {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     final opened = await launchUrl(emergencyDialUri(number));
 
     if (!opened) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Could not open the dialer. Dial $number.')),
+        SnackBar(content: Text(l10n.sosDialFailed(number))),
       );
     }
   }

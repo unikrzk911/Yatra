@@ -13,7 +13,6 @@ class OfflineAccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(
         title: Text(context.l10n.offlineTitle),
@@ -31,8 +30,7 @@ class OfflineAccessScreen extends StatelessWidget {
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Text(
-                      'These features are coming with the offline-sync '
-                      'phase. This screen is a preview of the roadmap.',
+                      context.l10n.offlineIntro,
                       style: AppType.bodyEmphasis,
                     ),
                   ),
@@ -41,40 +39,33 @@ class OfflineAccessScreen extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xl),
 
-            YatraSectionTitle(title: 'Coming with Offline Sync'),
+            YatraSectionTitle(title: context.l10n.offlineComing),
             const SizedBox(height: AppSpacing.md),
 
             _OfflineCard(
               icon: Icons.map_outlined,
-              title: 'Offline Google Maps',
-              description:
-                  'Download the Google Maps area for your destination so it '
-                  'works without a connection during an emergency or in '
-                  'remote areas.',
-              badge: 'Coming soon',
+              title: context.l10n.offlineMaps,
+              description: context.l10n.offlineMapsHint,
+              badge: context.l10n.offlineComingSoon,
             ),
             const SizedBox(height: AppSpacing.md),
             _OfflineCard(
               icon: Icons.route_outlined,
-              title: 'Saved Tour Plans',
-              description:
-                  'Keep your generated itineraries readable without data — '
-                  'route, stops, costs and your booked itinerary status.',
-              badge: 'Coming soon',
+              title: context.l10n.offlineSavedPlans,
+              description: context.l10n.offlineSavedPlansHint,
+              badge: context.l10n.offlineComingSoon,
             ),
             const SizedBox(height: AppSpacing.md),
             _OfflineCard(
               icon: Icons.emergency_outlined,
-              title: 'Offline SOS Data',
-              description:
-                  'Keep the last-known location and emergency contact cached '
-                  'so SOS guidance is available without a connection.',
-              badge: 'Coming soon',
+              title: context.l10n.offlineSos,
+              description: context.l10n.offlineSosHint,
+              badge: context.l10n.offlineComingSoon,
             ),
 
             const SizedBox(height: AppSpacing.xl),
 
-            YatraSectionTitle(title: 'What works today'),
+            YatraSectionTitle(title: context.l10n.offlineWorksToday),
             const SizedBox(height: AppSpacing.md),
             YatraCard(
               child: Column(
@@ -82,17 +73,15 @@ class OfflineAccessScreen extends StatelessWidget {
                 children: [
                   _TodayRow(
                     icon: Icons.check_circle_outline,
-                    text: 'Google Maps links open for legs you tap.',
+                    text: context.l10n.offlineWorksMaps,
                   ),
                   _TodayRow(
                     icon: Icons.check_circle_outline,
-                    text:
-                        'View in Google Maps from both itinerary review '
-                        'and booking details.',
+                    text: context.l10n.offlineWorksView,
                   ),
                   _TodayRow(
                     icon: Icons.check_circle_outline,
-                    text: 'Route is generated offline, no connection needed.',
+                    text: context.l10n.offlineWorksRoute,
                   ),
                 ],
               ),

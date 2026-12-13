@@ -16,8 +16,8 @@ import 'booking_details_screen.dart';
 /// Shown when the booking history could not be read.
 ///
 /// The raw backend error is never surfaced to the tourist.
-const String kMyBookingsLoadFailureMessage =
-    'Could not load your bookings. Please try again.';
+String kMyBookingsLoadFailureMessage(BuildContext context) =>
+    context.l10n.bookingsLoadFailed;
 
 /// The tourist's persistent list of itinerary booking requests.
 ///
@@ -96,14 +96,14 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
         setState(() => _loading = false);
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text(kMyBookingsLoadFailureMessage)),
+          SnackBar(content: Text(kMyBookingsLoadFailureMessage(context))),
         );
 
         return;
       }
 
       setState(() {
-        _error = kMyBookingsLoadFailureMessage;
+        _error = kMyBookingsLoadFailureMessage(context);
         _loading = false;
       });
     }
@@ -170,7 +170,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
               YatraEmptyState(icon: Icons.cloud_off_outlined, message: error),
               const SizedBox(height: AppSpacing.lg),
               YatraPrimaryButton(
-                label: 'Try Again',
+                label: context.l10n.commonTryAgain,
                 icon: Icons.refresh,
                 onPressed: () => _loadBookings(),
               ),
@@ -194,8 +194,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
         padding: const EdgeInsets.all(AppSpacing.screen),
         children: [
           Text(
-            '${bookings.length} booking'
-            '${bookings.length == 1 ? '' : 's'}',
+            context.l10n.bookingsCount(bookings.length),
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: AppSpacing.md),
@@ -291,7 +290,7 @@ class _BookingCard extends StatelessWidget {
               const Icon(Icons.people_outline, size: 16),
               const SizedBox(width: AppSpacing.xs),
               Text(
-                '${booking.groupSize} travelers',
+                context.l10n.commonTravelers(booking.groupSize),
                 style: textTheme.bodySmall,
               ),
               const Spacer(),

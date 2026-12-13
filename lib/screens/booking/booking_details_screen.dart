@@ -16,17 +16,17 @@ import '../../widgets/booking_status_chip.dart';
 import '../../widgets/yatra_components.dart';
 
 /// Shown when the booking document is gone or not owned by this user.
-const String kBookingUnavailableMessage =
-    'This booking is no longer available.';
+String kBookingUnavailableMessage(BuildContext context) =>
+    context.l10n.bookingUnavailable;
 
 /// Shown when the booking could not be read. The backend error is never
 /// surfaced to the tourist.
-const String kBookingLoadFailureMessage =
-    'Could not load this booking. Please try again.';
+String kBookingLoadFailureMessage(BuildContext context) =>
+    context.l10n.bookingLoadFailed;
 
 /// Shown when the cancellation write fails.
-const String kBookingCancelFailureMessage =
-    'Could not cancel this booking request. Please try again.';
+String kBookingCancelFailureMessage(BuildContext context) =>
+    context.l10n.bookingCancelFailed;
 
 /// Full detail view of a single itinerary booking request.
 ///
@@ -108,14 +108,14 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
         setState(() => _loadingBooking = false);
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text(kBookingLoadFailureMessage)),
+          SnackBar(content: Text(kBookingLoadFailureMessage(context))),
         );
 
         return;
       }
 
       setState(() {
-        _bookingError = kBookingLoadFailureMessage;
+        _bookingError = kBookingLoadFailureMessage(context);
         _loadingBooking = false;
       });
     }
@@ -130,9 +130,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
 
     if (!opened && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not open this action on the device.'),
-        ),
+        SnackBar(content: Text(context.l10n.commonActionUnavailable)),
       );
     }
   }
@@ -150,19 +148,16 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Cancel Booking Request?'),
-        content: const Text(
-          'Your pending booking request will be cancelled. The booking will '
-          'remain in your booking history.',
-        ),
+        title: Text(context.l10n.bookingCancelTitle),
+        content: Text(context.l10n.bookingCancelBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Keep Booking'),
+            child: Text(context.l10n.bookingKeep),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Cancel Booking'),
+            child: Text(context.l10n.bookingCancel),
           ),
         ],
       ),
@@ -183,7 +178,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
         setState(() => _cancelling = false);
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text(kBookingCancelFailureMessage)),
+          SnackBar(content: Text(kBookingCancelFailureMessage(context))),
         );
       }
 
@@ -196,7 +191,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
 
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('Booking request cancelled.')));
+    ).showSnackBar(SnackBar(content: Text(context.l10n.bookingCancelled)));
 
     // Reload so Firestore remains the source of truth for the new status.
     await _loadBooking(showLoader: false);
@@ -208,7 +203,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
 
     if (_loadingBooking) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Booking Details')),
+        appBar: AppBar(title: Text(context.l10n.bookingsDetailsTitle)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -217,7 +212,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
 
     if (booking == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Booking Details')),
+        appBar: AppBar(title: Text(context.l10n.bookingsDetailsTitle)),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.screen),
@@ -228,12 +223,12 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   icon: _bookingError == null
                       ? Icons.event_busy_outlined
                       : Icons.cloud_off_outlined,
-                  message: _bookingError ?? kBookingUnavailableMessage,
+                  message: _bookingError ?? kBookingUnavailableMessage(context),
                 ),
                 if (_bookingError != null) ...[
                   const SizedBox(height: AppSpacing.lg),
                   YatraPrimaryButton(
-                    label: 'Try Again',
+                    label: context.l10n.commonTryAgain,
                     icon: Icons.refresh,
                     onPressed: () => _loadBooking(),
                   ),
@@ -251,9 +246,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
         booking.route.isRoundTrip && booking.route.returnSegments.isNotEmpty;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(context.l10n.bookingsDetailsTitle),
-      ),
+      appBar: AppBar(title: Text(context.l10n.bookingsDetailsTitle)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.screen),
@@ -266,7 +259,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     // The user-facing reference is the booking code; the
                     // Firestore document ID is never shown.
                     child: Text(
-                      'Booking Reference: ${booking.bookingCode}',
+                      context.l10n.bookingReference(booking.bookingCode),
                       style: textTheme.titleMedium,
                     ),
                   ),
@@ -275,56 +268,56 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               ),
               const SizedBox(height: AppSpacing.xl),
 
-              YatraSectionTitle(title: 'Trip Summary'),
+              YatraSectionTitle(title: context.l10n.bookingTripSummary),
               const SizedBox(height: AppSpacing.md),
               YatraCard(
                 child: Column(
                   children: [
                     YatraInfoRow(
-                      label: 'Destination',
+                      label: context.l10n.commonDestination,
                       value: booking.destination,
                     ),
                     if (booking.packageTitle != null)
                       YatraInfoRow(
-                        label: 'Package',
+                        label: context.l10n.commonPackage,
                         value: booking.packageTitle!,
                       ),
                     YatraInfoRow(
-                      label: 'Trip Dates',
+                      label: context.l10n.commonTripDates,
                       value:
                           '${_formatDate(booking.startDate)} – '
                           '${_formatDate(booking.endDate)}',
                     ),
                     YatraInfoRow(
-                      label: 'Trip Type',
+                      label: context.l10n.commonTripType,
                       value: booking.tripTypeLabel,
                     ),
                     YatraInfoRow(
-                      label: 'Duration',
-                      value: '${booking.duration} days',
+                      label: context.l10n.commonDuration,
+                      value: context.l10n.commonDays(booking.duration),
                     ),
                     YatraInfoRow(
-                      label: 'Tourist Type',
+                      label: context.l10n.commonTouristType,
                       value: booking.touristType,
                     ),
                     YatraInfoRow(
-                      label: 'Travel Type',
+                      label: context.l10n.commonTravelType,
                       value: booking.travelType,
                     ),
                     YatraInfoRow(
-                      label: 'Travelers',
+                      label: context.l10n.commonTravelersLabel,
                       value: '${booking.groupSize}',
                     ),
                     YatraInfoRow(
-                      label: 'Adults',
+                      label: context.l10n.commonAdults,
                       value: '${booking.adultCount}',
                     ),
                     YatraInfoRow(
-                      label: 'Children',
+                      label: context.l10n.commonChildren,
                       value: '${booking.childCount}',
                     ),
                     YatraInfoRow(
-                      label: 'Estimated Trip Cost',
+                      label: context.l10n.commonEstimatedCost,
                       value: TripCostEstimator.formatInCurrency(
                         booking.estimatedCost,
                         booking.currency,
@@ -337,17 +330,20 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
 
               const SizedBox(height: AppSpacing.xl),
 
-              YatraSectionTitle(title: 'Trip Route'),
+              YatraSectionTitle(title: context.l10n.commonTripRoute),
               const SizedBox(height: AppSpacing.md),
               YatraCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _routeLine('Going', booking.route.routeDescription),
+                    _routeLine(
+                      context.l10n.commonGoing,
+                      booking.route.routeDescription,
+                    ),
                     if (hasReturn) ...[
                       const SizedBox(height: AppSpacing.sm),
                       _routeLine(
-                        'Coming Back',
+                        context.l10n.commonComingBack,
                         _returnRouteDescription(booking.route),
                       ),
                     ],
@@ -359,7 +355,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
 
               const SizedBox(height: AppSpacing.xl),
 
-              YatraSectionTitle(title: 'Itinerary'),
+              YatraSectionTitle(title: context.l10n.commonItinerary),
               const SizedBox(height: AppSpacing.md),
               YatraCard(
                 child: Column(
@@ -369,8 +365,13 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                         child: Text(
-                          'Day ${day.day} — '
-                          '${day.items.map((item) => item.title).take(2).join(' • ')}',
+                          context.l10n.bookingDaySummary(
+                            day.day,
+                            day.items
+                                .map((item) => item.title)
+                                .take(2)
+                                .join(' • '),
+                          ),
                           style: textTheme.bodyMedium,
                         ),
                       ),
@@ -396,9 +397,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        YatraSectionTitle(
-          title: context.l10n.bookingsCoordinator,
-        ),
+        YatraSectionTitle(title: context.l10n.bookingsCoordinator),
         const SizedBox(height: AppSpacing.md),
         YatraCard(
           child: booking.assignedCoordinator == null
@@ -432,9 +431,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     final route = booking.route;
 
     if (route.isLocalExploration) {
-      return const Text(
-        'Local exploration: use the transportation you selected in the '
-        'Route Builder.',
+      return Text(
+        context.l10n.commonLocalExplorationNote,
         style: TextStyle(fontSize: 13, color: AppColors.onSurfaceHint),
       );
     }

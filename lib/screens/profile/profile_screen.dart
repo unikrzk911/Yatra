@@ -115,7 +115,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (!mounted) return;
 
       setState(() {
-        _profileError = 'Unable to load your profile.';
+        _profileError = context.l10n.profileLoadFailed;
         _loadingProfile = false;
       });
     }
@@ -157,10 +157,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final currentPhone = profile?.phone ?? '';
 
     final result = await _showTextFields(
-      title: 'Edit Profile',
-      fields: (label: 'Name', initial: currentName, icon: Icons.person_outline),
+      title: context.l10n.profileEdit,
+      fields: (
+        label: context.l10n.commonName,
+        initial: currentName,
+        icon: Icons.person_outline,
+      ),
       fieldsB: (
-        label: 'Phone',
+        label: context.l10n.commonPhone,
         initial: currentPhone,
         icon: Icons.phone_outlined,
       ),
@@ -193,15 +197,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Profile updated.')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.profileUpdated)));
     } catch (_) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Unable to update profile. Please try again.'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.profileUpdateFailed)));
     }
   }
 
@@ -211,14 +213,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final profile = _effectiveProfile;
 
     final result = await _showTextFields(
-      title: 'Emergency Contact',
+      title: context.l10n.commonEmergencyContact,
       fields: (
-        label: 'Name',
+        label: context.l10n.commonName,
         initial: profile?.emergencyContactName ?? '',
         icon: Icons.person_outline,
       ),
       fieldsB: (
-        label: 'Phone',
+        label: context.l10n.commonPhone,
         initial: profile?.emergencyContactPhone ?? '',
         icon: Icons.phone_outlined,
       ),
@@ -250,17 +252,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Emergency contact updated.')),
+        SnackBar(content: Text(context.l10n.profileContactUpdated)),
       );
     } catch (_) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Unable to update emergency contact. Please try again.',
-          ),
-        ),
+        SnackBar(content: Text(context.l10n.profileContactUpdateFailed)),
       );
     }
   }
@@ -287,7 +285,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Unable to save language preference.')),
+        SnackBar(content: Text(context.l10n.profileLanguageSaveFailed)),
       );
     }
   }
@@ -308,20 +306,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Log out?'),
-        content: const Text(
-          'Are you sure you want to log out?',
+        title: Text(context.l10n.profileLogOutTitle),
+        content: Text(
+          context.l10n.profileLogOutConfirm,
           textAlign: TextAlign.center,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.commonCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
-            child: const Text('Log Out'),
+            child: Text(context.l10n.profileLogOut),
           ),
         ],
       ),
@@ -401,12 +399,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final emergencyContactPhone = profile?.emergencyContactPhone;
 
     final displayPhone = phone == null || phone.trim().isEmpty
-        ? 'Not set'
+        ? context.l10n.commonNotSet
         : phone;
 
     final displayEmergencyPhone =
         emergencyContactPhone == null || emergencyContactPhone.trim().isEmpty
-        ? 'Not set'
+        ? context.l10n.commonNotSet
         : emergencyContactPhone;
 
     return Scaffold(
@@ -435,7 +433,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     TextButton(
                       onPressed: _loadProfile,
-                      child: const Text('Retry'),
+                      child: Text(context.l10n.commonRetry),
                     ),
                   ],
                 ),
@@ -447,34 +445,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             const SizedBox(height: AppSpacing.xxl),
 
-            const YatraSectionTitle(
-              title: 'Personal Info',
-              subtitle:
-                  'Your account information is saved to your Yatra profile.',
+            YatraSectionTitle(
+              title: context.l10n.profilePersonalInfo,
+              subtitle: context.l10n.profilePersonalInfoHint,
             ),
-
-            const SizedBox(height: AppSpacing.md),
-
-            YatraCard(
-              child: Column(
-                children: [
-                  YatraInfoRow(label: 'Name', value: displayName),
-                  YatraInfoRow(label: 'Phone', value: displayPhone),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: AppSpacing.md),
-
-            YatraSecondaryButton(
-              label: 'Edit Profile',
-              icon: Icons.edit_outlined,
-              onPressed: _loadingProfile ? null : _editProfile,
-            ),
-
-            const SizedBox(height: AppSpacing.xxl),
-
-            const YatraSectionTitle(title: 'Travel Preferences'),
 
             const SizedBox(height: AppSpacing.md),
 
@@ -482,18 +456,45 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Column(
                 children: [
                   YatraInfoRow(
-                    label: 'Tourist Type',
-                    value: touristType ?? 'Not set yet',
+                    label: context.l10n.commonName,
+                    value: displayName,
+                  ),
+                  YatraInfoRow(
+                    label: context.l10n.commonPhone,
+                    value: displayPhone,
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: AppSpacing.md),
+
+            YatraSecondaryButton(
+              label: context.l10n.profileEdit,
+              icon: Icons.edit_outlined,
+              onPressed: _loadingProfile ? null : _editProfile,
+            ),
+
+            const SizedBox(height: AppSpacing.xxl),
+
+            YatraSectionTitle(title: context.l10n.profileTravelPreferences),
+
+            const SizedBox(height: AppSpacing.md),
+
+            YatraCard(
+              child: Column(
+                children: [
+                  YatraInfoRow(
+                    label: context.l10n.commonTouristType,
+                    value: touristType ?? context.l10n.profileNotSetYet,
                     emphasized:
                         touristType != null && touristType.trim().isNotEmpty,
                   ),
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: AppSpacing.xs),
                     child: YatraInfoRow(
-                      label: 'Note',
-                      value:
-                          'Your default tourist type is used to personalize pricing. '
-                          'Each planned trip keeps its own tourist type.',
+                      label: context.l10n.profileNote,
+                      value: context.l10n.profileTouristTypeNote,
                     ),
                   ),
                 ],
@@ -502,28 +503,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             const SizedBox(height: AppSpacing.xxl),
 
-            const YatraSectionTitle(
-              title: 'Emergency Contact',
-              subtitle: 'Included in your SOS share message.',
+            YatraSectionTitle(
+              title: context.l10n.commonEmergencyContact,
+              subtitle: context.l10n.profileContactHint,
             ),
 
             const SizedBox(height: AppSpacing.md),
 
             YatraCard(
               child: (emergencyContactName ?? '').trim().isEmpty
-                  ? const Text(
-                      'No emergency contact saved. '
-                      'Add one so SOS can include it.',
-                      style: AppType.caption,
-                    )
+                  ? Text(context.l10n.profileNoContact, style: AppType.caption)
                   : Column(
                       children: [
                         YatraInfoRow(
-                          label: 'Name',
+                          label: context.l10n.commonName,
                           value: emergencyContactName!,
                         ),
                         YatraInfoRow(
-                          label: 'Phone',
+                          label: context.l10n.commonPhone,
                           value: displayEmergencyPhone,
                         ),
                       ],
@@ -533,18 +530,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: AppSpacing.md),
 
             YatraSecondaryButton(
-              label: 'Edit Emergency Contact',
+              label: context.l10n.profileEditContact,
               icon: Icons.person_add_alt_outlined,
               onPressed: _loadingProfile ? null : _editEmergencyContact,
             ),
 
             const SizedBox(height: AppSpacing.xxl),
 
-            const YatraSectionTitle(
-              title: 'Language',
-              subtitle:
-                  'Select the UI language for the new screens. '
-                  'Full app translation is not available yet.',
+            YatraSectionTitle(
+              title: context.l10n.profileLanguage,
+              subtitle: context.l10n.profileLanguageHint,
             ),
 
             const SizedBox(height: AppSpacing.md),
@@ -576,7 +571,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             const SizedBox(height: AppSpacing.xxl),
 
-            const YatraSectionTitle(title: 'Your Stuff'),
+            YatraSectionTitle(title: context.l10n.profileYourStuff),
 
             const SizedBox(height: AppSpacing.md),
 
@@ -585,12 +580,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   _menuRow(
                     icon: Icons.confirmation_num_outlined,
-                    label: 'My Bookings',
+                    label: context.l10n.homeMyBookings,
                     onTap: _openBookings,
                   ),
                   _menuRow(
                     icon: Icons.cloud_off_outlined,
-                    label: 'Offline Access',
+                    label: context.l10n.offlineTitle,
                     onTap: _openOffline,
                   ),
 
@@ -602,8 +597,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       !PreviewModeScope.isActive(context))
                     _menuRow(
                       icon: Icons.admin_panel_settings_outlined,
-                      label: 'Admin',
-                      caption: 'Role-protected admin dashboard',
+                      label: context.l10n.profileAdmin,
+                      caption: context.l10n.profileAdminHint,
                       onTap: _openAdmin,
                     ),
                 ],
@@ -612,9 +607,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             const SizedBox(height: AppSpacing.xxl),
 
-            const YatraSectionTitle(
-              title: 'Account',
-              subtitle: 'Sign out of Yatra on this device.',
+            YatraSectionTitle(
+              title: context.l10n.profileAccount,
+              subtitle: context.l10n.profileSignOutHint,
             ),
 
             const SizedBox(height: AppSpacing.md),
@@ -629,7 +624,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     foregroundColor: Colors.white,
                   ),
                   icon: const Icon(Icons.logout, size: 20),
-                  label: const Text('Log Out'),
+                  label: Text(context.l10n.profileLogOut),
                 ),
               ),
             ),
@@ -643,10 +638,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   String _firebaseName() {
     try {
-      return FirebaseAuth.instance.currentUser?.displayName ?? 'Yatra traveler';
+      return FirebaseAuth.instance.currentUser?.displayName ??
+          context.l10n.profileDefaultName;
     } catch (_) {
       // Firebase is not initialized in some widget tests.
-      return 'Yatra traveler';
+      return context.l10n.profileDefaultName;
     }
   }
 
@@ -742,14 +738,14 @@ class _EditFieldsDialogState extends State<_EditFieldsDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.commonCancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, (
             _controllerA.text.trim(),
             _controllerB.text.trim(),
           )),
-          child: const Text('Save'),
+          child: Text(context.l10n.commonSave),
         ),
       ],
     );

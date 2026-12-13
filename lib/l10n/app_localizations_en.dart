@@ -346,4 +346,357 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeAllRegions => 'All';
+
+  @override
+  String get commonName => 'Name';
+
+  @override
+  String get commonPhone => 'Phone';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonNotSet => 'Not set';
+
+  @override
+  String get profileLogOut => 'Log Out';
+
+  @override
+  String get commonEmergencyContact => 'Emergency Contact';
+
+  @override
+  String get profileLoadFailed => 'Unable to load your profile.';
+
+  @override
+  String get profileEdit => 'Edit Profile';
+
+  @override
+  String get profileUpdated => 'Profile updated.';
+
+  @override
+  String get profileUpdateFailed =>
+      'Unable to update profile. Please try again.';
+
+  @override
+  String get profileContactUpdated => 'Emergency contact updated.';
+
+  @override
+  String get profileContactUpdateFailed =>
+      'Unable to update emergency contact. Please try again.';
+
+  @override
+  String get profileLanguageSaveFailed => 'Unable to save language preference.';
+
+  @override
+  String get profileLogOutTitle => 'Log out?';
+
+  @override
+  String get profileLogOutConfirm => 'Are you sure you want to log out?';
+
+  @override
+  String get profilePersonalInfo => 'Personal Info';
+
+  @override
+  String get profilePersonalInfoHint =>
+      'Your account information is saved to your Yatra profile.';
+
+  @override
+  String get profileTravelPreferences => 'Travel Preferences';
+
+  @override
+  String get commonTouristType => 'Tourist Type';
+
+  @override
+  String get profileNotSetYet => 'Not set yet';
+
+  @override
+  String get profileNote => 'Note';
+
+  @override
+  String get profileTouristTypeNote =>
+      'Your default tourist type is used to personalize pricing. Each planned trip keeps its own tourist type.';
+
+  @override
+  String get profileContactHint => 'Included in your SOS share message.';
+
+  @override
+  String get profileNoContact =>
+      'No emergency contact saved. Add one so SOS can include it.';
+
+  @override
+  String get profileEditContact => 'Edit Emergency Contact';
+
+  @override
+  String get profileLanguage => 'Language';
+
+  @override
+  String get profileLanguageHint =>
+      'Choose the app language. Some trip details are still shown in English.';
+
+  @override
+  String get profileYourStuff => 'Your Stuff';
+
+  @override
+  String get profileAdmin => 'Admin';
+
+  @override
+  String get profileAdminHint => 'Role-protected admin dashboard';
+
+  @override
+  String get profileAccount => 'Account';
+
+  @override
+  String get profileSignOutHint => 'Sign out of Yatra on this device.';
+
+  @override
+  String get profileDefaultName => 'Yatra traveler';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get sosPolice => 'Police';
+
+  @override
+  String get sosFire => 'Fire';
+
+  @override
+  String get sosAmbulance => 'Ambulance';
+
+  @override
+  String get sosTouristPolice => 'Tourist Police';
+
+  @override
+  String get sosProfileLoadFailed =>
+      'Saved profile information could not be loaded. You can still share your current location.';
+
+  @override
+  String get sosLocationFailed =>
+      'Could not read your location. Check location permissions and try again.';
+
+  @override
+  String get sosIntro =>
+      'SOS never sends anything automatically. You review and share your location + emergency contact message below.';
+
+  @override
+  String get sosEmergencyNumbers => 'Emergency Numbers';
+
+  @override
+  String get sosCurrentLocation => 'Current Location';
+
+  @override
+  String get sosLocationNotAllowed =>
+      'Location access is not allowed. Allow location permission for Yatra so SOS can pin where you are.';
+
+  @override
+  String get sosOpenSettings => 'Open Location Settings';
+
+  @override
+  String get sosShare => 'Share SOS Message';
+
+  @override
+  String get sosOpenMaps => 'Open My Location in Google Maps';
+
+  @override
+  String get sosLoadingContact => 'Loading emergency contact…';
+
+  @override
+  String get sosContactInProfile =>
+      'You can add or update an emergency contact in Profile.';
+
+  @override
+  String get sosNoContact => 'No emergency contact saved yet.';
+
+  @override
+  String get sosNoContactHint =>
+      'Add one in Profile so it is included in your SOS share message.';
+
+  @override
+  String sosCall(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get sosLocating => 'Locating you…';
+
+  @override
+  String get sosNoLocationAccess => 'No location access.';
+
+  @override
+  String get sosLocationApprox =>
+      'Could not pin your exact location. Share message will note this and still work.';
+
+  @override
+  String get sosLocated =>
+      'Located. Your SOS message includes a Google Maps pin.';
+
+  @override
+  String sosDialFailed(String number) {
+    return 'Could not open the dialer. Dial $number.';
+  }
+
+  @override
+  String get offlineIntro =>
+      'These features are coming with the offline-sync phase. This screen is a preview of the roadmap.';
+
+  @override
+  String get offlineComing => 'Coming with Offline Sync';
+
+  @override
+  String get offlineMaps => 'Offline Google Maps';
+
+  @override
+  String get offlineMapsHint =>
+      'Download the Google Maps area for your destination so it works without a connection during an emergency or in remote areas.';
+
+  @override
+  String get offlineComingSoon => 'Coming soon';
+
+  @override
+  String get offlineSavedPlans => 'Saved Tour Plans';
+
+  @override
+  String get offlineSavedPlansHint =>
+      'Keep your generated itineraries readable without data — route, stops, costs and your booked itinerary status.';
+
+  @override
+  String get offlineSos => 'Offline SOS Data';
+
+  @override
+  String get offlineSosHint =>
+      'Keep the last-known location and emergency contact cached so SOS guidance is available without a connection.';
+
+  @override
+  String get offlineWorksToday => 'What works today';
+
+  @override
+  String get offlineWorksMaps => 'Google Maps links open for legs you tap.';
+
+  @override
+  String get offlineWorksView =>
+      'View in Google Maps from both itinerary review and booking details.';
+
+  @override
+  String get offlineWorksRoute =>
+      'Route is generated offline, no connection needed.';
+
+  @override
+  String get commonTryAgain => 'Try Again';
+
+  @override
+  String get bookingsLoadFailed =>
+      'Could not load your bookings. Please try again.';
+
+  @override
+  String bookingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings',
+      one: '1 booking',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commonTravelers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count travelers',
+      one: '1 traveler',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookingUnavailable => 'This booking is no longer available.';
+
+  @override
+  String get bookingLoadFailed =>
+      'Could not load this booking. Please try again.';
+
+  @override
+  String get bookingCancelFailed =>
+      'Could not cancel this booking request. Please try again.';
+
+  @override
+  String get commonActionUnavailable =>
+      'Could not open this action on the device.';
+
+  @override
+  String get bookingCancelTitle => 'Cancel Booking Request?';
+
+  @override
+  String get bookingCancelBody =>
+      'Your pending booking request will be cancelled. The booking will remain in your booking history.';
+
+  @override
+  String get bookingKeep => 'Keep Booking';
+
+  @override
+  String get bookingCancel => 'Cancel Booking';
+
+  @override
+  String get bookingCancelled => 'Booking request cancelled.';
+
+  @override
+  String bookingReference(String code) {
+    return 'Booking Reference: $code';
+  }
+
+  @override
+  String get bookingTripSummary => 'Trip Summary';
+
+  @override
+  String get commonDestination => 'Destination';
+
+  @override
+  String get commonPackage => 'Package';
+
+  @override
+  String get commonTripDates => 'Trip Dates';
+
+  @override
+  String get commonTripType => 'Trip Type';
+
+  @override
+  String get commonDuration => 'Duration';
+
+  @override
+  String get commonTravelType => 'Travel Type';
+
+  @override
+  String get commonTravelersLabel => 'Travelers';
+
+  @override
+  String get commonAdults => 'Adults';
+
+  @override
+  String get commonChildren => 'Children';
+
+  @override
+  String get commonEstimatedCost => 'Estimated Trip Cost';
+
+  @override
+  String get commonTripRoute => 'Trip Route';
+
+  @override
+  String get commonGoing => 'Going';
+
+  @override
+  String get commonComingBack => 'Coming Back';
+
+  @override
+  String get commonItinerary => 'Itinerary';
+
+  @override
+  String bookingDaySummary(int day, String items) {
+    return 'Day $day — $items';
+  }
+
+  @override
+  String get commonLocalExplorationNote =>
+      'Local exploration: use the transportation you selected in the Route Builder.';
 }

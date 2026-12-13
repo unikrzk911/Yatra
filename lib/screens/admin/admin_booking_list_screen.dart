@@ -138,7 +138,6 @@ class _AdminBookingListScreenState extends State<AdminBookingListScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.adminBookings)),
       body: SafeArea(

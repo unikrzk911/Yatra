@@ -330,12 +330,13 @@ class _LoginScreenState extends State<LoginScreen> {
   /// Sends a password-reset email to the address typed in the email field.
   Future<void> _showForgotPassword(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     final email = _emailController.text.trim();
 
     if (_emailError != null) {
       setState(() => _showErrors = true);
       messenger.showSnackBar(
-        SnackBar(content: Text(context.l10n.loginResetNeedsEmail)),
+        SnackBar(content: Text(l10n.loginResetNeedsEmail)),
       );
       return;
     }
@@ -343,7 +344,7 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       await const FirebasePasswordResetService().sendPasswordResetEmail(email);
       messenger.showSnackBar(
-        SnackBar(content: Text(context.l10n.loginResetSent(email))),
+        SnackBar(content: Text(l10n.loginResetSent(email))),
       );
     } on FirebaseAuthException catch (e) {
       debugPrint('Password reset failed: ${e.code}');
@@ -351,8 +352,8 @@ class _LoginScreenState extends State<LoginScreen> {
         SnackBar(
           content: Text(
             e.code == 'invalid-email'
-                ? context.l10n.authEmailAddressInvalid
-                : context.l10n.loginResetFailed,
+                ? l10n.authEmailAddressInvalid
+                : l10n.loginResetFailed,
           ),
         ),
       );
