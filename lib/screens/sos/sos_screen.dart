@@ -52,6 +52,19 @@ String buildSosMessage({
   ].join('\n');
 }
 
+/// Nepal emergency numbers shown on the SOS screen, in display order.
+const kNepalEmergencyNumbers = <({String label, String number})>[
+  (label: 'Police', number: '100'),
+  (label: 'Fire', number: '101'),
+  (label: 'Ambulance', number: '102'),
+  (label: 'Tourist Police', number: '1144'),
+];
+
+/// The dialer URI for [number]. Opens the phone app with the number filled in;
+/// the user still presses call, so no CALL_PHONE permission is needed.
+Uri emergencyDialUri(String number) =>
+    Uri(scheme: 'tel', path: number.replaceAll(RegExp(r'[^0-9+]'), ''));
+
 /// SOS screen. Location is read on-device, profile details are loaded from
 /// Firestore, and the user explicitly shares the prepared message. Nothing is
 /// sent automatically.
@@ -223,6 +236,19 @@ class _SosScreenState extends State<SosScreen> {
               ),
               const SizedBox(height: AppSpacing.xl),
 
+              YatraSectionTitle(title: 'Emergency Numbers'),
+              const SizedBox(height: AppSpacing.md),
+              YatraCard(
+                child: Column(
+                  children: [
+                    for (final entry in kNepalEmergencyNumbers)
+                      _numberRow(entry.label, entry.number),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: AppSpacing.xl),
+
               YatraSectionTitle(title: 'Emergency Contact'),
               const SizedBox(height: AppSpacing.md),
               YatraCard(child: _buildEmergencyContactCard()),
@@ -279,20 +305,6 @@ class _SosScreenState extends State<SosScreen> {
                     ),
                   ],
                 ),
-
-              const SizedBox(height: AppSpacing.xl),
-
-              YatraSectionTitle(title: 'Emergency Numbers'),
-              const SizedBox(height: AppSpacing.md),
-              YatraCard(
-                child: Column(
-                  children: [
-                    _numberRow('Police', '100'),
-                    _numberRow('Fire', '101'),
-                    _numberRow('Ambulance', '102'),
-                  ],
-                ),
-              ),
             ],
           ),
         ),
@@ -330,6 +342,7 @@ class _SosScreenState extends State<SosScreen> {
     }
 
     final contactName = _profile?.emergencyContactName?.trim() ?? '';
+    final contactPhone = _profile?.emergencyContactPhone?.trim() ?? '';
     if (contactName.isEmpty) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -347,11 +360,25 @@ class _SosScreenState extends State<SosScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(contactName, style: AppType.bodyEmphasis),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          _profile?.emergencyContactPhone?.trim() ?? '',
-          style: AppType.caption,
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(contactName, style: AppType.bodyEmphasis),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(contactPhone, style: AppType.caption),
+                ],
+              ),
+            ),
+            if (contactPhone.isNotEmpty)
+              IconButton(
+                onPressed: () => _call(contactPhone),
+                icon: Icon(Icons.call, color: AppColors.primary),
+                tooltip: 'Call $contactName',
+              ),
+          ],
         ),
       ],
     );
@@ -422,14 +449,36 @@ class _SosScreenState extends State<SosScreen> {
   }
 
   Widget _numberRow(String label, String number) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-      child: Row(
-        children: [
-          Expanded(child: Text(label)),
-          Text(number, style: AppType.label),
-        ],
+    return InkWell(
+      onTap: () => _call(number),
+      borderRadius: BorderRadius.circular(AppRadius.sm),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+        child: Row(
+          children: [
+            Expanded(child: Text(label)),
+            Text(number, style: AppType.label),
+            const SizedBox(width: AppSpacing.md),
+            Icon(
+              Icons.call,
+              color: AppColors.primary,
+              semanticLabel: 'Call $label',
+            ),
+          ],
+        ),
       ),
     );
+  }
+
+  /// Opens the dialer with [number] filled in.
+  Future<void> _call(String number) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final opened = await launchUrl(emergencyDialUri(number));
+
+    if (!opened) {
+      messenger.showSnackBar(
+        SnackBar(content: Text('Could not open the dialer. Dial $number.')),
+      );
+    }
   }
 }
