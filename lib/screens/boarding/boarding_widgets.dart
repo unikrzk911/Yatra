@@ -50,9 +50,7 @@ class _ExplorationDayStepper extends StatelessWidget {
               children: [
                 Text(stop, style: textTheme.titleSmall),
                 Text(
-                  days == 1
-                      ? '1 day of exploration'
-                      : '$days days of exploration',
+                  context.l10n.boardExplorationDays(days),
                   style: AppType.caption,
                 ),
               ],
@@ -157,7 +155,7 @@ class _RouteCostSummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Route Cost Summary', style: textTheme.titleMedium),
+          Text(context.l10n.boardCostSummary, style: textTheme.titleMedium),
           const SizedBox(height: AppSpacing.md),
           if (segments.isNotEmpty) ...[
             ...segments.map(
@@ -190,7 +188,7 @@ class _RouteCostSummaryCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Transport total',
+                  context.l10n.boardTransportTotal,
                   style: textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -209,7 +207,7 @@ class _RouteCostSummaryCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Estimated trip total',
+                  context.l10n.boardTripTotal,
                   style: textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -229,7 +227,7 @@ class _RouteCostSummaryCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Your budget',
+                  context.l10n.boardYourBudget,
                   style: textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),

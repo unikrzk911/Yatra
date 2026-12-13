@@ -530,5 +530,222 @@
   "placeRecommendedTrip": "Recommended Trip",
   "placeEntryFee": "Entry Fee",
   "placeEntryFeeDomestic": "Entry Fee (Domestic)",
-  "placeEntryFeeInternational": "Entry Fee (International)"
+  "placeEntryFeeInternational": "Entry Fee (International)",
+  "boardLocalKathmandu": "Explore Kathmandu and nearby Kathmandu Valley attractions without travelling to another city.",
+  "boardLocalPokhara": "Explore Pokhara and nearby attractions without travelling to another city.",
+  "boardLocalChitwan": "Explore Chitwan and nearby attractions without travelling to another city.",
+  "boardLocalGeneric": "Explore local attractions without travelling to another destination.",
+  "boardPlacesKathmandu": "Kathmandu Durbar Square, Swayambhunath, Pashupatinath, Boudhanath and more.",
+  "boardPlacesPokhara": "Phewa Lake, Davis Falls, World Peace Pagoda, Sarangkot and more.",
+  "boardPlacesChitwan": "Chitwan National Park, Sauraha, Rapti River, Tharu culture and more.",
+  "boardPlacesGeneric": "Explore recommended local attractions.",
+  "boardTripTypeHint": "Choose how you want to go and come back.",
+  "boardOneWay": "One Way",
+  "boardOneWayHint": "Travel to your destination only",
+  "boardRoundTrip": "Round Trip",
+  "boardRoundTripHint": "Plan your return journey too",
+  "boardAutoReturn": "Automatic Return",
+  "boardCustomReturn": "Custom Return",
+  "boardAutoReturnHint": "Return using the reverse of your outgoing route.",
+  "boardCustomReturnHint": "Choose different places to visit on your way back.",
+  "boardAutoReturnNote": "Automatic return uses your outgoing route in reverse.",
+  "boardCustomReturnTitle": "Custom Return Journey",
+  "boardUseAutomatic": "Use Automatic",
+  "boardReturningFrom": "Returning from: {dest}",
+  "@boardReturningFrom": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "boardReturningTo": "Returning to: {place}",
+  "@boardReturningTo": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "boardCurrentLocation": "Current location: {place}",
+  "@boardCurrentLocation": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "boardWhereNext": "Where do you want to go next?",
+  "boardChooseReturnNext": "Choose next return destination",
+  "boardHowTravel": "How will you travel?",
+  "boardChooseTransport": "Choose transportation",
+  "boardAddReturn": "Add to Return Journey",
+  "boardContinueReturn": "Continue planning your return until you reach {place}.",
+  "@boardContinueReturn": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "boardYourReturn": "Your Return Journey",
+  "boardLegStay": "{transport} • Stay: {count, plural, =1{1 day} other{{count} days}}",
+  "@boardLegStay": {
+    "placeholders": {
+      "transport": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boardRemove": "Remove",
+  "boardTooShort": "This plan needs at least {minimum} days, but your selected dates provide {days} days.",
+  "@boardTooShort": {
+    "placeholders": {
+      "minimum": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardHowExplore": "How will you explore locally?",
+  "boardHowExploreHint": "Choose how you want to travel between the recommended local attractions.",
+  "boardLocalTransport": "Local transportation: {mode}",
+  "@boardLocalTransport": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "boardFrom": "From",
+  "boardTo": "To",
+  "boardTransportLeg": "Transportation: {from} → {to}",
+  "@boardTransportLeg": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSelected": "Selected: {value}",
+  "@boardSelected": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "boardExploreLocally": "Explore {place} Locally",
+  "@boardExploreLocally": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "boardLocalSelected": "Local Exploration Selected",
+  "boardLocalSelectedHint": "Local exploration selected. Choose how you want to travel around {place}.",
+  "@boardLocalSelectedHint": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "boardTravelInstead": "Travel from another location instead",
+  "boardSelectStart": "Select start",
+  "boardBoardingPoint": "Boarding Point",
+  "boardWhereBegin": "Where does your journey begin?",
+  "boardChooseStart": "Choose where you want to start",
+  "boardStartHint": "Choose a starting location and then build your journey one leg at a time.",
+  "boardChangeRoute": "Change Route",
+  "boardChooseTransportTitle": "Choose Transportation",
+  "boardChooseYourTransport": "Choose Your Transportation",
+  "boardExploringLocally": "You are exploring {place} locally.",
+  "@boardExploringLocally": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "boardBuildRoute": "Build your route to {dest} and pick how you get there — every leg, your way.",
+  "@boardBuildRoute": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "boardLocalOrTravel": "Choose local exploration or travel here from another location.",
+  "boardOr": "OR",
+  "boardFromTo": "From {from} to {dest}.",
+  "@boardFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "boardNextStop": "Next stop",
+  "boardChooseNext": "Choose next location",
+  "boardAddLeg": "Add Route Leg",
+  "boardRemoveLeg": "Remove Last Leg",
+  "boardStayDays": "Stay / Exploration Days",
+  "boardStayDaysHint": "How many days will you spend staying at each arrival on your route?",
+  "boardReturnJourney": "Return Journey",
+  "boardReturnRoute": "{dest} → {place}.",
+  "@boardReturnRoute": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "boardLocalReady": "Local exploration of {place} is ready. You will explore by {mode}.",
+  "@boardLocalReady": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "boardReached": "You have reached {dest}.",
+  "@boardReached": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "boardReturnComplete": "Return journey complete.",
+  "boardExplorationDays": "{count, plural, =1{1 day of exploration} other{{count} days of exploration}}",
+  "@boardExplorationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCostSummary": "Route Cost Summary",
+  "boardTransportTotal": "Transport total",
+  "boardTripTotal": "Estimated trip total",
+  "boardYourBudget": "Your budget"
 }

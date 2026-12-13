@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../../l10n/l10n.dart';
 import '../../theme/app_theme.dart';
 import '../../models/package_model.dart';
 import '../../models/place_model.dart';
@@ -269,39 +270,32 @@ class _BoardingScreenState extends State<BoardingScreen> {
   String get localDescription {
     switch (_normalize(widget.destination)) {
       case 'kathmandu':
-        return 'Explore Kathmandu and nearby Kathmandu Valley '
-            'attractions without travelling to another city.';
+        return context.l10n.boardLocalKathmandu;
 
       case 'pokhara':
-        return 'Explore Pokhara and nearby attractions without '
-            'travelling to another city.';
+        return context.l10n.boardLocalPokhara;
 
       case 'chitwan':
-        return 'Explore Chitwan and nearby attractions without '
-            'travelling to another city.';
+        return context.l10n.boardLocalChitwan;
 
       default:
-        return 'Explore local attractions without travelling '
-            'to another destination.';
+        return context.l10n.boardLocalGeneric;
     }
   }
 
   String get localPlacesHint {
     switch (_normalize(widget.destination)) {
       case 'kathmandu':
-        return 'Kathmandu Durbar Square, Swayambhunath, '
-            'Pashupatinath, Boudhanath and more.';
+        return context.l10n.boardPlacesKathmandu;
 
       case 'pokhara':
-        return 'Phewa Lake, Davis Falls, World Peace Pagoda, '
-            'Sarangkot and more.';
+        return context.l10n.boardPlacesPokhara;
 
       case 'chitwan':
-        return 'Chitwan National Park, Sauraha, Rapti River, '
-            'Tharu culture and more.';
+        return context.l10n.boardPlacesChitwan;
 
       default:
-        return 'Explore recommended local attractions.';
+        return context.l10n.boardPlacesGeneric;
     }
   }
 
@@ -981,8 +975,8 @@ class _BoardingScreenState extends State<BoardingScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _journeyHeader(
-          title: 'Trip Type',
-          subtitle: 'Choose how you want to go and come back.',
+          title: context.l10n.commonTripType,
+          subtitle: context.l10n.boardTripTypeHint,
           icon: Icons.sync_alt,
         ),
         const SizedBox(height: AppSpacing.md),
@@ -991,8 +985,8 @@ class _BoardingScreenState extends State<BoardingScreen> {
             Expanded(
               child: _tripTypeCard(
                 direction: TripDirection.oneWay,
-                title: 'One Way',
-                subtitle: 'Travel to your destination only',
+                title: context.l10n.boardOneWay,
+                subtitle: context.l10n.boardOneWayHint,
                 icon: Icons.arrow_forward,
               ),
             ),
@@ -1000,8 +994,8 @@ class _BoardingScreenState extends State<BoardingScreen> {
             Expanded(
               child: _tripTypeCard(
                 direction: TripDirection.roundTrip,
-                title: 'Round Trip',
-                subtitle: 'Plan your return journey too',
+                title: context.l10n.boardRoundTrip,
+                subtitle: context.l10n.boardRoundTripHint,
                 icon: Icons.sync_alt,
               ),
             ),
@@ -1088,10 +1082,12 @@ class _BoardingScreenState extends State<BoardingScreen> {
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
 
-    final title = automatic ? 'Automatic Return' : 'Custom Return';
+    final title = automatic
+        ? context.l10n.boardAutoReturn
+        : context.l10n.boardCustomReturn;
     final subtitle = automatic
-        ? 'Return using the reverse of your outgoing route.'
-        : 'Choose different places to visit on your way back.';
+        ? context.l10n.boardAutoReturnHint
+        : context.l10n.boardCustomReturnHint;
     final icon = automatic ? Icons.sync_alt : Icons.tune;
 
     return Material(
@@ -1195,7 +1191,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
           ],
           const SizedBox(height: AppSpacing.md),
           Text(
-            'Automatic return uses your outgoing route in reverse.',
+            context.l10n.boardAutoReturnNote,
             style: AppType.caption.copyWith(height: 1.4),
           ),
         ],
@@ -1216,35 +1212,44 @@ class _BoardingScreenState extends State<BoardingScreen> {
         Row(
           children: [
             Expanded(
-              child: Text('Custom Return Journey', style: textTheme.titleLarge),
+              child: Text(
+                context.l10n.boardCustomReturnTitle,
+                style: textTheme.titleLarge,
+              ),
             ),
             TextButton(
               onPressed: _useAutomaticReturnRoute,
-              child: const Text('Use Automatic'),
+              child: Text(context.l10n.boardUseAutomatic),
             ),
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          'Returning from: ${widget.destination}',
+          context.l10n.boardReturningFrom(widget.destination),
           style: textTheme.bodyMedium,
         ),
         const SizedBox(height: AppSpacing.xs),
-        Text('Returning to: $boarding', style: textTheme.bodyMedium),
+        Text(
+          context.l10n.boardReturningTo(boarding),
+          style: textTheme.bodyMedium,
+        ),
         const SizedBox(height: AppSpacing.xs),
-        Text('Current location: $from', style: textTheme.bodyMedium),
+        Text(
+          context.l10n.boardCurrentLocation(from),
+          style: textTheme.bodyMedium,
+        ),
 
         const SizedBox(height: AppSpacing.lg),
 
-        Text('Where do you want to go next?', style: textTheme.titleLarge),
+        Text(context.l10n.boardWhereNext, style: textTheme.titleLarge),
 
         const SizedBox(height: AppSpacing.sm),
 
         DropdownButtonFormField<String>(
           initialValue: selectedReturnNextPoint,
           isExpanded: true,
-          decoration: const InputDecoration(
-            hintText: 'Choose next return destination',
+          decoration: InputDecoration(
+            hintText: context.l10n.boardChooseReturnNext,
             prefixIcon: Icon(Icons.place_outlined),
           ),
           items: returnDestinationOptions
@@ -1258,7 +1263,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
 
         if (selectedReturnNextPoint != null) ...[
           const SizedBox(height: AppSpacing.md),
-          Text('How will you travel?', style: textTheme.titleLarge),
+          Text(context.l10n.boardHowTravel, style: textTheme.titleLarge),
           const SizedBox(height: AppSpacing.sm),
           _transportSelectionHint(
             selected: selectedReturnTransportation,
@@ -1273,8 +1278,8 @@ class _BoardingScreenState extends State<BoardingScreen> {
             selectedItemBuilder: (context) => _selectedTransportItems(
               transportOptionsForRoute(from, selectedReturnNextPoint!),
             ),
-            decoration: const InputDecoration(
-              hintText: 'Choose transportation',
+            decoration: InputDecoration(
+              hintText: context.l10n.boardChooseTransport,
               prefixIcon: Icon(Icons.directions_bus_outlined),
             ),
             items: _transportItems(
@@ -1293,7 +1298,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
             selectedReturnTransportation != null) ...[
           const SizedBox(height: AppSpacing.sm),
           YatraSecondaryButton(
-            label: 'Add to Return Journey',
+            label: context.l10n.boardAddReturn,
             icon: Icons.add,
             expanded: false,
             onPressed: _addReturnLeg,
@@ -1318,7 +1323,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
               ),
             ),
             child: Text(
-              'Continue planning your return until you reach $boarding.',
+              context.l10n.boardContinueReturn(boarding),
               style: textTheme.bodySmall?.copyWith(height: 1.4),
             ),
           ),
@@ -1338,7 +1343,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Your Return Journey', style: textTheme.titleMedium),
+          Text(context.l10n.boardYourReturn, style: textTheme.titleMedium),
           const SizedBox(height: AppSpacing.md),
           for (var i = 0; i < returnSegments.length; i++) ...[
             Row(
@@ -1355,10 +1360,10 @@ class _BoardingScreenState extends State<BoardingScreen> {
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       Text(
-                        '${returnSegments[i].transportation} '
-                        '• Stay: '
-                        '${returnStopExplorationDays[returnSegments[i].to] ?? 0} '
-                        'day(s)',
+                        context.l10n.boardLegStay(
+                          returnSegments[i].transportation,
+                          returnStopExplorationDays[returnSegments[i].to] ?? 0,
+                        ),
                         style: AppType.caption.copyWith(height: 1.4),
                       ),
                     ],
@@ -1371,7 +1376,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
                     size: 20,
                     color: AppColors.danger,
                   ),
-                  tooltip: 'Remove',
+                  tooltip: context.l10n.boardRemove,
                 ),
               ],
             ),
@@ -1399,8 +1404,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
         border: Border.all(color: AppColors.danger.withValues(alpha: 0.4)),
       ),
       child: Text(
-        'This plan needs at least $minimum days, but your selected '
-        'dates provide $_tripDuration days.',
+        context.l10n.boardTooShort(minimum, _tripDuration),
         style: textTheme.bodySmall?.copyWith(height: 1.4),
       ),
     );
@@ -1486,10 +1490,8 @@ class _BoardingScreenState extends State<BoardingScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _journeyHeader(
-            title: 'How will you explore locally?',
-            subtitle:
-                'Choose how you want to travel between '
-                'the recommended local attractions.',
+            title: context.l10n.boardHowExplore,
+            subtitle: context.l10n.boardHowExploreHint,
             icon: Icons.directions_walk_outlined,
           ),
 
@@ -1614,8 +1616,9 @@ class _BoardingScreenState extends State<BoardingScreen> {
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(
-                      'Local transportation: '
-                      '$selectedLocalTransportation',
+                      context.l10n.boardLocalTransport(
+                        selectedLocalTransportation ?? '',
+                      ),
                       style: textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -1642,7 +1645,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
       children: [
         Expanded(
           child: _routeStop(
-            label: 'From',
+            label: context.l10n.boardFrom,
             value: from,
             icon: Icons.trip_origin,
             color: AppColors.primary,
@@ -1657,7 +1660,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
         ),
         Expanded(
           child: _routeStop(
-            label: 'To',
+            label: context.l10n.boardTo,
             value: to,
             icon: Icons.location_on_outlined,
             color: AppColors.accent,
@@ -1753,7 +1756,10 @@ class _BoardingScreenState extends State<BoardingScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     if (selected == null) {
-      return Text('Transportation: $from → $to', style: AppType.caption);
+      return Text(
+        context.l10n.boardTransportLeg(from, to),
+        style: AppType.caption,
+      );
     }
 
     return Container(
@@ -1769,7 +1775,10 @@ class _BoardingScreenState extends State<BoardingScreen> {
           const Icon(Icons.check_circle, size: 20, color: AppColors.primary),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
-            child: Text('Selected: $selected', style: textTheme.bodyMedium),
+            child: Text(
+              context.l10n.boardSelected(selected),
+              style: textTheme.bodyMedium,
+            ),
           ),
         ],
       ),
@@ -1812,7 +1821,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Explore $localDestinationName Locally',
+                      context.l10n.boardExploreLocally(localDestinationName),
                       style: textTheme.titleMedium,
                     ),
                     const SizedBox(height: AppSpacing.xs),
@@ -1854,8 +1863,8 @@ class _BoardingScreenState extends State<BoardingScreen> {
 
           YatraPrimaryButton(
             label: exploreLocally
-                ? 'Local Exploration Selected'
-                : 'Explore $localDestinationName Locally',
+                ? context.l10n.boardLocalSelected
+                : context.l10n.boardExploreLocally(localDestinationName),
             icon: exploreLocally ? Icons.check_circle : Icons.explore_outlined,
             onPressed: exploreLocally ? null : _selectLocalExploration,
           ),
@@ -1879,9 +1888,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(
-                      'Local exploration selected. '
-                      'Choose how you want to travel around '
-                      '$localDestinationName.',
+                      context.l10n.boardLocalSelectedHint(localDestinationName),
                       style: textTheme.bodyMedium,
                     ),
                   ),
@@ -1894,7 +1901,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
             TextButton.icon(
               onPressed: _selectNormalRoute,
               icon: const Icon(Icons.route_outlined),
-              label: const Text('Travel from another location instead'),
+              label: Text(context.l10n.boardTravelInstead),
             ),
           ],
         ],
@@ -1913,15 +1920,15 @@ class _BoardingScreenState extends State<BoardingScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _routeConnector(
-            from: selectedBoardingPoint ?? 'Select start',
+            from: selectedBoardingPoint ?? context.l10n.boardSelectStart,
             to: widget.destination,
           ),
 
           const SizedBox(height: AppSpacing.xl),
 
           _journeyHeader(
-            title: 'Boarding Point',
-            subtitle: 'Where does your journey begin?',
+            title: context.l10n.boardBoardingPoint,
+            subtitle: context.l10n.boardWhereBegin,
             icon: Icons.trip_origin_outlined,
           ),
 
@@ -1930,8 +1937,8 @@ class _BoardingScreenState extends State<BoardingScreen> {
           DropdownButtonFormField<String>(
             initialValue: selectedBoardingPoint,
             isExpanded: true,
-            decoration: const InputDecoration(
-              hintText: 'Choose where you want to start',
+            decoration: InputDecoration(
+              hintText: context.l10n.boardChooseStart,
               prefixIcon: Icon(Icons.location_on_outlined),
             ),
             items: boardingPoints
@@ -1947,18 +1954,14 @@ class _BoardingScreenState extends State<BoardingScreen> {
 
           const SizedBox(height: AppSpacing.md),
 
-          Text(
-            'Choose a starting location and then '
-            'build your journey one leg at a time.',
-            style: AppType.caption,
-          ),
+          Text(context.l10n.boardStartHint, style: AppType.caption),
 
           if (selectedBoardingPoint != null) ...[
             const SizedBox(height: AppSpacing.lg),
             TextButton.icon(
               onPressed: _selectNormalRoute,
               icon: const Icon(Icons.refresh),
-              label: const Text('Change Route'),
+              label: Text(context.l10n.boardChangeRoute),
             ),
           ],
         ],
@@ -1991,7 +1994,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
       child: SafeArea(
         top: false,
         child: YatraPrimaryButton(
-          label: 'Continue',
+          label: context.l10n.commonContinue,
           icon: Icons.arrow_forward,
           onPressed: enabled ? _continue : null,
         ),
@@ -2029,7 +2032,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
         !_budgetBlocksTrip;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Choose Transportation')),
+      appBar: AppBar(title: Text(context.l10n.boardChooseTransportTitle)),
       body: SafeArea(
         child: Column(
           children: [
@@ -2044,7 +2047,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
                     // HEADER
                     // ==========================================
                     Text(
-                      'Choose Your Transportation',
+                      context.l10n.boardChooseYourTransport,
                       style: textTheme.headlineMedium,
                     ),
 
@@ -2052,12 +2055,10 @@ class _BoardingScreenState extends State<BoardingScreen> {
 
                     Text(
                       isLocalExploration
-                          ? 'You are exploring '
-                                '$localDestinationName locally.'
-                          : 'Build your route to '
-                                '${widget.destination} and pick '
-                                'how you get there — every leg, '
-                                'your way.',
+                          ? context.l10n.boardExploringLocally(
+                              localDestinationName,
+                            )
+                          : context.l10n.boardBuildRoute(widget.destination),
                       style: textTheme.bodyLarge,
                     ),
 
@@ -2077,9 +2078,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
                     if (supportsLocalExploration) ...[
                       _journeyHeader(
                         title: localDestinationName,
-                        subtitle:
-                            'Choose local exploration or '
-                            'travel here from another location.',
+                        subtitle: context.l10n.boardLocalOrTravel,
                         icon: localDestinationIcon,
                       ),
 
@@ -2107,7 +2106,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
                                 horizontal: AppSpacing.md,
                               ),
                               child: Text(
-                                'OR',
+                                context.l10n.boardOr,
                                 style: AppType.caption.copyWith(
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -2131,7 +2130,9 @@ class _BoardingScreenState extends State<BoardingScreen> {
                       YatraCard(
                         padding: const EdgeInsets.all(AppSpacing.lg),
                         child: _routeConnector(
-                          from: selectedBoardingPoint ?? 'Select start',
+                          from:
+                              selectedBoardingPoint ??
+                              context.l10n.boardSelectStart,
                           to: widget.destination,
                         ),
                       ),
@@ -2158,8 +2159,8 @@ class _BoardingScreenState extends State<BoardingScreen> {
                       ],
 
                       _journeyHeader(
-                        title: 'Boarding Point',
-                        subtitle: 'Where does your journey begin?',
+                        title: context.l10n.boardBoardingPoint,
+                        subtitle: context.l10n.boardWhereBegin,
                         icon: Icons.trip_origin_outlined,
                       ),
 
@@ -2168,8 +2169,8 @@ class _BoardingScreenState extends State<BoardingScreen> {
                       DropdownButtonFormField<String>(
                         initialValue: selectedBoardingPoint,
                         isExpanded: true,
-                        decoration: const InputDecoration(
-                          hintText: 'Choose where you want to start',
+                        decoration: InputDecoration(
+                          hintText: context.l10n.boardChooseStart,
                           prefixIcon: Icon(Icons.location_on_outlined),
                         ),
                         items: boardingPoints
@@ -2191,24 +2192,28 @@ class _BoardingScreenState extends State<BoardingScreen> {
                       const SizedBox(height: AppSpacing.xxl + AppSpacing.md),
 
                       _journeyHeader(
-                        title: 'Going',
-                        subtitle:
-                            'From ${currentLocation!} '
-                            'to ${widget.destination}.',
+                        title: context.l10n.commonGoing,
+                        subtitle: context.l10n.boardFromTo(
+                          currentLocation!,
+                          widget.destination,
+                        ),
                         icon: Icons.navigation_outlined,
                       ),
 
                       const SizedBox(height: AppSpacing.md),
 
-                      Text('Next stop', style: textTheme.titleLarge),
+                      Text(
+                        context.l10n.boardNextStop,
+                        style: textTheme.titleLarge,
+                      ),
 
                       const SizedBox(height: AppSpacing.sm),
 
                       DropdownButtonFormField<String>(
                         initialValue: selectedNextPoint,
                         isExpanded: true,
-                        decoration: const InputDecoration(
-                          hintText: 'Choose next location',
+                        decoration: InputDecoration(
+                          hintText: context.l10n.boardChooseNext,
                           prefixIcon: Icon(Icons.place_outlined),
                         ),
                         items: nextLocations
@@ -2227,7 +2232,10 @@ class _BoardingScreenState extends State<BoardingScreen> {
                       // Transportation appears ONLY after
                       // the intermediate destination is chosen.
                       if (transportChosen) ...[
-                        Text('Transportation', style: textTheme.titleLarge),
+                        Text(
+                          context.l10n.commonTransportation,
+                          style: textTheme.titleLarge,
+                        ),
 
                         const SizedBox(height: AppSpacing.sm),
 
@@ -2250,8 +2258,8 @@ class _BoardingScreenState extends State<BoardingScreen> {
                                   selectedNextPoint!,
                                 ),
                               ),
-                          decoration: const InputDecoration(
-                            hintText: 'Choose transportation',
+                          decoration: InputDecoration(
+                            hintText: context.l10n.boardChooseTransport,
                             prefixIcon: Icon(Icons.directions_bus_outlined),
                           ),
                           items: _transportItems(
@@ -2271,7 +2279,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
 
                         if (canAddLeg)
                           YatraSecondaryButton(
-                            label: 'Add Route Leg',
+                            label: context.l10n.boardAddLeg,
                             icon: Icons.add,
                             expanded: false,
                             onPressed: _addRouteLeg,
@@ -2288,7 +2296,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
                         child: TextButton.icon(
                           onPressed: _removeLastLeg,
                           icon: const Icon(Icons.undo),
-                          label: const Text('Remove Last Leg'),
+                          label: Text(context.l10n.boardRemoveLeg),
                         ),
                       ),
 
@@ -2305,10 +2313,8 @@ class _BoardingScreenState extends State<BoardingScreen> {
                       const SizedBox(height: AppSpacing.xl),
 
                       _journeyHeader(
-                        title: 'Stay / Exploration Days',
-                        subtitle:
-                            'How many days will you spend staying at '
-                            'each arrival on your route?',
+                        title: context.l10n.boardStayDays,
+                        subtitle: context.l10n.boardStayDaysHint,
                         icon: Icons.hotel_outlined,
                       ),
 
@@ -2320,7 +2326,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Going',
+                              context.l10n.commonGoing,
                               style: textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w700,
                               ),
@@ -2351,10 +2357,11 @@ class _BoardingScreenState extends State<BoardingScreen> {
                       const SizedBox(height: AppSpacing.xl),
 
                       _journeyHeader(
-                        title: 'Return Journey',
-                        subtitle:
-                            '${widget.destination} → '
-                            '$selectedBoardingPoint.',
+                        title: context.l10n.boardReturnJourney,
+                        subtitle: context.l10n.boardReturnRoute(
+                          widget.destination,
+                          selectedBoardingPoint ?? '',
+                        ),
                         icon: Icons.sync_alt,
                       ),
 
@@ -2412,7 +2419,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Coming Back',
+                                context.l10n.commonComingBack,
                                 style: textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -2461,10 +2468,10 @@ class _BoardingScreenState extends State<BoardingScreen> {
                             const SizedBox(width: AppSpacing.md),
                             Expanded(
                               child: Text(
-                                'Local exploration of '
-                                '$localDestinationName is ready. '
-                                'You will explore by '
-                                '$selectedLocalTransportation.',
+                                context.l10n.boardLocalReady(
+                                  localDestinationName,
+                                  selectedLocalTransportation ?? '',
+                                ),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.onSurface,
@@ -2502,8 +2509,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
                             const SizedBox(width: AppSpacing.md),
                             Expanded(
                               child: Text(
-                                'You have reached '
-                                '${widget.destination}.',
+                                context.l10n.boardReached(widget.destination),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.onSurface,
@@ -2540,7 +2546,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
                             const SizedBox(width: AppSpacing.md),
                             Expanded(
                               child: Text(
-                                'Return journey complete.',
+                                context.l10n.boardReturnComplete,
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.onSurface,

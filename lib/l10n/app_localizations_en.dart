@@ -1186,4 +1186,285 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeEntryFeeInternational => 'Entry Fee (International)';
+
+  @override
+  String get boardLocalKathmandu =>
+      'Explore Kathmandu and nearby Kathmandu Valley attractions without travelling to another city.';
+
+  @override
+  String get boardLocalPokhara =>
+      'Explore Pokhara and nearby attractions without travelling to another city.';
+
+  @override
+  String get boardLocalChitwan =>
+      'Explore Chitwan and nearby attractions without travelling to another city.';
+
+  @override
+  String get boardLocalGeneric =>
+      'Explore local attractions without travelling to another destination.';
+
+  @override
+  String get boardPlacesKathmandu =>
+      'Kathmandu Durbar Square, Swayambhunath, Pashupatinath, Boudhanath and more.';
+
+  @override
+  String get boardPlacesPokhara =>
+      'Phewa Lake, Davis Falls, World Peace Pagoda, Sarangkot and more.';
+
+  @override
+  String get boardPlacesChitwan =>
+      'Chitwan National Park, Sauraha, Rapti River, Tharu culture and more.';
+
+  @override
+  String get boardPlacesGeneric => 'Explore recommended local attractions.';
+
+  @override
+  String get boardTripTypeHint => 'Choose how you want to go and come back.';
+
+  @override
+  String get boardOneWay => 'One Way';
+
+  @override
+  String get boardOneWayHint => 'Travel to your destination only';
+
+  @override
+  String get boardRoundTrip => 'Round Trip';
+
+  @override
+  String get boardRoundTripHint => 'Plan your return journey too';
+
+  @override
+  String get boardAutoReturn => 'Automatic Return';
+
+  @override
+  String get boardCustomReturn => 'Custom Return';
+
+  @override
+  String get boardAutoReturnHint =>
+      'Return using the reverse of your outgoing route.';
+
+  @override
+  String get boardCustomReturnHint =>
+      'Choose different places to visit on your way back.';
+
+  @override
+  String get boardAutoReturnNote =>
+      'Automatic return uses your outgoing route in reverse.';
+
+  @override
+  String get boardCustomReturnTitle => 'Custom Return Journey';
+
+  @override
+  String get boardUseAutomatic => 'Use Automatic';
+
+  @override
+  String boardReturningFrom(String dest) {
+    return 'Returning from: $dest';
+  }
+
+  @override
+  String boardReturningTo(String place) {
+    return 'Returning to: $place';
+  }
+
+  @override
+  String boardCurrentLocation(String place) {
+    return 'Current location: $place';
+  }
+
+  @override
+  String get boardWhereNext => 'Where do you want to go next?';
+
+  @override
+  String get boardChooseReturnNext => 'Choose next return destination';
+
+  @override
+  String get boardHowTravel => 'How will you travel?';
+
+  @override
+  String get boardChooseTransport => 'Choose transportation';
+
+  @override
+  String get boardAddReturn => 'Add to Return Journey';
+
+  @override
+  String boardContinueReturn(String place) {
+    return 'Continue planning your return until you reach $place.';
+  }
+
+  @override
+  String get boardYourReturn => 'Your Return Journey';
+
+  @override
+  String boardLegStay(String transport, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$transport • Stay: $_temp0';
+  }
+
+  @override
+  String get boardRemove => 'Remove';
+
+  @override
+  String boardTooShort(int minimum, int days) {
+    return 'This plan needs at least $minimum days, but your selected dates provide $days days.';
+  }
+
+  @override
+  String get boardHowExplore => 'How will you explore locally?';
+
+  @override
+  String get boardHowExploreHint =>
+      'Choose how you want to travel between the recommended local attractions.';
+
+  @override
+  String boardLocalTransport(String mode) {
+    return 'Local transportation: $mode';
+  }
+
+  @override
+  String get boardFrom => 'From';
+
+  @override
+  String get boardTo => 'To';
+
+  @override
+  String boardTransportLeg(String from, String to) {
+    return 'Transportation: $from → $to';
+  }
+
+  @override
+  String boardSelected(String value) {
+    return 'Selected: $value';
+  }
+
+  @override
+  String boardExploreLocally(String place) {
+    return 'Explore $place Locally';
+  }
+
+  @override
+  String get boardLocalSelected => 'Local Exploration Selected';
+
+  @override
+  String boardLocalSelectedHint(String place) {
+    return 'Local exploration selected. Choose how you want to travel around $place.';
+  }
+
+  @override
+  String get boardTravelInstead => 'Travel from another location instead';
+
+  @override
+  String get boardSelectStart => 'Select start';
+
+  @override
+  String get boardBoardingPoint => 'Boarding Point';
+
+  @override
+  String get boardWhereBegin => 'Where does your journey begin?';
+
+  @override
+  String get boardChooseStart => 'Choose where you want to start';
+
+  @override
+  String get boardStartHint =>
+      'Choose a starting location and then build your journey one leg at a time.';
+
+  @override
+  String get boardChangeRoute => 'Change Route';
+
+  @override
+  String get boardChooseTransportTitle => 'Choose Transportation';
+
+  @override
+  String get boardChooseYourTransport => 'Choose Your Transportation';
+
+  @override
+  String boardExploringLocally(String place) {
+    return 'You are exploring $place locally.';
+  }
+
+  @override
+  String boardBuildRoute(String dest) {
+    return 'Build your route to $dest and pick how you get there — every leg, your way.';
+  }
+
+  @override
+  String get boardLocalOrTravel =>
+      'Choose local exploration or travel here from another location.';
+
+  @override
+  String get boardOr => 'OR';
+
+  @override
+  String boardFromTo(String from, String dest) {
+    return 'From $from to $dest.';
+  }
+
+  @override
+  String get boardNextStop => 'Next stop';
+
+  @override
+  String get boardChooseNext => 'Choose next location';
+
+  @override
+  String get boardAddLeg => 'Add Route Leg';
+
+  @override
+  String get boardRemoveLeg => 'Remove Last Leg';
+
+  @override
+  String get boardStayDays => 'Stay / Exploration Days';
+
+  @override
+  String get boardStayDaysHint =>
+      'How many days will you spend staying at each arrival on your route?';
+
+  @override
+  String get boardReturnJourney => 'Return Journey';
+
+  @override
+  String boardReturnRoute(String dest, String place) {
+    return '$dest → $place.';
+  }
+
+  @override
+  String boardLocalReady(String place, String mode) {
+    return 'Local exploration of $place is ready. You will explore by $mode.';
+  }
+
+  @override
+  String boardReached(String dest) {
+    return 'You have reached $dest.';
+  }
+
+  @override
+  String get boardReturnComplete => 'Return journey complete.';
+
+  @override
+  String boardExplorationDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days of exploration',
+      one: '1 day of exploration',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardCostSummary => 'Route Cost Summary';
+
+  @override
+  String get boardTransportTotal => 'Transport total';
+
+  @override
+  String get boardTripTotal => 'Estimated trip total';
+
+  @override
+  String get boardYourBudget => 'Your budget';
 }

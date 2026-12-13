@@ -1157,4 +1157,272 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get placeEntryFeeInternational => 'प्रवेश शुल्क (अन्तर्राष्ट्रिय)';
+
+  @override
+  String get boardLocalKathmandu =>
+      'अर्को सहर नगई काठमाडौं र नजिकका काठमाडौं उपत्यकाका आकर्षणहरू घुम्नुहोस्।';
+
+  @override
+  String get boardLocalPokhara =>
+      'अर्को सहर नगई पोखरा र नजिकका आकर्षणहरू घुम्नुहोस्।';
+
+  @override
+  String get boardLocalChitwan =>
+      'अर्को सहर नगई चितवन र नजिकका आकर्षणहरू घुम्नुहोस्।';
+
+  @override
+  String get boardLocalGeneric =>
+      'अर्को गन्तव्य नगई स्थानीय आकर्षणहरू घुम्नुहोस्।';
+
+  @override
+  String get boardPlacesKathmandu =>
+      'काठमाडौं दरबार क्षेत्र, स्वयम्भूनाथ, पशुपतिनाथ, बौद्धनाथ र अन्य।';
+
+  @override
+  String get boardPlacesPokhara =>
+      'फेवा ताल, डेभिस फल्स, विश्व शान्ति स्तूप, सराङकोट र अन्य।';
+
+  @override
+  String get boardPlacesChitwan =>
+      'चितवन राष्ट्रिय निकुञ्ज, सौराहा, राप्ती नदी, थारू संस्कृति र अन्य।';
+
+  @override
+  String get boardPlacesGeneric =>
+      'सिफारिस गरिएका स्थानीय आकर्षणहरू घुम्नुहोस्।';
+
+  @override
+  String get boardTripTypeHint => 'जाने र फर्कने तरिका छान्नुहोस्।';
+
+  @override
+  String get boardOneWay => 'एकतर्फी';
+
+  @override
+  String get boardOneWayHint => 'गन्तव्यसम्म मात्र यात्रा';
+
+  @override
+  String get boardRoundTrip => 'दोहोरो यात्रा';
+
+  @override
+  String get boardRoundTripHint => 'फर्कने यात्राको योजना पनि बनाउनुहोस्';
+
+  @override
+  String get boardAutoReturn => 'स्वचालित फिर्ती';
+
+  @override
+  String get boardCustomReturn => 'आफ्नै फिर्ती';
+
+  @override
+  String get boardAutoReturnHint => 'जाने बाटो उल्टो गरेर फर्कनुहोस्।';
+
+  @override
+  String get boardCustomReturnHint =>
+      'फर्कने बाटोमा घुम्न फरक ठाउँहरू छान्नुहोस्।';
+
+  @override
+  String get boardAutoReturnNote =>
+      'स्वचालित फिर्तीले जाने बाटोलाई उल्टो प्रयोग गर्छ।';
+
+  @override
+  String get boardCustomReturnTitle => 'आफ्नै फिर्ती यात्रा';
+
+  @override
+  String get boardUseAutomatic => 'स्वचालित प्रयोग गर्नुहोस्';
+
+  @override
+  String boardReturningFrom(String dest) {
+    return 'यहाँबाट फर्कँदै: $dest';
+  }
+
+  @override
+  String boardReturningTo(String place) {
+    return 'यहाँ फर्कँदै: $place';
+  }
+
+  @override
+  String boardCurrentLocation(String place) {
+    return 'हालको स्थान: $place';
+  }
+
+  @override
+  String get boardWhereNext => 'अब कहाँ जान चाहनुहुन्छ?';
+
+  @override
+  String get boardChooseReturnNext => 'फर्कने अर्को गन्तव्य छान्नुहोस्';
+
+  @override
+  String get boardHowTravel => 'कसरी यात्रा गर्नुहुन्छ?';
+
+  @override
+  String get boardChooseTransport => 'यातायात छान्नुहोस्';
+
+  @override
+  String get boardAddReturn => 'फिर्ती यात्रामा थप्नुहोस्';
+
+  @override
+  String boardContinueReturn(String place) {
+    return '$place नपुगुन्जेल फिर्ती यात्राको योजना जारी राख्नुहोस्।';
+  }
+
+  @override
+  String get boardYourReturn => 'तपाईंको फिर्ती यात्रा';
+
+  @override
+  String boardLegStay(String transport, int count) {
+    return '$transport • बसाइ: $count दिन';
+  }
+
+  @override
+  String get boardRemove => 'हटाउनुहोस्';
+
+  @override
+  String boardTooShort(int minimum, int days) {
+    return 'यो योजनाका लागि कम्तीमा $minimum दिन चाहिन्छ, तर छानिएका मितिले $days दिन मात्र दिन्छन्।';
+  }
+
+  @override
+  String get boardHowExplore => 'स्थानीय रूपमा कसरी घुम्नुहुन्छ?';
+
+  @override
+  String get boardHowExploreHint =>
+      'सिफारिस गरिएका स्थानीय आकर्षणहरूबीच कसरी यात्रा गर्ने, छान्नुहोस्।';
+
+  @override
+  String boardLocalTransport(String mode) {
+    return 'स्थानीय यातायात: $mode';
+  }
+
+  @override
+  String get boardFrom => 'देखि';
+
+  @override
+  String get boardTo => 'सम्म';
+
+  @override
+  String boardTransportLeg(String from, String to) {
+    return 'यातायात: $from → $to';
+  }
+
+  @override
+  String boardSelected(String value) {
+    return 'छानिएको: $value';
+  }
+
+  @override
+  String boardExploreLocally(String place) {
+    return '$place स्थानीय रूपमा घुम्नुहोस्';
+  }
+
+  @override
+  String get boardLocalSelected => 'स्थानीय भ्रमण छानियो';
+
+  @override
+  String boardLocalSelectedHint(String place) {
+    return 'स्थानीय भ्रमण छानियो। $place भित्र कसरी घुम्ने, छान्नुहोस्।';
+  }
+
+  @override
+  String get boardTravelInstead => 'बरु अर्को ठाउँबाट यात्रा गर्नुहोस्';
+
+  @override
+  String get boardSelectStart => 'सुरुवात छान्नुहोस्';
+
+  @override
+  String get boardBoardingPoint => 'यात्रा सुरु हुने ठाउँ';
+
+  @override
+  String get boardWhereBegin => 'तपाईंको यात्रा कहाँबाट सुरु हुन्छ?';
+
+  @override
+  String get boardChooseStart => 'कहाँबाट सुरु गर्ने, छान्नुहोस्';
+
+  @override
+  String get boardStartHint =>
+      'सुरु हुने ठाउँ छान्नुहोस्, अनि एक-एक खण्ड गर्दै यात्रा बनाउनुहोस्।';
+
+  @override
+  String get boardChangeRoute => 'मार्ग परिवर्तन गर्नुहोस्';
+
+  @override
+  String get boardChooseTransportTitle => 'यातायात छान्नुहोस्';
+
+  @override
+  String get boardChooseYourTransport => 'आफ्नो यातायात छान्नुहोस्';
+
+  @override
+  String boardExploringLocally(String place) {
+    return 'तपाईं $place स्थानीय रूपमा घुम्दै हुनुहुन्छ।';
+  }
+
+  @override
+  String boardBuildRoute(String dest) {
+    return '$dest सम्मको मार्ग बनाउनुहोस् र कसरी पुग्ने छान्नुहोस् — हरेक खण्ड, आफ्नै तरिकाले।';
+  }
+
+  @override
+  String get boardLocalOrTravel =>
+      'स्थानीय भ्रमण छान्नुहोस् वा अर्को ठाउँबाट यहाँ यात्रा गर्नुहोस्।';
+
+  @override
+  String get boardOr => 'वा';
+
+  @override
+  String boardFromTo(String from, String dest) {
+    return '$from देखि $dest सम्म।';
+  }
+
+  @override
+  String get boardNextStop => 'अर्को बिसौनी';
+
+  @override
+  String get boardChooseNext => 'अर्को ठाउँ छान्नुहोस्';
+
+  @override
+  String get boardAddLeg => 'मार्ग खण्ड थप्नुहोस्';
+
+  @override
+  String get boardRemoveLeg => 'अन्तिम खण्ड हटाउनुहोस्';
+
+  @override
+  String get boardStayDays => 'बसाइ / भ्रमण दिन';
+
+  @override
+  String get boardStayDaysHint => 'मार्गका हरेक ठाउँमा कति दिन बस्नुहुन्छ?';
+
+  @override
+  String get boardReturnJourney => 'फिर्ती यात्रा';
+
+  @override
+  String boardReturnRoute(String dest, String place) {
+    return '$dest → $place।';
+  }
+
+  @override
+  String boardLocalReady(String place, String mode) {
+    return '$place को स्थानीय भ्रमण तयार छ। तपाईं $mode बाट घुम्नुहुनेछ।';
+  }
+
+  @override
+  String boardReached(String dest) {
+    return 'तपाईं $dest पुग्नुभयो।';
+  }
+
+  @override
+  String get boardReturnComplete => 'फिर्ती यात्रा पूरा भयो।';
+
+  @override
+  String boardExplorationDays(int count) {
+    return '$count दिन भ्रमण';
+  }
+
+  @override
+  String get boardCostSummary => 'मार्ग खर्च सारांश';
+
+  @override
+  String get boardTransportTotal => 'यातायात कुल';
+
+  @override
+  String get boardTripTotal => 'अनुमानित यात्रा कुल';
+
+  @override
+  String get boardYourBudget => 'तपाईंको बजेट';
 }

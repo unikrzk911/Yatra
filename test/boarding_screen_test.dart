@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yatra/l10n/l10n.dart';
 import 'package:yatra/screens/boarding/boarding_screen.dart';
 
 void main() {
@@ -12,6 +13,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         home: BoardingScreen(
           touristType: 'Domestic Tourist',
           destination: 'Mustang',

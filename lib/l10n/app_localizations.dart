@@ -2176,6 +2176,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Entry Fee (International)'**
   String get placeEntryFeeInternational;
+
+  /// No description provided for @boardLocalKathmandu.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Kathmandu and nearby Kathmandu Valley attractions without travelling to another city.'**
+  String get boardLocalKathmandu;
+
+  /// No description provided for @boardLocalPokhara.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Pokhara and nearby attractions without travelling to another city.'**
+  String get boardLocalPokhara;
+
+  /// No description provided for @boardLocalChitwan.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Chitwan and nearby attractions without travelling to another city.'**
+  String get boardLocalChitwan;
+
+  /// No description provided for @boardLocalGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore local attractions without travelling to another destination.'**
+  String get boardLocalGeneric;
+
+  /// No description provided for @boardPlacesKathmandu.
+  ///
+  /// In en, this message translates to:
+  /// **'Kathmandu Durbar Square, Swayambhunath, Pashupatinath, Boudhanath and more.'**
+  String get boardPlacesKathmandu;
+
+  /// No description provided for @boardPlacesPokhara.
+  ///
+  /// In en, this message translates to:
+  /// **'Phewa Lake, Davis Falls, World Peace Pagoda, Sarangkot and more.'**
+  String get boardPlacesPokhara;
+
+  /// No description provided for @boardPlacesChitwan.
+  ///
+  /// In en, this message translates to:
+  /// **'Chitwan National Park, Sauraha, Rapti River, Tharu culture and more.'**
+  String get boardPlacesChitwan;
+
+  /// No description provided for @boardPlacesGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore recommended local attractions.'**
+  String get boardPlacesGeneric;
+
+  /// No description provided for @boardTripTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you want to go and come back.'**
+  String get boardTripTypeHint;
+
+  /// No description provided for @boardOneWay.
+  ///
+  /// In en, this message translates to:
+  /// **'One Way'**
+  String get boardOneWay;
+
+  /// No description provided for @boardOneWayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel to your destination only'**
+  String get boardOneWayHint;
+
+  /// No description provided for @boardRoundTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Round Trip'**
+  String get boardRoundTrip;
+
+  /// No description provided for @boardRoundTripHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your return journey too'**
+  String get boardRoundTripHint;
+
+  /// No description provided for @boardAutoReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic Return'**
+  String get boardAutoReturn;
+
+  /// No description provided for @boardCustomReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Return'**
+  String get boardCustomReturn;
+
+  /// No description provided for @boardAutoReturnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Return using the reverse of your outgoing route.'**
+  String get boardAutoReturnHint;
+
+  /// No description provided for @boardCustomReturnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose different places to visit on your way back.'**
+  String get boardCustomReturnHint;
+
+  /// No description provided for @boardAutoReturnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic return uses your outgoing route in reverse.'**
+  String get boardAutoReturnNote;
+
+  /// No description provided for @boardCustomReturnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Return Journey'**
+  String get boardCustomReturnTitle;
+
+  /// No description provided for @boardUseAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Automatic'**
+  String get boardUseAutomatic;
+
+  /// No description provided for @boardReturningFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning from: {dest}'**
+  String boardReturningFrom(String dest);
+
+  /// No description provided for @boardReturningTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning to: {place}'**
+  String boardReturningTo(String place);
+
+  /// No description provided for @boardCurrentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Current location: {place}'**
+  String boardCurrentLocation(String place);
+
+  /// No description provided for @boardWhereNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you want to go next?'**
+  String get boardWhereNext;
+
+  /// No description provided for @boardChooseReturnNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose next return destination'**
+  String get boardChooseReturnNext;
+
+  /// No description provided for @boardHowTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'How will you travel?'**
+  String get boardHowTravel;
+
+  /// No description provided for @boardChooseTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose transportation'**
+  String get boardChooseTransport;
+
+  /// No description provided for @boardAddReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Return Journey'**
+  String get boardAddReturn;
+
+  /// No description provided for @boardContinueReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue planning your return until you reach {place}.'**
+  String boardContinueReturn(String place);
+
+  /// No description provided for @boardYourReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Return Journey'**
+  String get boardYourReturn;
+
+  /// No description provided for @boardLegStay.
+  ///
+  /// In en, this message translates to:
+  /// **'{transport} • Stay: {count, plural, =1{1 day} other{{count} days}}'**
+  String boardLegStay(String transport, int count);
+
+  /// No description provided for @boardRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get boardRemove;
+
+  /// No description provided for @boardTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan needs at least {minimum} days, but your selected dates provide {days} days.'**
+  String boardTooShort(int minimum, int days);
+
+  /// No description provided for @boardHowExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'How will you explore locally?'**
+  String get boardHowExplore;
+
+  /// No description provided for @boardHowExploreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you want to travel between the recommended local attractions.'**
+  String get boardHowExploreHint;
+
+  /// No description provided for @boardLocalTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Local transportation: {mode}'**
+  String boardLocalTransport(String mode);
+
+  /// No description provided for @boardFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get boardFrom;
+
+  /// No description provided for @boardTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get boardTo;
+
+  /// No description provided for @boardTransportLeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Transportation: {from} → {to}'**
+  String boardTransportLeg(String from, String to);
+
+  /// No description provided for @boardSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {value}'**
+  String boardSelected(String value);
+
+  /// No description provided for @boardExploreLocally.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore {place} Locally'**
+  String boardExploreLocally(String place);
+
+  /// No description provided for @boardLocalSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Exploration Selected'**
+  String get boardLocalSelected;
+
+  /// No description provided for @boardLocalSelectedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Local exploration selected. Choose how you want to travel around {place}.'**
+  String boardLocalSelectedHint(String place);
+
+  /// No description provided for @boardTravelInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel from another location instead'**
+  String get boardTravelInstead;
+
+  /// No description provided for @boardSelectStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Select start'**
+  String get boardSelectStart;
+
+  /// No description provided for @boardBoardingPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Boarding Point'**
+  String get boardBoardingPoint;
+
+  /// No description provided for @boardWhereBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Where does your journey begin?'**
+  String get boardWhereBegin;
+
+  /// No description provided for @boardChooseStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where you want to start'**
+  String get boardChooseStart;
+
+  /// No description provided for @boardStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a starting location and then build your journey one leg at a time.'**
+  String get boardStartHint;
+
+  /// No description provided for @boardChangeRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Route'**
+  String get boardChangeRoute;
+
+  /// No description provided for @boardChooseTransportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Transportation'**
+  String get boardChooseTransportTitle;
+
+  /// No description provided for @boardChooseYourTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Your Transportation'**
+  String get boardChooseYourTransport;
+
+  /// No description provided for @boardExploringLocally.
+  ///
+  /// In en, this message translates to:
+  /// **'You are exploring {place} locally.'**
+  String boardExploringLocally(String place);
+
+  /// No description provided for @boardBuildRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Build your route to {dest} and pick how you get there — every leg, your way.'**
+  String boardBuildRoute(String dest);
+
+  /// No description provided for @boardLocalOrTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose local exploration or travel here from another location.'**
+  String get boardLocalOrTravel;
+
+  /// No description provided for @boardOr.
+  ///
+  /// In en, this message translates to:
+  /// **'OR'**
+  String get boardOr;
+
+  /// No description provided for @boardFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {dest}.'**
+  String boardFromTo(String from, String dest);
+
+  /// No description provided for @boardNextStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stop'**
+  String get boardNextStop;
+
+  /// No description provided for @boardChooseNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose next location'**
+  String get boardChooseNext;
+
+  /// No description provided for @boardAddLeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Route Leg'**
+  String get boardAddLeg;
+
+  /// No description provided for @boardRemoveLeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Last Leg'**
+  String get boardRemoveLeg;
+
+  /// No description provided for @boardStayDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay / Exploration Days'**
+  String get boardStayDays;
+
+  /// No description provided for @boardStayDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How many days will you spend staying at each arrival on your route?'**
+  String get boardStayDaysHint;
+
+  /// No description provided for @boardReturnJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Return Journey'**
+  String get boardReturnJourney;
+
+  /// No description provided for @boardReturnRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'{dest} → {place}.'**
+  String boardReturnRoute(String dest, String place);
+
+  /// No description provided for @boardLocalReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Local exploration of {place} is ready. You will explore by {mode}.'**
+  String boardLocalReady(String place, String mode);
+
+  /// No description provided for @boardReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached {dest}.'**
+  String boardReached(String dest);
+
+  /// No description provided for @boardReturnComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Return journey complete.'**
+  String get boardReturnComplete;
+
+  /// No description provided for @boardExplorationDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day of exploration} other{{count} days of exploration}}'**
+  String boardExplorationDays(int count);
+
+  /// No description provided for @boardCostSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Route Cost Summary'**
+  String get boardCostSummary;
+
+  /// No description provided for @boardTransportTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport total'**
+  String get boardTransportTotal;
+
+  /// No description provided for @boardTripTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated trip total'**
+  String get boardTripTotal;
+
+  /// No description provided for @boardYourBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Your budget'**
+  String get boardYourBudget;
 }
 
 class _AppLocalizationsDelegate
