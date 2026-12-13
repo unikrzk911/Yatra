@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../../l10n/l10n.dart';
 import '../../services/auth_service.dart';
 import '../../services/firestore_service.dart';
 import '../../theme/app_theme.dart';
@@ -48,11 +49,11 @@ class _SignupScreenState extends State<SignupScreen> {
     final name = _nameController.text.trim();
 
     if (name.isEmpty) {
-      return 'Full name is required';
+      return context.l10n.signupNameRequired;
     }
 
     if (name.length < 2) {
-      return 'Enter your full name';
+      return context.l10n.signupNameTooShort;
     }
 
     return null;
@@ -62,23 +63,23 @@ class _SignupScreenState extends State<SignupScreen> {
     final email = _emailController.text.trim();
 
     if (email.isEmpty) {
-      return 'Email is required';
+      return context.l10n.authEmailRequired;
     }
 
     final valid = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email);
 
-    return valid ? null : 'Enter a valid email address';
+    return valid ? null : context.l10n.authEmailInvalid;
   }
 
   String? get _passwordError {
     final password = _passwordController.text;
 
     if (password.isEmpty) {
-      return 'Password is required';
+      return context.l10n.authPasswordRequired;
     }
 
     if (password.length < 6) {
-      return 'Password must be at least 6 characters';
+      return context.l10n.authPasswordTooShort;
     }
 
     return null;
@@ -86,11 +87,11 @@ class _SignupScreenState extends State<SignupScreen> {
 
   String? get _confirmError {
     if (_confirmController.text.isEmpty) {
-      return 'Confirm your password';
+      return context.l10n.signupConfirmRequired;
     }
 
     if (_confirmController.text != _passwordController.text) {
-      return 'Passwords do not match';
+      return context.l10n.signupPasswordMismatch;
     }
 
     return null;
@@ -165,9 +166,10 @@ class _SignupScreenState extends State<SignupScreen> {
         SnackBar(
           content: Text(
             verificationSent
-                ? 'Account created. We sent a verification link to '
-                      '${_emailController.text.trim()}. Please log in.'
-                : 'Account created. Please log in.',
+                ? context.l10n.signupVerificationSent(
+                    _emailController.text.trim(),
+                  )
+                : context.l10n.signupCreated,
           ),
           duration: const Duration(seconds: 3),
         ),
@@ -196,27 +198,27 @@ class _SignupScreenState extends State<SignupScreen> {
 
       switch (e.code) {
         case 'email-already-in-use':
-          message = 'An account already exists with this email.';
+          message = context.l10n.signupEmailInUse;
           break;
 
         case 'invalid-email':
-          message = 'The email address is invalid.';
+          message = context.l10n.authEmailAddressInvalid;
           break;
 
         case 'weak-password':
-          message = 'The password is too weak.';
+          message = context.l10n.signupWeakPassword;
           break;
 
         case 'operation-not-allowed':
-          message = 'Email/password sign-up is not enabled in Firebase.';
+          message = context.l10n.signupNotEnabled;
           break;
 
         case 'network-request-failed':
-          message = 'Network error. Please check your internet connection.';
+          message = context.l10n.commonNetworkError;
           break;
 
         default:
-          message = e.message ?? 'Unable to create account.';
+          message = e.message ?? context.l10n.signupFailed;
       }
 
       ScaffoldMessenger.of(
@@ -229,9 +231,9 @@ class _SignupScreenState extends State<SignupScreen> {
 
       debugPrint('Unexpected signup error: $e');
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Unable to create account. Please try again.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.signupFailedRetry)));
     } finally {
       if (mounted) {
         setState(() => _submitting = false);
@@ -262,7 +264,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   const SizedBox(height: AppSpacing.lg),
 
                   Text(
-                    'Create your account',
+                    context.l10n.signupTitle,
                     textAlign: TextAlign.center,
                     style: textTheme.headlineMedium,
                   ),
@@ -270,7 +272,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   const SizedBox(height: AppSpacing.sm),
 
                   Text(
-                    'Join Yatra and start planning your journey.',
+                    context.l10n.signupSubtitle,
                     textAlign: TextAlign.center,
                     style: textTheme.bodyLarge,
                   ),
@@ -282,8 +284,8 @@ class _SignupScreenState extends State<SignupScreen> {
                     textInputAction: TextInputAction.next,
                     textCapitalization: TextCapitalization.words,
                     decoration: InputDecoration(
-                      labelText: 'Full name',
-                      hintText: 'Your full name',
+                      labelText: context.l10n.signupFullName,
+                      hintText: context.l10n.signupFullNameHint,
                       prefixIcon: const Icon(Icons.person_outline),
                       errorText: _showErrors ? _nameError : null,
                     ),
@@ -298,7 +300,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     autocorrect: false,
                     textInputAction: TextInputAction.next,
                     decoration: InputDecoration(
-                      labelText: 'Email',
+                      labelText: context.l10n.authEmail,
                       hintText: 'you@example.com',
                       prefixIcon: const Icon(Icons.mail_outline),
                       errorText: _showErrors ? _emailError : null,
@@ -313,8 +315,8 @@ class _SignupScreenState extends State<SignupScreen> {
                     obscureText: _obscurePassword,
                     textInputAction: TextInputAction.next,
                     decoration: InputDecoration(
-                      labelText: 'Password',
-                      hintText: 'At least 6 characters',
+                      labelText: context.l10n.authPassword,
+                      hintText: context.l10n.signupPasswordHint,
                       prefixIcon: const Icon(Icons.lock_outline),
                       suffixIcon: IconButton(
                         icon: Icon(
@@ -339,8 +341,8 @@ class _SignupScreenState extends State<SignupScreen> {
                     textInputAction: TextInputAction.done,
                     onSubmitted: (_) => _createAccount(),
                     decoration: InputDecoration(
-                      labelText: 'Confirm password',
-                      hintText: 'Re-enter your password',
+                      labelText: context.l10n.signupConfirmPassword,
+                      hintText: context.l10n.signupConfirmHint,
                       prefixIcon: const Icon(Icons.lock_outline),
                       suffixIcon: IconButton(
                         icon: Icon(
@@ -360,8 +362,8 @@ class _SignupScreenState extends State<SignupScreen> {
 
                   YatraPrimaryButton(
                     label: _submitting
-                        ? 'Creating Account...'
-                        : 'Create Account',
+                        ? context.l10n.signupSubmitting
+                        : context.l10n.signupButton,
                     icon: Icons.person_add_alt,
                     onPressed: _submitting ? null : _createAccount,
                   ),
@@ -372,7 +374,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Already have an account?',
+                        context.l10n.signupHaveAccount,
                         style: textTheme.bodyMedium,
                       ),
                       TextButton(
@@ -386,7 +388,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                   ),
                                 );
                               },
-                        child: const Text('Log in'),
+                        child: Text(context.l10n.signupLogIn),
                       ),
                     ],
                   ),

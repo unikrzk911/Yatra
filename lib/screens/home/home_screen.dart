@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../models/package_model.dart';
 import '../../services/notification_service.dart';
 import '../../services/tourist_catalog_controller.dart';
@@ -180,7 +181,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const YatraSosAction(),
           IconButton(
             icon: const Icon(Icons.person_outline),
-            tooltip: 'Profile',
+            tooltip: context.l10n.homeProfile,
             onPressed: () {
               Navigator.push(
                 context,
@@ -232,11 +233,11 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
+        Padding(
           padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
           child: YatraSectionTitle(
-            title: 'Explore Destinations',
-            subtitle: 'Tap a destination to discover its packages',
+            title: context.l10n.homeExploreDestinations,
+            subtitle: context.l10n.homeExploreHint,
           ),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -261,9 +262,9 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         if (destinations.isEmpty)
-          const YatraEmptyState(
+          YatraEmptyState(
             icon: Icons.place_outlined,
-            message: 'No destinations are available right now.',
+            message: context.l10n.homeNoDestinations,
           ),
       ],
     );
@@ -275,23 +276,23 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
+        Padding(
           padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
           child: YatraSectionTitle(
-            title: 'Popular Packages',
-            subtitle: 'Handpicked journeys across Nepal',
+            title: context.l10n.homePopularPackages,
+            subtitle: context.l10n.homePopularHint,
           ),
         ),
         const SizedBox(height: AppSpacing.md),
         _buildRegionChips(),
         const SizedBox(height: AppSpacing.lg),
         if (packages.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
             child: YatraEmptyState(
               icon: Icons.luggage_outlined,
-              message: 'No packages in this region yet.',
-              hint: 'Try another destination.',
+              message: context.l10n.homeNoPackages,
+              hint: context.l10n.homeTryAnother,
             ),
           )
         else
@@ -332,7 +333,7 @@ class _HomeScreenState extends State<HomeScreen> {
           final region = _regions[index];
 
           return YatraChip(
-            label: region,
+            label: region == _allRegions ? context.l10n.homeAllRegions : region,
             selected: region == _selectedRegion,
             onSelected: (_) => _selectRegion(region),
             isFilter: true,
@@ -368,7 +369,7 @@ class _CatalogErrorBanner extends StatelessWidget {
           const Icon(Icons.cloud_off_outlined, size: 20),
           const SizedBox(width: 12),
           Expanded(child: Text(message, style: const TextStyle(fontSize: 13))),
-          TextButton(onPressed: onRetry, child: const Text('Retry')),
+          TextButton(onPressed: onRetry, child: Text(context.l10n.commonRetry)),
         ],
       ),
     );
@@ -472,8 +473,8 @@ class _Hero extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                const Text(
-                  'Explore Nepal.\nPlan Your Journey.',
+                Text(
+                  context.l10n.homeHeroTitle,
                   style: TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.w800,
@@ -483,8 +484,7 @@ class _Hero extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
-                  'From the Everest trails to the jungles of '
-                  'Chitwan — build your perfect trip.',
+                  context.l10n.homeHeroSubtitle,
                   style: TextStyle(
                     fontSize: 15,
                     height: 1.4,
@@ -497,7 +497,7 @@ class _Hero extends StatelessWidget {
                   child: ElevatedButton.icon(
                     onPressed: onPlanTrip,
                     icon: const Icon(Icons.travel_explore, size: 20),
-                    label: const Text('Plan Your Trip'),
+                    label: Text(context.l10n.commonPlanYourTrip),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
                       foregroundColor: scheme.primary,
@@ -544,16 +544,16 @@ class _PlanTripCard extends StatelessWidget {
               child: Icon(Icons.route, color: scheme.primary, size: 30),
             ),
             const SizedBox(width: AppSpacing.lg),
-            const Expanded(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Plan your own trip', style: AppType.bodyEmphasis),
-                  SizedBox(height: AppSpacing.xs),
                   Text(
-                    'Get a personalized plan for your journey',
-                    style: AppType.body,
+                    context.l10n.homePlanOwnTrip,
+                    style: AppType.bodyEmphasis,
                   ),
+                  SizedBox(height: AppSpacing.xs),
+                  Text(context.l10n.homePlanOwnTripHint, style: AppType.body),
                 ],
               ),
             ),
@@ -578,16 +578,16 @@ class _QuickActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = <(_QuickActionData, VoidCallback)>[
       (
-        const _QuickActionData(
-          label: 'Plan Trip',
+        _QuickActionData(
+          label: context.l10n.homePlanTrip,
           icon: Icons.route,
           color: AppColors.primary,
         ),
         onPlanTrip,
       ),
       (
-        const _QuickActionData(
-          label: 'My Bookings',
+        _QuickActionData(
+          label: context.l10n.homeMyBookings,
           icon: Icons.confirmation_num_outlined,
           color: AppColors.accent,
         ),
@@ -599,16 +599,16 @@ class _QuickActions extends StatelessWidget {
         },
       ),
       (
-        const _QuickActionData(
-          label: 'SOS',
+        _QuickActionData(
+          label: context.l10n.homeSos,
           icon: Icons.emergency_outlined,
           color: AppColors.danger,
         ),
         () => confirmSosAndOpen(context),
       ),
       (
-        const _QuickActionData(
-          label: 'Offline',
+        _QuickActionData(
+          label: context.l10n.homeOffline,
           icon: Icons.cloud_off_outlined,
           color: AppColors.warning,
         ),
@@ -778,8 +778,7 @@ class _DestinationCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              '${destination.packageCount} '
-              '${destination.packageCount == 1 ? 'package' : 'packages'}',
+              context.l10n.homePackageCount(destination.packageCount),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
@@ -855,7 +854,7 @@ class _PackageCard extends StatelessWidget {
                         ),
                         const SizedBox(width: AppSpacing.xs + 2),
                         Text(
-                          '${package.durationDays} days',
+                          context.l10n.commonDays(package.durationDays),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(fontSize: 13),

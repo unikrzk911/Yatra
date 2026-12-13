@@ -18,5 +18,123 @@
   "sosTitle": "Emergency Assistance",
   "offlineTitle": "Offline Access",
   "profileTitle": "Profile",
-  "profileLogout": "Logout"
+  "profileLogout": "Logout",
+  "authEmailRequired": "Email is required",
+  "authEmailInvalid": "Enter a valid email address",
+  "authPasswordRequired": "Password is required",
+  "authPasswordTooShort": "Password must be at least 6 characters",
+  "authEmailAddressInvalid": "The email address is invalid.",
+  "authEmail": "Email",
+  "authPassword": "Password",
+  "loginProfileLoadFailed": "Login successful, but your profile could not be loaded.",
+  "loginInvalidCredential": "Incorrect email or password.",
+  "loginUserNotFound": "No account found with this email.",
+  "loginWrongPassword": "Incorrect password.",
+  "loginUserDisabled": "This account has been disabled.",
+  "loginFailed": "Unable to log in.",
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Sign in to continue planning your journey.",
+  "loginPasswordHint": "Enter your password",
+  "loginForgotPassword": "Forgot password?",
+  "loginSubmitting": "Logging in...",
+  "loginButton": "Login",
+  "loginNoAccount": "Don't have an account?",
+  "loginSignUp": "Sign Up",
+  "loginResetNeedsEmail": "Enter your account email above, then tap again.",
+  "loginResetSent": "If an account exists for {email}, a reset link is on its way.",
+  "@loginResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "loginResetFailed": "Could not send the reset email. Please try again.",
+  "signupNameRequired": "Full name is required",
+  "signupNameTooShort": "Enter your full name",
+  "signupConfirmRequired": "Confirm your password",
+  "signupPasswordMismatch": "Passwords do not match",
+  "signupVerificationSent": "Account created. We sent a verification link to {email}. Please log in.",
+  "@signupVerificationSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "signupCreated": "Account created. Please log in.",
+  "signupEmailInUse": "An account already exists with this email.",
+  "signupWeakPassword": "The password is too weak.",
+  "signupNotEnabled": "Email/password sign-up is not enabled in Firebase.",
+  "commonNetworkError": "Network error. Please check your internet connection.",
+  "signupFailed": "Unable to create account.",
+  "signupFailedRetry": "Unable to create account. Please try again.",
+  "signupTitle": "Create your account",
+  "signupSubtitle": "Join Yatra and start planning your journey.",
+  "signupFullName": "Full name",
+  "signupFullNameHint": "Your full name",
+  "signupPasswordHint": "At least 6 characters",
+  "signupConfirmPassword": "Confirm password",
+  "signupConfirmHint": "Re-enter your password",
+  "signupSubmitting": "Creating Account...",
+  "signupButton": "Create Account",
+  "signupHaveAccount": "Already have an account?",
+  "signupLogIn": "Log in",
+  "touristSetupSelectPrompt": "Please select your tourist type.",
+  "touristSetupSaveFailed": "Failed to save tourist type: {error}",
+  "@touristSetupSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "touristSetupTitle": "About You",
+  "touristTypeQuestion": "What type of tourist are you?",
+  "touristTypeHelp": "This helps Yatra personalize your travel experience.",
+  "touristTypeDomestic": "Domestic Tourist",
+  "touristTypeDomesticHint": "I am travelling within Nepal.",
+  "touristTypeInternational": "International Tourist",
+  "touristTypeInternationalHint": "I am visiting Nepal from another country.",
+  "commonContinue": "Continue",
+  "welcomeTitle": "Discover Nepal, One Journey at a Time.",
+  "welcomeSubtitle": "Your journey through Nepal starts here.",
+  "commonStartPlanning": "Start Planning",
+  "welcomeLogIn": "Already have an account? Log in",
+  "commonPlanYourTrip": "Plan Your Trip",
+  "planTripTitle": "Let's plan your journey",
+  "planTripSubtitle": "We'll help you create a personalized travel plan for Nepal.",
+  "planTripCardTitle": "Personalized Travel Planning",
+  "planTripCardBody": "Tell us about your journey, preferences, budget and travel style. Yatra will then recommend a suitable destination and travel plan.",
+  "splashTagline": "Explore Nepal. Plan Your Journey.",
+  "homeProfile": "Profile",
+  "homeExploreDestinations": "Explore Destinations",
+  "homeExploreHint": "Tap a destination to discover its packages",
+  "homeNoDestinations": "No destinations are available right now.",
+  "homePopularPackages": "Popular Packages",
+  "homePopularHint": "Handpicked journeys across Nepal",
+  "homeNoPackages": "No packages in this region yet.",
+  "homeTryAnother": "Try another destination.",
+  "commonRetry": "Retry",
+  "homeHeroTitle": "Explore Nepal.\nPlan Your Journey.",
+  "homeHeroSubtitle": "From the Everest trails to the jungles of Chitwan — build your perfect trip.",
+  "homePlanOwnTrip": "Plan your own trip",
+  "homePlanOwnTripHint": "Get a personalized plan for your journey",
+  "homePackageCount": "{count, plural, =1{1 package} other{{count} packages}}",
+  "@homePackageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@commonDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAllRegions": "All"
 }

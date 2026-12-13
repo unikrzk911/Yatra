@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../navigation/app_entry_navigation.dart';
 import '../../services/app_entry.dart';
 import '../../services/firestore_service.dart';
@@ -137,7 +138,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 const SizedBox(height: 12),
 
                 Text(
-                  'Explore Nepal. Plan Your Journey.',
+                  context.l10n.splashTagline,
                   textAlign: TextAlign.center,
                   style: Theme.of(
                     context,

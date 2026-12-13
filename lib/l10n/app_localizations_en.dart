@@ -65,4 +65,285 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileLogout => 'Logout';
+
+  @override
+  String get authEmailRequired => 'Email is required';
+
+  @override
+  String get authEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get authPasswordRequired => 'Password is required';
+
+  @override
+  String get authPasswordTooShort => 'Password must be at least 6 characters';
+
+  @override
+  String get authEmailAddressInvalid => 'The email address is invalid.';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get loginProfileLoadFailed =>
+      'Login successful, but your profile could not be loaded.';
+
+  @override
+  String get loginInvalidCredential => 'Incorrect email or password.';
+
+  @override
+  String get loginUserNotFound => 'No account found with this email.';
+
+  @override
+  String get loginWrongPassword => 'Incorrect password.';
+
+  @override
+  String get loginUserDisabled => 'This account has been disabled.';
+
+  @override
+  String get loginFailed => 'Unable to log in.';
+
+  @override
+  String get loginTitle => 'Welcome back';
+
+  @override
+  String get loginSubtitle => 'Sign in to continue planning your journey.';
+
+  @override
+  String get loginPasswordHint => 'Enter your password';
+
+  @override
+  String get loginForgotPassword => 'Forgot password?';
+
+  @override
+  String get loginSubmitting => 'Logging in...';
+
+  @override
+  String get loginButton => 'Login';
+
+  @override
+  String get loginNoAccount => 'Don\'t have an account?';
+
+  @override
+  String get loginSignUp => 'Sign Up';
+
+  @override
+  String get loginResetNeedsEmail =>
+      'Enter your account email above, then tap again.';
+
+  @override
+  String loginResetSent(String email) {
+    return 'If an account exists for $email, a reset link is on its way.';
+  }
+
+  @override
+  String get loginResetFailed =>
+      'Could not send the reset email. Please try again.';
+
+  @override
+  String get signupNameRequired => 'Full name is required';
+
+  @override
+  String get signupNameTooShort => 'Enter your full name';
+
+  @override
+  String get signupConfirmRequired => 'Confirm your password';
+
+  @override
+  String get signupPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String signupVerificationSent(String email) {
+    return 'Account created. We sent a verification link to $email. Please log in.';
+  }
+
+  @override
+  String get signupCreated => 'Account created. Please log in.';
+
+  @override
+  String get signupEmailInUse => 'An account already exists with this email.';
+
+  @override
+  String get signupWeakPassword => 'The password is too weak.';
+
+  @override
+  String get signupNotEnabled =>
+      'Email/password sign-up is not enabled in Firebase.';
+
+  @override
+  String get commonNetworkError =>
+      'Network error. Please check your internet connection.';
+
+  @override
+  String get signupFailed => 'Unable to create account.';
+
+  @override
+  String get signupFailedRetry => 'Unable to create account. Please try again.';
+
+  @override
+  String get signupTitle => 'Create your account';
+
+  @override
+  String get signupSubtitle => 'Join Yatra and start planning your journey.';
+
+  @override
+  String get signupFullName => 'Full name';
+
+  @override
+  String get signupFullNameHint => 'Your full name';
+
+  @override
+  String get signupPasswordHint => 'At least 6 characters';
+
+  @override
+  String get signupConfirmPassword => 'Confirm password';
+
+  @override
+  String get signupConfirmHint => 'Re-enter your password';
+
+  @override
+  String get signupSubmitting => 'Creating Account...';
+
+  @override
+  String get signupButton => 'Create Account';
+
+  @override
+  String get signupHaveAccount => 'Already have an account?';
+
+  @override
+  String get signupLogIn => 'Log in';
+
+  @override
+  String get touristSetupSelectPrompt => 'Please select your tourist type.';
+
+  @override
+  String touristSetupSaveFailed(String error) {
+    return 'Failed to save tourist type: $error';
+  }
+
+  @override
+  String get touristSetupTitle => 'About You';
+
+  @override
+  String get touristTypeQuestion => 'What type of tourist are you?';
+
+  @override
+  String get touristTypeHelp =>
+      'This helps Yatra personalize your travel experience.';
+
+  @override
+  String get touristTypeDomestic => 'Domestic Tourist';
+
+  @override
+  String get touristTypeDomesticHint => 'I am travelling within Nepal.';
+
+  @override
+  String get touristTypeInternational => 'International Tourist';
+
+  @override
+  String get touristTypeInternationalHint =>
+      'I am visiting Nepal from another country.';
+
+  @override
+  String get commonContinue => 'Continue';
+
+  @override
+  String get welcomeTitle => 'Discover Nepal, One Journey at a Time.';
+
+  @override
+  String get welcomeSubtitle => 'Your journey through Nepal starts here.';
+
+  @override
+  String get commonStartPlanning => 'Start Planning';
+
+  @override
+  String get welcomeLogIn => 'Already have an account? Log in';
+
+  @override
+  String get commonPlanYourTrip => 'Plan Your Trip';
+
+  @override
+  String get planTripTitle => 'Let\'s plan your journey';
+
+  @override
+  String get planTripSubtitle =>
+      'We\'ll help you create a personalized travel plan for Nepal.';
+
+  @override
+  String get planTripCardTitle => 'Personalized Travel Planning';
+
+  @override
+  String get planTripCardBody =>
+      'Tell us about your journey, preferences, budget and travel style. Yatra will then recommend a suitable destination and travel plan.';
+
+  @override
+  String get splashTagline => 'Explore Nepal. Plan Your Journey.';
+
+  @override
+  String get homeProfile => 'Profile';
+
+  @override
+  String get homeExploreDestinations => 'Explore Destinations';
+
+  @override
+  String get homeExploreHint => 'Tap a destination to discover its packages';
+
+  @override
+  String get homeNoDestinations => 'No destinations are available right now.';
+
+  @override
+  String get homePopularPackages => 'Popular Packages';
+
+  @override
+  String get homePopularHint => 'Handpicked journeys across Nepal';
+
+  @override
+  String get homeNoPackages => 'No packages in this region yet.';
+
+  @override
+  String get homeTryAnother => 'Try another destination.';
+
+  @override
+  String get commonRetry => 'Retry';
+
+  @override
+  String get homeHeroTitle => 'Explore Nepal.\nPlan Your Journey.';
+
+  @override
+  String get homeHeroSubtitle =>
+      'From the Everest trails to the jungles of Chitwan — build your perfect trip.';
+
+  @override
+  String get homePlanOwnTrip => 'Plan your own trip';
+
+  @override
+  String get homePlanOwnTripHint => 'Get a personalized plan for your journey';
+
+  @override
+  String homePackageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count packages',
+      one: '1 package',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commonDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeAllRegions => 'All';
 }

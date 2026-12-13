@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../../l10n/l10n.dart';
 import '../../models/user_profile.dart';
 import '../../navigation/app_entry_navigation.dart';
 import '../../services/app_entry.dart';
@@ -66,23 +67,23 @@ class _LoginScreenState extends State<LoginScreen> {
     final email = _emailController.text.trim();
 
     if (email.isEmpty) {
-      return 'Email is required';
+      return context.l10n.authEmailRequired;
     }
 
     final valid = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email);
 
-    return valid ? null : 'Enter a valid email address';
+    return valid ? null : context.l10n.authEmailInvalid;
   }
 
   String? get _passwordError {
     final password = _passwordController.text;
 
     if (password.isEmpty) {
-      return 'Password is required';
+      return context.l10n.authPasswordRequired;
     }
 
     if (password.length < 6) {
-      return 'Password must be at least 6 characters';
+      return context.l10n.authPasswordTooShort;
     }
 
     return null;
@@ -108,11 +109,7 @@ class _LoginScreenState extends State<LoginScreen> {
       debugPrint('Login succeeded but the profile could not be read.');
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Login successful, but your profile could not be loaded.',
-          ),
-        ),
+        SnackBar(content: Text(context.l10n.loginProfileLoadFailed)),
       );
 
       return;
@@ -165,22 +162,22 @@ class _LoginScreenState extends State<LoginScreen> {
 
       switch (e.code) {
         case 'invalid-credential':
-          message = 'Incorrect email or password.';
+          message = context.l10n.loginInvalidCredential;
           break;
         case 'user-not-found':
-          message = 'No account found with this email.';
+          message = context.l10n.loginUserNotFound;
           break;
         case 'wrong-password':
-          message = 'Incorrect password.';
+          message = context.l10n.loginWrongPassword;
           break;
         case 'invalid-email':
-          message = 'The email address is invalid.';
+          message = context.l10n.authEmailAddressInvalid;
           break;
         case 'user-disabled':
-          message = 'This account has been disabled.';
+          message = context.l10n.loginUserDisabled;
           break;
         default:
-          message = e.message ?? 'Unable to log in.';
+          message = e.message ?? context.l10n.loginFailed;
       }
 
       ScaffoldMessenger.of(
@@ -219,7 +216,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: AppSpacing.lg),
 
                   Text(
-                    'Welcome back',
+                    context.l10n.loginTitle,
                     textAlign: TextAlign.center,
                     style: textTheme.headlineMedium,
                   ),
@@ -227,7 +224,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: AppSpacing.sm),
 
                   Text(
-                    'Sign in to continue planning your journey.',
+                    context.l10n.loginSubtitle,
                     textAlign: TextAlign.center,
                     style: textTheme.bodyLarge,
                   ),
@@ -240,7 +237,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     autocorrect: false,
                     textInputAction: TextInputAction.next,
                     decoration: InputDecoration(
-                      labelText: 'Email',
+                      labelText: context.l10n.authEmail,
                       hintText: 'you@example.com',
                       prefixIcon: const Icon(Icons.mail_outline),
                       errorText: _showErrors ? _emailError : null,
@@ -256,8 +253,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     textInputAction: TextInputAction.done,
                     onSubmitted: (_) => _login(),
                     decoration: InputDecoration(
-                      labelText: 'Password',
-                      hintText: 'Enter your password',
+                      labelText: context.l10n.authPassword,
+                      hintText: context.l10n.loginPasswordHint,
                       prefixIcon: const Icon(Icons.lock_outline),
                       suffixIcon: IconButton(
                         icon: Icon(
@@ -278,14 +275,16 @@ class _LoginScreenState extends State<LoginScreen> {
                     alignment: Alignment.centerRight,
                     child: TextButton(
                       onPressed: () => _showForgotPassword(context),
-                      child: const Text('Forgot password?'),
+                      child: Text(context.l10n.loginForgotPassword),
                     ),
                   ),
 
                   const SizedBox(height: AppSpacing.sm),
 
                   YatraPrimaryButton(
-                    label: _submitting ? 'Logging in...' : 'Login',
+                    label: _submitting
+                        ? context.l10n.loginSubmitting
+                        : context.l10n.loginButton,
                     icon: Icons.login,
                     onPressed: _submitting ? null : _login,
                   ),
@@ -299,7 +298,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       // instead of overflowing.
                       Flexible(
                         child: Text(
-                          "Don't have an account?",
+                          context.l10n.loginNoAccount,
                           style: textTheme.bodyMedium,
                           textAlign: TextAlign.end,
                         ),
@@ -315,7 +314,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                 );
                               },
-                        child: const Text('Sign Up'),
+                        child: Text(context.l10n.loginSignUp),
                       ),
                     ],
                   ),
@@ -336,9 +335,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (_emailError != null) {
       setState(() => _showErrors = true);
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Enter your account email above, then tap again.'),
-        ),
+        SnackBar(content: Text(context.l10n.loginResetNeedsEmail)),
       );
       return;
     }
@@ -346,11 +343,7 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       await const FirebasePasswordResetService().sendPasswordResetEmail(email);
       messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            'If an account exists for $email, a reset link is on its way.',
-          ),
-        ),
+        SnackBar(content: Text(context.l10n.loginResetSent(email))),
       );
     } on FirebaseAuthException catch (e) {
       debugPrint('Password reset failed: ${e.code}');
@@ -358,8 +351,8 @@ class _LoginScreenState extends State<LoginScreen> {
         SnackBar(
           content: Text(
             e.code == 'invalid-email'
-                ? 'The email address is invalid.'
-                : 'Could not send the reset email. Please try again.',
+                ? context.l10n.authEmailAddressInvalid
+                : context.l10n.loginResetFailed,
           ),
         ),
       );

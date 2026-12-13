@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import '../plan_trip/plan_trip_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -25,16 +26,16 @@ class WelcomeScreen extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              const Text(
-                'Discover Nepal, One Journey at a Time.',
+              Text(
+                context.l10n.welcomeTitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 16),
 
-              const Text(
-                'Your journey through Nepal starts here.',
+              Text(
+                context.l10n.welcomeSubtitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 16, height: 1.5),
               ),
@@ -53,8 +54,8 @@ class WelcomeScreen extends StatelessWidget {
                       ),
                     );
                   },
-                  child: const Text(
-                    'Start Planning',
+                  child: Text(
+                    context.l10n.commonStartPlanning,
                     style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -64,7 +65,7 @@ class WelcomeScreen extends StatelessWidget {
 
               TextButton(
                 onPressed: () {},
-                child: const Text('Already have an account? Log in'),
+                child: Text(context.l10n.welcomeLogIn),
               ),
             ],
           ),

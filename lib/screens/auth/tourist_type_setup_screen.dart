@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../navigation/app_entry_navigation.dart';
 import '../../services/app_entry.dart';
 import '../../services/firestore_service.dart';
@@ -26,7 +27,7 @@ class _TouristTypeSetupScreenState extends State<TouristTypeSetupScreen> {
   Future<void> _continue() async {
     if (_selectedTouristType == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select your tourist type.')),
+        SnackBar(content: Text(context.l10n.touristSetupSelectPrompt)),
       );
       return;
     }
@@ -54,7 +55,9 @@ class _TouristTypeSetupScreenState extends State<TouristTypeSetupScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to save tourist type: $e')),
+        SnackBar(
+          content: Text(context.l10n.touristSetupSaveFailed(e.toString())),
+        ),
       );
 
       setState(() {
@@ -70,7 +73,7 @@ class _TouristTypeSetupScreenState extends State<TouristTypeSetupScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('About You'),
+        title: Text(context.l10n.touristSetupTitle),
         automaticallyImplyLeading: false,
       ),
       body: SafeArea(
@@ -82,7 +85,7 @@ class _TouristTypeSetupScreenState extends State<TouristTypeSetupScreen> {
               const SizedBox(height: 20),
 
               Text(
-                'What type of tourist are you?',
+                context.l10n.touristTypeQuestion,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -91,22 +94,24 @@ class _TouristTypeSetupScreenState extends State<TouristTypeSetupScreen> {
               const SizedBox(height: 10),
 
               Text(
-                'This helps Yatra personalize your travel experience.',
+                context.l10n.touristTypeHelp,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
 
               const SizedBox(height: 32),
 
               _buildOption(
-                title: 'Domestic Tourist',
-                subtitle: 'I am travelling within Nepal.',
+                value: 'Domestic Tourist',
+                title: context.l10n.touristTypeDomestic,
+                subtitle: context.l10n.touristTypeDomesticHint,
               ),
 
               const SizedBox(height: 16),
 
               _buildOption(
-                title: 'International Tourist',
-                subtitle: 'I am visiting Nepal from another country.',
+                value: 'International Tourist',
+                title: context.l10n.touristTypeInternational,
+                subtitle: context.l10n.touristTypeInternationalHint,
               ),
 
               const Spacer(),
@@ -114,7 +119,7 @@ class _TouristTypeSetupScreenState extends State<TouristTypeSetupScreen> {
               SizedBox(
                 width: double.infinity,
                 child: YatraPrimaryButton(
-                  label: _saving ? 'Saving...' : 'Continue',
+                  label: _saving ? 'Saving...' : context.l10n.commonContinue,
                   onPressed: _saving ? null : _continue,
                 ),
               ),
@@ -125,15 +130,20 @@ class _TouristTypeSetupScreenState extends State<TouristTypeSetupScreen> {
     );
   }
 
-  Widget _buildOption({required String title, required String subtitle}) {
-    final isSelected = _selectedTouristType == title;
+  /// [value] is what is stored on the profile; [title] is the translated label.
+  Widget _buildOption({
+    required String value,
+    required String title,
+    required String subtitle,
+  }) {
+    final isSelected = _selectedTouristType == value;
 
     return InkWell(
       onTap: _saving
           ? null
           : () {
               setState(() {
-                _selectedTouristType = title;
+                _selectedTouristType = value;
               });
             },
       borderRadius: BorderRadius.circular(16),
