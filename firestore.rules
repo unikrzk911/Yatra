@@ -1,0 +1,102 @@
+rules_version = '2';
+
+// Yatra Firestore security rules.
+//
+// Derived from every read/write the app makes (lib/services/firestore_*.dart).
+// The app's own admin checks are UI only; these rules are what actually stop a
+// modified client. Cloud Functions use the Admin SDK and bypass these rules.
+//
+// Deploy: firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function changes() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // ---------------------------------------------------------------- users
+    // A user owns their profile but can never grant themselves admin or
+    // re-enable a disabled account. Role changes go through Cloud Functions.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == 'tourist'
+        && !('accountDisabled' in request.resource.data);
+
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && !changes().hasAny(['role', 'accountDisabled', 'createdAt']);
+
+      allow delete: if false;
+    }
+
+    // ------------------------------------------------------------- bookings
+    match /bookings/{bookingId} {
+      allow read: if signedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+
+      // Travellers create their own pending booking; admins assign coordinators.
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.get('assignedCoordinator', null) == null;
+
+      // Owner may only cancel a pending booking (FirestoreBookingService.cancelBooking).
+      // Admin may change status and the assigned coordinator.
+      allow update: if signedIn() && (
+        (
+          resource.data.userId == request.auth.uid
+          && resource.data.status == 'pending'
+          && request.resource.data.status == 'cancelled'
+          && changes().hasOnly(['status', 'updatedAt'])
+        ) || (
+          isAdmin()
+          && changes().hasOnly(['status', 'assignedCoordinator', 'updatedAt'])
+          && request.resource.data.status in ['pending', 'confirmed', 'cancelled', 'completed']
+        )
+      );
+
+      // Bookings are history; they are cancelled, never deleted.
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------- catalog
+    // Travellers read places, packages and routes; only admins edit them.
+    match /places/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /packages/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /routes/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Coordinator contact details are admin-only; travellers see the snapshot
+    // stored on their booking.
+    match /coordinators/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
