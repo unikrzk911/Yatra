@@ -1,4 +1,4 @@
-import '../services/recommendation_service.dart';
+import 'day_plan.dart';
 import 'travel_coordinator.dart';
 import 'travel_route_model.dart';
 
