@@ -994,4 +994,196 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get destIncreaseBudget =>
       'Increase the budget above or choose a shorter trip.';
+
+  @override
+  String get commonTransportation => 'Transportation';
+
+  @override
+  String get commonContinueToRoute => 'Continue to Route Builder';
+
+  @override
+  String get transportHint =>
+      'Choose from the transportation options available for your selected destination to plan your journey.';
+
+  @override
+  String get transportOptions => 'Available Options';
+
+  @override
+  String get transportOptionsHint => 'Tap an option to record your selection.';
+
+  @override
+  String get transportNone =>
+      'No transportation options are available for this destination yet.';
+
+  @override
+  String get transportAvailable => 'Available';
+
+  @override
+  String get seasonSpring => 'Spring';
+
+  @override
+  String get seasonMonsoon => 'Monsoon';
+
+  @override
+  String get seasonAutumn => 'Autumn';
+
+  @override
+  String get seasonWinter => 'Winter';
+
+  @override
+  String get seasonPeak => 'Peak';
+
+  @override
+  String get suitabilityHigh => 'Highly Suitable';
+
+  @override
+  String get suitabilitySuitable => 'Suitable';
+
+  @override
+  String get suitabilityModerate => 'Moderately Suitable';
+
+  @override
+  String get suitabilityLess => 'Less Suitable';
+
+  @override
+  String seasonName(String season) {
+    return '$season Season';
+  }
+
+  @override
+  String get seasonTitle => 'Trip Overview';
+
+  @override
+  String get seasonHeading => 'Your Trip Overview';
+
+  @override
+  String get seasonIntro =>
+      'Yatra has prepared your trip based on your selections. Review it before building your route.';
+
+  @override
+  String get seasonTravelDates => 'Travel dates';
+
+  @override
+  String get seasonTripDuration => 'Trip duration';
+
+  @override
+  String get seasonAges => 'Ages';
+
+  @override
+  String get seasonBudget => 'Budget';
+
+  @override
+  String get seasonAnalysis => 'Season Analysis';
+
+  @override
+  String get seasonCostOverview => 'Cost Overview';
+
+  @override
+  String get seasonAdvisory => 'Season Advisory';
+
+  @override
+  String get seasonEstimatedTotal => 'Estimated total';
+
+  @override
+  String seasonStayNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nights',
+      one: '1 night',
+    );
+    return 'Stay ($_temp0)';
+  }
+
+  @override
+  String get seasonPricing => 'Seasonal pricing';
+
+  @override
+  String seasonPricingPeak(String season) {
+    return '$season season: rooms, permits and transport typically cost the most. The estimate above is an average — actual prices may be higher.';
+  }
+
+  @override
+  String seasonPricingOff(String season) {
+    return '$season season: prices for stays and activities are generally easier on the budget. The estimate above is an average for reference.';
+  }
+
+  @override
+  String get seasonDates => 'Dates';
+
+  @override
+  String get seasonLabel => 'Season';
+
+  @override
+  String get placesSuggested => 'Suggested Places';
+
+  @override
+  String get placesNone => 'No places available for this destination yet.';
+
+  @override
+  String placesEntryFee(String fee) {
+    return 'Entry Fee: $fee';
+  }
+
+  @override
+  String get placesFree => 'Free';
+
+  @override
+  String placesOpeningHoursValue(String hours) {
+    return 'Opening Hours: $hours';
+  }
+
+  @override
+  String get packageAbout => 'About this trip';
+
+  @override
+  String get packageAboutHint => 'A closer look at what this trip includes.';
+
+  @override
+  String get packageHighlights => 'Highlights';
+
+  @override
+  String get packageIncludedPlaces => 'Included Places';
+
+  @override
+  String get packagePlacesHint => 'Tap a place to see more details.';
+
+  @override
+  String get packagePlan => 'Plan This Package';
+
+  @override
+  String get packageDifficulty => 'Difficulty';
+
+  @override
+  String get packagePrice => 'Price';
+
+  @override
+  String get packageDomesticPrice => 'Domestic Price';
+
+  @override
+  String get packageInternationalPrice => 'International Price';
+
+  @override
+  String get placeAbout => 'About This Place';
+
+  @override
+  String get placeVisitorInfo => 'Visitor Information';
+
+  @override
+  String get placeOpeningHours => 'Opening Hours';
+
+  @override
+  String get placeHowToGet => 'How to Get There';
+
+  @override
+  String get placeRecommendedTrip => 'Recommended Trip';
+
+  @override
+  String get placeEntryFee => 'Entry Fee';
+
+  @override
+  String get placeEntryFeeDomestic => 'Entry Fee (Domestic)';
+
+  @override
+  String get placeEntryFeeInternational => 'Entry Fee (International)';
 }

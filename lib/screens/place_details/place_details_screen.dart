@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../theme/app_theme.dart';
 import '../../models/place_model.dart';
 import '../../widgets/yatra_components.dart';
@@ -140,7 +141,7 @@ class PlaceDetailsScreen extends StatelessWidget {
                       // ABOUT THIS PLACE
                       // ==========================================
 
-                      YatraSectionTitle(title: 'About This Place'),
+                      YatraSectionTitle(title: context.l10n.placeAbout),
 
                       const SizedBox(height: AppSpacing.md),
 
@@ -156,16 +157,16 @@ class PlaceDetailsScreen extends StatelessWidget {
                       // ==========================================
                       // VISITOR INFORMATION
                       // ==========================================
-                      YatraSectionTitle(title: 'Visitor Information'),
+                      YatraSectionTitle(title: context.l10n.placeVisitorInfo),
 
                       const SizedBox(height: AppSpacing.md),
 
                       YatraCard(
                         child: Column(
                           children: [
-                            ..._buildEntryFeeRows(),
+                            ..._buildEntryFeeRows(context),
                             YatraInfoRow(
-                              label: 'Opening Hours',
+                              label: context.l10n.placeOpeningHours,
                               value: place.openingHours,
                             ),
                           ],
@@ -178,7 +179,7 @@ class PlaceDetailsScreen extends StatelessWidget {
                       // GETTING THERE
                       // ==========================================
                       if (place.transportation.isNotEmpty) ...[
-                        YatraSectionTitle(title: 'How to Get There'),
+                        YatraSectionTitle(title: context.l10n.placeHowToGet),
 
                         const SizedBox(height: AppSpacing.md),
 
@@ -211,7 +212,9 @@ class PlaceDetailsScreen extends StatelessWidget {
                       // TRAVEL / TRIP INFORMATION
                       // ==========================================
                       if (place.travelTrip.isNotEmpty) ...[
-                        YatraSectionTitle(title: 'Recommended Trip'),
+                        YatraSectionTitle(
+                          title: context.l10n.placeRecommendedTrip,
+                        ),
 
                         const SizedBox(height: AppSpacing.md),
 
@@ -282,29 +285,32 @@ class PlaceDetailsScreen extends StatelessWidget {
   /// two segment fees are shown separately; otherwise a single universal fee
   /// applies. A null override falls back to [Place.entryFee], and a 0 fee is
   /// presented as "Free".
-  List<Widget> _buildEntryFeeRows() {
+  List<Widget> _buildEntryFeeRows(BuildContext context) {
     final pricing = place.touristEntryFee;
 
     if (pricing == null ||
         (pricing.domestic == null && pricing.international == null)) {
       return [
-        YatraInfoRow(label: 'Entry Fee', value: _feeLabel(place.entryFee)),
+        YatraInfoRow(
+          label: context.l10n.placeEntryFee,
+          value: _feeLabel(context, place.entryFee),
+        ),
       ];
     }
 
     return [
       YatraInfoRow(
-        label: 'Entry Fee (Domestic)',
-        value: _feeLabel(pricing.domestic ?? place.entryFee),
+        label: context.l10n.placeEntryFeeDomestic,
+        value: _feeLabel(context, pricing.domestic ?? place.entryFee),
       ),
       YatraInfoRow(
-        label: 'Entry Fee (International)',
-        value: _feeLabel(pricing.international ?? place.entryFee),
+        label: context.l10n.placeEntryFeeInternational,
+        value: _feeLabel(context, pricing.international ?? place.entryFee),
       ),
     ];
   }
 
-  String _feeLabel(double fee) {
-    return fee == 0 ? 'Free' : 'NPR ${fee.toStringAsFixed(0)}';
+  String _feeLabel(BuildContext context, double fee) {
+    return fee == 0 ? context.l10n.placesFree : 'NPR ${fee.toStringAsFixed(0)}';
   }
 }

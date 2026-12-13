@@ -32,6 +32,23 @@ extension StoredValueLabels on AppLocalizations {
     _ => value,
   };
 
+  String season(String value) => switch (value) {
+    'Spring' => seasonSpring,
+    'Monsoon' => seasonMonsoon,
+    'Autumn' => seasonAutumn,
+    'Winter' => seasonWinter,
+    'Peak' => seasonPeak,
+    _ => value,
+  };
+
+  String suitability(String value) => switch (value) {
+    'Highly Suitable' => suitabilityHigh,
+    'Suitable' => suitabilitySuitable,
+    'Moderately Suitable' => suitabilityModerate,
+    'Less Suitable' => suitabilityLess,
+    _ => value,
+  };
+
   String bookingStatus(BookingStatus status) => switch (status) {
     BookingStatus.pending => bookingStatusPending,
     BookingStatus.confirmed => bookingStatusConfirmed,

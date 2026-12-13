@@ -1834,6 +1834,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Increase the budget above or choose a shorter trip.'**
   String get destIncreaseBudget;
+
+  /// No description provided for @commonTransportation.
+  ///
+  /// In en, this message translates to:
+  /// **'Transportation'**
+  String get commonTransportation;
+
+  /// No description provided for @commonContinueToRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to Route Builder'**
+  String get commonContinueToRoute;
+
+  /// No description provided for @transportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from the transportation options available for your selected destination to plan your journey.'**
+  String get transportHint;
+
+  /// No description provided for @transportOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Options'**
+  String get transportOptions;
+
+  /// No description provided for @transportOptionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an option to record your selection.'**
+  String get transportOptionsHint;
+
+  /// No description provided for @transportNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No transportation options are available for this destination yet.'**
+  String get transportNone;
+
+  /// No description provided for @transportAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get transportAvailable;
+
+  /// No description provided for @seasonSpring.
+  ///
+  /// In en, this message translates to:
+  /// **'Spring'**
+  String get seasonSpring;
+
+  /// No description provided for @seasonMonsoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Monsoon'**
+  String get seasonMonsoon;
+
+  /// No description provided for @seasonAutumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Autumn'**
+  String get seasonAutumn;
+
+  /// No description provided for @seasonWinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter'**
+  String get seasonWinter;
+
+  /// No description provided for @seasonPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak'**
+  String get seasonPeak;
+
+  /// No description provided for @suitabilityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Highly Suitable'**
+  String get suitabilityHigh;
+
+  /// No description provided for @suitabilitySuitable.
+  ///
+  /// In en, this message translates to:
+  /// **'Suitable'**
+  String get suitabilitySuitable;
+
+  /// No description provided for @suitabilityModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderately Suitable'**
+  String get suitabilityModerate;
+
+  /// No description provided for @suitabilityLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less Suitable'**
+  String get suitabilityLess;
+
+  /// No description provided for @seasonName.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} Season'**
+  String seasonName(String season);
+
+  /// No description provided for @seasonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Overview'**
+  String get seasonTitle;
+
+  /// No description provided for @seasonHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Trip Overview'**
+  String get seasonHeading;
+
+  /// No description provided for @seasonIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Yatra has prepared your trip based on your selections. Review it before building your route.'**
+  String get seasonIntro;
+
+  /// No description provided for @seasonTravelDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel dates'**
+  String get seasonTravelDates;
+
+  /// No description provided for @seasonTripDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip duration'**
+  String get seasonTripDuration;
+
+  /// No description provided for @seasonAges.
+  ///
+  /// In en, this message translates to:
+  /// **'Ages'**
+  String get seasonAges;
+
+  /// No description provided for @seasonBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get seasonBudget;
+
+  /// No description provided for @seasonAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Season Analysis'**
+  String get seasonAnalysis;
+
+  /// No description provided for @seasonCostOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost Overview'**
+  String get seasonCostOverview;
+
+  /// No description provided for @seasonAdvisory.
+  ///
+  /// In en, this message translates to:
+  /// **'Season Advisory'**
+  String get seasonAdvisory;
+
+  /// No description provided for @seasonEstimatedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated total'**
+  String get seasonEstimatedTotal;
+
+  /// No description provided for @seasonStayNights.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay ({count, plural, =1{1 night} other{{count} nights}})'**
+  String seasonStayNights(int count);
+
+  /// No description provided for @seasonPricing.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasonal pricing'**
+  String get seasonPricing;
+
+  /// No description provided for @seasonPricingPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} season: rooms, permits and transport typically cost the most. The estimate above is an average — actual prices may be higher.'**
+  String seasonPricingPeak(String season);
+
+  /// No description provided for @seasonPricingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} season: prices for stays and activities are generally easier on the budget. The estimate above is an average for reference.'**
+  String seasonPricingOff(String season);
+
+  /// No description provided for @seasonDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get seasonDates;
+
+  /// No description provided for @seasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Season'**
+  String get seasonLabel;
+
+  /// No description provided for @placesSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested Places'**
+  String get placesSuggested;
+
+  /// No description provided for @placesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No places available for this destination yet.'**
+  String get placesNone;
+
+  /// No description provided for @placesEntryFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry Fee: {fee}'**
+  String placesEntryFee(String fee);
+
+  /// No description provided for @placesFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get placesFree;
+
+  /// No description provided for @placesOpeningHoursValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Hours: {hours}'**
+  String placesOpeningHoursValue(String hours);
+
+  /// No description provided for @packageAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About this trip'**
+  String get packageAbout;
+
+  /// No description provided for @packageAboutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A closer look at what this trip includes.'**
+  String get packageAboutHint;
+
+  /// No description provided for @packageHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlights'**
+  String get packageHighlights;
+
+  /// No description provided for @packageIncludedPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Included Places'**
+  String get packageIncludedPlaces;
+
+  /// No description provided for @packagePlacesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a place to see more details.'**
+  String get packagePlacesHint;
+
+  /// No description provided for @packagePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan This Package'**
+  String get packagePlan;
+
+  /// No description provided for @packageDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get packageDifficulty;
+
+  /// No description provided for @packagePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get packagePrice;
+
+  /// No description provided for @packageDomesticPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Domestic Price'**
+  String get packageDomesticPrice;
+
+  /// No description provided for @packageInternationalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'International Price'**
+  String get packageInternationalPrice;
+
+  /// No description provided for @placeAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About This Place'**
+  String get placeAbout;
+
+  /// No description provided for @placeVisitorInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Visitor Information'**
+  String get placeVisitorInfo;
+
+  /// No description provided for @placeOpeningHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Hours'**
+  String get placeOpeningHours;
+
+  /// No description provided for @placeHowToGet.
+  ///
+  /// In en, this message translates to:
+  /// **'How to Get There'**
+  String get placeHowToGet;
+
+  /// No description provided for @placeRecommendedTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended Trip'**
+  String get placeRecommendedTrip;
+
+  /// No description provided for @placeEntryFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry Fee'**
+  String get placeEntryFee;
+
+  /// No description provided for @placeEntryFeeDomestic.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry Fee (Domestic)'**
+  String get placeEntryFeeDomestic;
+
+  /// No description provided for @placeEntryFeeInternational.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry Fee (International)'**
+  String get placeEntryFeeInternational;
 }
 
 class _AppLocalizationsDelegate

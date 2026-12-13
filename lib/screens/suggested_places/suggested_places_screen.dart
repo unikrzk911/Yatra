@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/l10n.dart';
 import '../../models/place_model.dart';
 
 class SuggestedPlacesScreen extends StatelessWidget {
@@ -14,12 +15,15 @@ class SuggestedPlacesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Suggested Places'), centerTitle: true),
+      appBar: AppBar(
+        title: Text(context.l10n.placesSuggested),
+        centerTitle: true,
+      ),
       body: SafeArea(
         child: places.isEmpty
-            ? const Center(
+            ? Center(
                 child: Text(
-                  'No places available for this destination yet.',
+                  context.l10n.placesNone,
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 16),
                 ),
@@ -69,14 +73,20 @@ class SuggestedPlacesScreen extends StatelessWidget {
                           const SizedBox(height: 14),
 
                           Text(
-                            'Entry Fee: ${place.entryFee == 0 ? 'Free' : 'NPR ${place.entryFee.toStringAsFixed(0)}'}',
+                            context.l10n.placesEntryFee(
+                              place.entryFee == 0
+                                  ? context.l10n.placesFree
+                                  : 'NPR ${place.entryFee.toStringAsFixed(0)}',
+                            ),
                             style: const TextStyle(fontSize: 14),
                           ),
 
                           const SizedBox(height: 5),
 
                           Text(
-                            'Opening Hours: ${place.openingHours}',
+                            context.l10n.placesOpeningHoursValue(
+                              place.openingHours,
+                            ),
                             style: const TextStyle(fontSize: 14),
                           ),
                         ],

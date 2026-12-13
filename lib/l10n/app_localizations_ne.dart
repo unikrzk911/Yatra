@@ -970,4 +970,191 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get destIncreaseBudget =>
       'माथि बजेट बढाउनुहोस् वा छोटो यात्रा छान्नुहोस्।';
+
+  @override
+  String get commonTransportation => 'यातायात';
+
+  @override
+  String get commonContinueToRoute => 'रुट बिल्डरमा जानुहोस्';
+
+  @override
+  String get transportHint =>
+      'यात्राको योजनाका लागि छानिएको गन्तव्यमा उपलब्ध यातायात विकल्पहरूबाट छान्नुहोस्।';
+
+  @override
+  String get transportOptions => 'उपलब्ध विकल्पहरू';
+
+  @override
+  String get transportOptionsHint => 'छान्न विकल्पमा थिच्नुहोस्।';
+
+  @override
+  String get transportNone =>
+      'यो गन्तव्यका लागि अहिलेसम्म कुनै यातायात विकल्प उपलब्ध छैन।';
+
+  @override
+  String get transportAvailable => 'उपलब्ध';
+
+  @override
+  String get seasonSpring => 'वसन्त';
+
+  @override
+  String get seasonMonsoon => 'वर्षा';
+
+  @override
+  String get seasonAutumn => 'शरद';
+
+  @override
+  String get seasonWinter => 'हिउँद';
+
+  @override
+  String get seasonPeak => 'मुख्य';
+
+  @override
+  String get suitabilityHigh => 'धेरै उपयुक्त';
+
+  @override
+  String get suitabilitySuitable => 'उपयुक्त';
+
+  @override
+  String get suitabilityModerate => 'केही हदसम्म उपयुक्त';
+
+  @override
+  String get suitabilityLess => 'कम उपयुक्त';
+
+  @override
+  String seasonName(String season) {
+    return '$season ऋतु';
+  }
+
+  @override
+  String get seasonTitle => 'यात्राको झलक';
+
+  @override
+  String get seasonHeading => 'तपाईंको यात्राको झलक';
+
+  @override
+  String get seasonIntro =>
+      'तपाईंका रोजाइअनुसार यात्राले यात्रा तयार गरेको छ। मार्ग बनाउनुअघि एकपटक हेर्नुहोस्।';
+
+  @override
+  String get seasonTravelDates => 'यात्रा मितिहरू';
+
+  @override
+  String get seasonTripDuration => 'यात्रा अवधि';
+
+  @override
+  String get seasonAges => 'उमेर';
+
+  @override
+  String get seasonBudget => 'बजेट';
+
+  @override
+  String get seasonAnalysis => 'ऋतु विश्लेषण';
+
+  @override
+  String get seasonCostOverview => 'खर्चको झलक';
+
+  @override
+  String get seasonAdvisory => 'ऋतु सल्लाह';
+
+  @override
+  String get seasonEstimatedTotal => 'अनुमानित कुल';
+
+  @override
+  String seasonStayNights(int count) {
+    return 'बसाइ ($count रात)';
+  }
+
+  @override
+  String get seasonPricing => 'ऋतुअनुसार मूल्य';
+
+  @override
+  String seasonPricingPeak(String season) {
+    return '$season ऋतु: कोठा, अनुमति पत्र र यातायात प्रायः सबैभन्दा महँगो हुन्छ। माथिको अनुमान औसत हो — वास्तविक मूल्य बढी हुन सक्छ।';
+  }
+
+  @override
+  String seasonPricingOff(String season) {
+    return '$season ऋतु: बसाइ र गतिविधिको मूल्य प्रायः सस्तो हुन्छ। माथिको अनुमान सन्दर्भका लागि औसत हो।';
+  }
+
+  @override
+  String get seasonDates => 'मितिहरू';
+
+  @override
+  String get seasonLabel => 'ऋतु';
+
+  @override
+  String get placesSuggested => 'सुझाइएका ठाउँहरू';
+
+  @override
+  String get placesNone => 'यो गन्तव्यका लागि अहिलेसम्म कुनै ठाउँ उपलब्ध छैन।';
+
+  @override
+  String placesEntryFee(String fee) {
+    return 'प्रवेश शुल्क: $fee';
+  }
+
+  @override
+  String get placesFree => 'निःशुल्क';
+
+  @override
+  String placesOpeningHoursValue(String hours) {
+    return 'खुल्ने समय: $hours';
+  }
+
+  @override
+  String get packageAbout => 'यो यात्राबारे';
+
+  @override
+  String get packageAboutHint =>
+      'यो यात्रामा के-के समावेश छ, नजिकबाट हेर्नुहोस्।';
+
+  @override
+  String get packageHighlights => 'मुख्य आकर्षण';
+
+  @override
+  String get packageIncludedPlaces => 'समावेश ठाउँहरू';
+
+  @override
+  String get packagePlacesHint => 'थप विवरण हेर्न ठाउँमा थिच्नुहोस्।';
+
+  @override
+  String get packagePlan => 'यो प्याकेजको योजना बनाउनुहोस्';
+
+  @override
+  String get packageDifficulty => 'कठिनाइ';
+
+  @override
+  String get packagePrice => 'मूल्य';
+
+  @override
+  String get packageDomesticPrice => 'आन्तरिक मूल्य';
+
+  @override
+  String get packageInternationalPrice => 'अन्तर्राष्ट्रिय मूल्य';
+
+  @override
+  String get placeAbout => 'यो ठाउँबारे';
+
+  @override
+  String get placeVisitorInfo => 'आगन्तुक जानकारी';
+
+  @override
+  String get placeOpeningHours => 'खुल्ने समय';
+
+  @override
+  String get placeHowToGet => 'त्यहाँ कसरी पुग्ने';
+
+  @override
+  String get placeRecommendedTrip => 'सिफारिस गरिएको यात्रा';
+
+  @override
+  String get placeEntryFee => 'प्रवेश शुल्क';
+
+  @override
+  String get placeEntryFeeDomestic => 'प्रवेश शुल्क (आन्तरिक)';
+
+  @override
+  String get placeEntryFeeInternational => 'प्रवेश शुल्क (अन्तर्राष्ट्रिय)';
 }

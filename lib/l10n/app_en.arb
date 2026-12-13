@@ -431,5 +431,104 @@
       }
     }
   },
-  "destIncreaseBudget": "Increase the budget above or choose a shorter trip."
+  "destIncreaseBudget": "Increase the budget above or choose a shorter trip.",
+  "commonTransportation": "Transportation",
+  "commonContinueToRoute": "Continue to Route Builder",
+  "transportHint": "Choose from the transportation options available for your selected destination to plan your journey.",
+  "transportOptions": "Available Options",
+  "transportOptionsHint": "Tap an option to record your selection.",
+  "transportNone": "No transportation options are available for this destination yet.",
+  "transportAvailable": "Available",
+  "seasonSpring": "Spring",
+  "seasonMonsoon": "Monsoon",
+  "seasonAutumn": "Autumn",
+  "seasonWinter": "Winter",
+  "seasonPeak": "Peak",
+  "suitabilityHigh": "Highly Suitable",
+  "suitabilitySuitable": "Suitable",
+  "suitabilityModerate": "Moderately Suitable",
+  "suitabilityLess": "Less Suitable",
+  "seasonName": "{season} Season",
+  "@seasonName": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonTitle": "Trip Overview",
+  "seasonHeading": "Your Trip Overview",
+  "seasonIntro": "Yatra has prepared your trip based on your selections. Review it before building your route.",
+  "seasonTravelDates": "Travel dates",
+  "seasonTripDuration": "Trip duration",
+  "seasonAges": "Ages",
+  "seasonBudget": "Budget",
+  "seasonAnalysis": "Season Analysis",
+  "seasonCostOverview": "Cost Overview",
+  "seasonAdvisory": "Season Advisory",
+  "seasonEstimatedTotal": "Estimated total",
+  "seasonStayNights": "Stay ({count, plural, =1{1 night} other{{count} nights}})",
+  "@seasonStayNights": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonPricing": "Seasonal pricing",
+  "seasonPricingPeak": "{season} season: rooms, permits and transport typically cost the most. The estimate above is an average — actual prices may be higher.",
+  "@seasonPricingPeak": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonPricingOff": "{season} season: prices for stays and activities are generally easier on the budget. The estimate above is an average for reference.",
+  "@seasonPricingOff": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonDates": "Dates",
+  "seasonLabel": "Season",
+  "placesSuggested": "Suggested Places",
+  "placesNone": "No places available for this destination yet.",
+  "placesEntryFee": "Entry Fee: {fee}",
+  "@placesEntryFee": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "placesFree": "Free",
+  "placesOpeningHoursValue": "Opening Hours: {hours}",
+  "@placesOpeningHoursValue": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "packageAbout": "About this trip",
+  "packageAboutHint": "A closer look at what this trip includes.",
+  "packageHighlights": "Highlights",
+  "packageIncludedPlaces": "Included Places",
+  "packagePlacesHint": "Tap a place to see more details.",
+  "packagePlan": "Plan This Package",
+  "packageDifficulty": "Difficulty",
+  "packagePrice": "Price",
+  "packageDomesticPrice": "Domestic Price",
+  "packageInternationalPrice": "International Price",
+  "placeAbout": "About This Place",
+  "placeVisitorInfo": "Visitor Information",
+  "placeOpeningHours": "Opening Hours",
+  "placeHowToGet": "How to Get There",
+  "placeRecommendedTrip": "Recommended Trip",
+  "placeEntryFee": "Entry Fee",
+  "placeEntryFeeDomestic": "Entry Fee (Domestic)",
+  "placeEntryFeeInternational": "Entry Fee (International)"
 }

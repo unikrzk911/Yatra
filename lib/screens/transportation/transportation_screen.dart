@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../theme/app_theme.dart';
 import '../../data/transportation_data.dart';
 import '../../models/transportation_option_model.dart';
@@ -61,7 +62,10 @@ class _TransportationScreenState extends State<TransportationScreen> {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Transportation'), centerTitle: true),
+      appBar: AppBar(
+        title: Text(context.l10n.commonTransportation),
+        centerTitle: true,
+      ),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,13 +80,15 @@ class _TransportationScreenState extends State<TransportationScreen> {
                     // ============================================
                     // HEADER
                     // ============================================
-                    Text('Transportation', style: textTheme.headlineMedium),
+                    Text(
+                      context.l10n.commonTransportation,
+                      style: textTheme.headlineMedium,
+                    ),
 
                     const SizedBox(height: AppSpacing.sm),
 
                     Text(
-                      'Choose from the transportation options available '
-                      'for your selected destination to plan your journey.',
+                      context.l10n.transportHint,
                       style: textTheme.bodyLarge,
                     ),
 
@@ -113,7 +119,10 @@ class _TransportationScreenState extends State<TransportationScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Destination', style: AppType.caption),
+                                Text(
+                                  context.l10n.commonDestination,
+                                  style: AppType.caption,
+                                ),
                                 Text(
                                   widget.destination,
                                   style: textTheme.titleMedium,
@@ -128,8 +137,8 @@ class _TransportationScreenState extends State<TransportationScreen> {
                     const SizedBox(height: AppSpacing.xl),
 
                     YatraSectionTitle(
-                      title: 'Available Options',
-                      subtitle: 'Tap an option to record your selection.',
+                      title: context.l10n.transportOptions,
+                      subtitle: context.l10n.transportOptionsHint,
                     ),
 
                     const SizedBox(height: AppSpacing.md),
@@ -138,11 +147,9 @@ class _TransportationScreenState extends State<TransportationScreen> {
                     // EMPTY STATE
                     // ============================================
                     if (options.isEmpty)
-                      const YatraEmptyState(
+                      YatraEmptyState(
                         icon: Icons.directions_bus_outlined,
-                        message:
-                            'No transportation options are available '
-                            'for this destination yet.',
+                        message: context.l10n.transportNone,
                       ),
 
                     // ============================================
@@ -191,7 +198,7 @@ class _TransportationScreenState extends State<TransportationScreen> {
               child: SafeArea(
                 top: false,
                 child: YatraPrimaryButton(
-                  label: 'Continue to Route Builder',
+                  label: context.l10n.commonContinueToRoute,
                   icon: Icons.arrow_forward,
                   onPressed: selectedTransportation == null
                       ? null
@@ -308,7 +315,7 @@ class _TransportOptionCard extends StatelessWidget {
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         YatraStatusBadge(
-                          label: 'Available',
+                          label: context.l10n.transportAvailable,
                           color: AppColors.success,
                         ),
                       ],

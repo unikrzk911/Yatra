@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../models/package_model.dart';
 import '../../models/travel_route_model.dart';
 import '../../services/season_service.dart';
@@ -96,9 +97,9 @@ class SeasonAnalysisScreen extends StatelessWidget {
     return packages ?? TouristCatalogScope.packagesOf(context);
   }
 
-  String get _ageText {
+  String _ageText(BuildContext context) {
     if (ages.isEmpty) return '—';
-    if (travelType == 'Solo') return '${ages.first} years';
+    if (travelType == 'Solo') return context.l10n.budgetYears(ages.first);
     return ages.join(', ');
   }
 
@@ -154,7 +155,7 @@ class SeasonAnalysisScreen extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Trip Overview')),
+      appBar: AppBar(title: Text(context.l10n.seasonTitle)),
       body: SafeArea(
         child: Column(
           children: [
@@ -164,13 +165,12 @@ class SeasonAnalysisScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Your Trip Overview', style: textTheme.headlineMedium),
-                    const SizedBox(height: AppSpacing.sm),
                     Text(
-                      'Yatra has prepared your trip based on your '
-                      'selections. Review it before building your route.',
-                      style: textTheme.bodyLarge,
+                      context.l10n.seasonHeading,
+                      style: textTheme.headlineMedium,
                     ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(context.l10n.seasonIntro, style: textTheme.bodyLarge),
                     const SizedBox(height: AppSpacing.xl),
 
                     _DestinationHero(
@@ -182,49 +182,59 @@ class SeasonAnalysisScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.xxl),
 
-                    const YatraSectionTitle(title: 'Trip Summary'),
+                    YatraSectionTitle(title: context.l10n.bookingTripSummary),
                     const SizedBox(height: AppSpacing.md),
                     YatraCard(
                       child: Column(
                         children: [
                           YatraInfoRow(
-                            label: 'Destination',
+                            label: context.l10n.commonDestination,
                             value: destination,
                             emphasized: true,
                           ),
                           YatraInfoRow(
-                            label: 'Tourist type',
+                            label: context.l10n.budgetTouristType,
                             value: touristType,
                           ),
                           if (selectedTransport != null &&
                               selectedTransport!.isNotEmpty)
                             YatraInfoRow(
-                              label: 'Transportation',
+                              label: context.l10n.commonTransportation,
                               value: selectedTransport!,
                               emphasized: true,
                             ),
                           YatraInfoRow(
-                            label: 'Travel dates',
+                            label: context.l10n.seasonTravelDates,
                             value:
                                 '${formatDate(departureDate)} – '
                                 '${formatDate(returnDate)}',
                           ),
                           YatraInfoRow(
-                            label: 'Trip duration',
-                            value:
-                                '$_tripDuration '
-                                '${_tripDuration == 1 ? 'day' : 'days'}',
+                            label: context.l10n.seasonTripDuration,
+                            value: context.l10n.commonDays(_tripDuration),
                           ),
-                          YatraInfoRow(label: 'Travel type', value: travelType),
-                          YatraInfoRow(label: 'Adults', value: '$adultCount'),
-                          YatraInfoRow(label: 'Children', value: '$childCount'),
                           YatraInfoRow(
-                            label: 'Travellers',
+                            label: context.l10n.budgetTravelType,
+                            value: context.l10n.travelType(travelType),
+                          ),
+                          YatraInfoRow(
+                            label: context.l10n.commonAdults,
+                            value: '$adultCount',
+                          ),
+                          YatraInfoRow(
+                            label: context.l10n.commonChildren,
+                            value: '$childCount',
+                          ),
+                          YatraInfoRow(
+                            label: context.l10n.budgetTravellers,
                             value: '$groupSize',
                           ),
-                          YatraInfoRow(label: 'Ages', value: _ageText),
                           YatraInfoRow(
-                            label: 'Budget',
+                            label: context.l10n.seasonAges,
+                            value: _ageText(context),
+                          ),
+                          YatraInfoRow(
+                            label: context.l10n.seasonBudget,
                             value: '$currency ${_formatAmount(budget)}',
                             emphasized: true,
                           ),
@@ -233,7 +243,7 @@ class SeasonAnalysisScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.xxl),
 
-                    const YatraSectionTitle(title: 'Season Analysis'),
+                    YatraSectionTitle(title: context.l10n.seasonAnalysis),
                     const SizedBox(height: AppSpacing.md),
                     _SeasonCard(result: result),
                     const SizedBox(height: AppSpacing.lg),
@@ -243,7 +253,7 @@ class SeasonAnalysisScreen extends StatelessWidget {
                     // ==========================================
                     // COST OVERVIEW
                     // ==========================================
-                    const YatraSectionTitle(title: 'Cost Overview'),
+                    YatraSectionTitle(title: context.l10n.seasonCostOverview),
                     const SizedBox(height: AppSpacing.md),
                     _TripCostCard(
                       estimate: estimate,
@@ -256,7 +266,7 @@ class SeasonAnalysisScreen extends StatelessWidget {
                     _SeasonCostNote(season: result.season),
                     const SizedBox(height: AppSpacing.xxl),
 
-                    const YatraSectionTitle(title: 'Trip Profile'),
+                    YatraSectionTitle(title: context.l10n.budgetTripProfile),
                     const SizedBox(height: AppSpacing.md),
                     _TripProfileGrid(
                       departureDate: departureDate,
@@ -291,7 +301,7 @@ class SeasonAnalysisScreen extends StatelessWidget {
                 ),
               ),
               child: YatraPrimaryButton(
-                label: 'Continue to Route Builder',
+                label: context.l10n.commonContinueToRoute,
                 icon: Icons.arrow_forward,
                 onPressed: () {
                   Navigator.push(
@@ -407,7 +417,8 @@ class _DestinationHero extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   YatraStatusBadge(
-                    label: '$season · $suitability',
+                    label:
+                        '${context.l10n.season(season)} · ${context.l10n.suitability(suitability)}',
                     color: AppColors.success,
                   ),
                 ],
@@ -478,7 +489,10 @@ class _SeasonCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${result.season} Season', style: textTheme.titleMedium),
+                Text(
+                  context.l10n.seasonName(context.l10n.season(result.season)),
+                  style: textTheme.titleMedium,
+                ),
                 const SizedBox(height: 2),
                 Text(
                   result.suitability,
@@ -559,7 +573,7 @@ class _SeasonAdvisory extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Season Advisory', style: textTheme.titleMedium),
+                Text(context.l10n.seasonAdvisory, style: textTheme.titleMedium),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
                   result.message,
@@ -613,25 +627,23 @@ class _TripCostCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Estimated Trip Cost', style: textTheme.titleMedium),
+          Text(context.l10n.commonEstimatedCost, style: textTheme.titleMedium),
           const SizedBox(height: AppSpacing.lg),
           YatraInfoRow(
-            label: 'Estimated total',
+            label: context.l10n.seasonEstimatedTotal,
             value: TripCostEstimator.formatNprAmount(estimate.total),
             emphasized: true,
           ),
           YatraInfoRow(
-            label: 'Transport',
+            label: context.l10n.commonTransport,
             value: TripCostEstimator.formatNprAmount(estimate.transport),
           ),
           YatraInfoRow(
-            label:
-                'Stay ($tripDuration '
-                '${tripDuration == 1 ? 'night' : 'nights'})',
+            label: context.l10n.seasonStayNights(tripDuration),
             value: TripCostEstimator.formatNprAmount(estimate.stay),
           ),
           YatraInfoRow(
-            label: 'Activities',
+            label: context.l10n.commonActivities,
             value: TripCostEstimator.formatNprAmount(estimate.activity),
           ),
           const Divider(height: AppSpacing.xl * 2),
@@ -711,16 +723,16 @@ class _SeasonCostNote extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Seasonal pricing', style: textTheme.titleSmall),
+                Text(context.l10n.seasonPricing, style: textTheme.titleSmall),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   peak
-                      ? '$season season: rooms, permits and transport '
-                            'typically cost the most. The estimate above is '
-                            'an average — actual prices may be higher.'
-                      : '$season season: prices for stays and activities are '
-                            'generally easier on the budget. The estimate '
-                            'above is an average for reference.',
+                      ? context.l10n.seasonPricingPeak(
+                          context.l10n.season(season),
+                        )
+                      : context.l10n.seasonPricingOff(
+                          context.l10n.season(season),
+                        ),
                   style: textTheme.bodyMedium?.copyWith(height: 1.5),
                 ),
               ],
@@ -786,39 +798,37 @@ class _TripProfileGrid extends StatelessWidget {
             _ProfileTile(
               icon: Icons.calendar_month,
               value: dateRange,
-              label: 'Dates',
+              label: context.l10n.seasonDates,
             ),
             _ProfileTile(
               icon: Icons.groups,
-              value:
-                  '$groupSize '
-                  '${groupSize == 1 ? 'traveller' : 'travellers'}',
-              label: 'Travelers',
+              value: context.l10n.commonTravelers(groupSize),
+              label: context.l10n.commonTravelersLabel,
             ),
             _ProfileTile(
               icon: Icons.person,
               value: '$adultCount',
-              label: 'Adults',
+              label: context.l10n.commonAdults,
             ),
             _ProfileTile(
               icon: Icons.child_care,
               value: '$childCount',
-              label: 'Children',
+              label: context.l10n.commonChildren,
             ),
             _ProfileTile(
               icon: Icons.luggage,
               value: travelType,
-              label: 'Travel Type',
+              label: context.l10n.commonTravelType,
             ),
             _ProfileTile(
               icon: Icons.payments,
               value: budgetText,
-              label: 'Budget',
+              label: context.l10n.seasonBudget,
             ),
             _ProfileTile(
               icon: Icons.landscape_outlined,
               value: season,
-              label: 'Season',
+              label: context.l10n.seasonLabel,
             ),
           ],
         );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../models/package_model.dart';
 import '../../models/place_model.dart';
 import '../../services/tourist_catalog_controller.dart';
@@ -62,9 +63,9 @@ class PackageDetailsScreen extends StatelessWidget {
                   _QuickFacts(package: package),
                   const SizedBox(height: AppSpacing.xxl),
 
-                  const YatraSectionTitle(
-                    title: 'About this trip',
-                    subtitle: 'A closer look at what this trip includes.',
+                  YatraSectionTitle(
+                    title: context.l10n.packageAbout,
+                    subtitle: context.l10n.packageAboutHint,
                   ),
                   const SizedBox(height: AppSpacing.md),
                   Text(
@@ -73,7 +74,7 @@ class PackageDetailsScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.xxl),
 
-                  const YatraSectionTitle(title: 'Highlights'),
+                  YatraSectionTitle(title: context.l10n.packageHighlights),
                   const SizedBox(height: AppSpacing.md),
                   ...package.highlights.map(
                     (highlight) => _BulletRow(
@@ -83,10 +84,10 @@ class PackageDetailsScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.xl),
 
-                  const YatraSectionTitle(title: 'Included Places'),
+                  YatraSectionTitle(title: context.l10n.packageIncludedPlaces),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
-                    'Tap a place to see more details.',
+                    context.l10n.packagePlacesHint,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: AppSpacing.md),
@@ -127,7 +128,7 @@ class PackageDetailsScreen extends StatelessWidget {
               );
             },
             icon: const Icon(Icons.rocket_launch_outlined, size: 20),
-            label: const Text('Plan This Package'),
+            label: Text(context.l10n.packagePlan),
           ),
         ),
       ),
@@ -296,7 +297,7 @@ class _Hero extends StatelessWidget {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              '${package.durationDays} days',
+                              context.l10n.commonDays(package.durationDays),
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 12,
@@ -369,20 +370,20 @@ class _QuickFacts extends StatelessWidget {
       children: [
         _FactCard(
           icon: Icons.calendar_today_outlined,
-          value: '${package.durationDays} days',
-          label: 'Duration',
+          value: context.l10n.commonDays(package.durationDays),
+          label: context.l10n.commonDuration,
         ),
         _FactCard(
           icon: Icons.terrain_outlined,
           value: package.difficulty,
-          label: 'Difficulty',
+          label: context.l10n.packageDifficulty,
           valueColor: difficultyColor(package.difficulty),
         ),
-        ..._priceFacts(),
+        ..._priceFacts(context),
         _FactCard(
           icon: Icons.place_outlined,
           value: package.region,
-          label: 'Destination',
+          label: context.l10n.commonDestination,
         ),
       ],
     );
@@ -391,7 +392,7 @@ class _QuickFacts extends StatelessWidget {
   /// Price fact cards. When a domestic/international overrides pair exists the
   /// two segment prices are shown side by side; otherwise a single universal
   /// price card is shown.
-  List<Widget> _priceFacts() {
+  List<Widget> _priceFacts(BuildContext context) {
     final pricing = package.touristPrice;
 
     if (pricing == null) {
@@ -399,7 +400,7 @@ class _QuickFacts extends StatelessWidget {
         _FactCard(
           icon: Icons.payments_outlined,
           value: formatNpr(package.price),
-          label: 'Price',
+          label: context.l10n.packagePrice,
         ),
       ];
     }
@@ -408,12 +409,12 @@ class _QuickFacts extends StatelessWidget {
       _FactCard(
         icon: Icons.payments_outlined,
         value: formatNpr(pricing.domestic ?? package.price),
-        label: 'Domestic Price',
+        label: context.l10n.packageDomesticPrice,
       ),
       _FactCard(
         icon: Icons.payments_outlined,
         value: formatNpr(pricing.international ?? package.price),
-        label: 'International Price',
+        label: context.l10n.packageInternationalPrice,
       ),
     ];
   }
