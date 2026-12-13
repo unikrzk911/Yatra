@@ -8,10 +8,10 @@ import '../../navigation/app_entry_navigation.dart';
 import '../../services/app_entry.dart';
 import '../../services/auth_service.dart';
 import '../../services/firestore_service.dart';
+import '../../services/password_reset_service.dart';
 import '../../services/profile_session.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/yatra_components.dart';
-import 'phone_auth_screen.dart';
 import 'signup_screen.dart';
 
 /// Yatra Login screen.
@@ -52,7 +52,6 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _obscurePassword = true;
   bool _showErrors = false;
   bool _submitting = false;
-  bool _socialSubmitting = false;
 
   UserProfileLoader? get _profileLoader => widget.profileLoader;
 
@@ -194,41 +193,6 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  /// Handles a social sign-in attempt.
-  Future<void> _socialLogin(Future<void> Function() action) async {
-    if (_socialSubmitting) return;
-
-    setState(() => _socialSubmitting = true);
-
-    try {
-      await action();
-
-      if (!mounted) return;
-
-      await _goAfterLogin();
-    } on UnsupportedError {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Social login will be configured soon.')),
-      );
-    } finally {
-      if (mounted) {
-        setState(() => _socialSubmitting = false);
-      }
-    }
-  }
-
-  /// Opens the phone-number + OTP sign-in flow.
-  void _openPhoneAuth() {
-    if (_submitting || _socialSubmitting) return;
-
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const PhoneAuthScreen()),
-    );
-  }
-
   /// The app-wide profile session, or null in an isolated widget test.
   ProfileSession? get _session => ProfileSessionScope.maybeOf(context);
 
@@ -323,51 +287,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   YatraPrimaryButton(
                     label: _submitting ? 'Logging in...' : 'Login',
                     icon: Icons.login,
-                    onPressed: _submitting || _socialSubmitting ? null : _login,
-                  ),
-
-                  const SizedBox(height: AppSpacing.xl),
-
-                  const YatraDivider(label: 'or continue with'),
-
-                  const SizedBox(height: AppSpacing.xl),
-
-                  YatraSocialButton(
-                    icon: Icons.g_mobiledata,
-                    label: 'Continue with Google',
-                    loading: _socialSubmitting,
-                    enabled: !_submitting,
-                    onPressed: () => _socialLogin(_auth.signInWithGoogle),
-                  ),
-
-                  const SizedBox(height: AppSpacing.md),
-
-                  YatraSocialButton(
-                    icon: Icons.facebook,
-                    label: 'Continue with Facebook',
-                    loading: _socialSubmitting,
-                    enabled: !_submitting,
-                    onPressed: () => _socialLogin(_auth.signInWithFacebook),
-                  ),
-
-                  const SizedBox(height: AppSpacing.md),
-
-                  YatraSocialButton(
-                    icon: Icons.apple,
-                    label: 'Continue with Apple',
-                    loading: _socialSubmitting,
-                    enabled: !_submitting,
-                    onPressed: () => _socialLogin(_auth.signInWithApple),
-                  ),
-
-                  const SizedBox(height: AppSpacing.md),
-
-                  YatraSocialButton(
-                    icon: Icons.phone_iphone,
-                    label: 'Continue with Phone',
-                    loading: _socialSubmitting,
-                    enabled: !_submitting,
-                    onPressed: _openPhoneAuth,
+                    onPressed: _submitting ? null : _login,
                   ),
 
                   const SizedBox(height: AppSpacing.xxl),
@@ -385,7 +305,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       TextButton(
-                        onPressed: _submitting || _socialSubmitting
+                        onPressed: _submitting
                             ? null
                             : () {
                                 Navigator.pushReplacement(
@@ -408,12 +328,42 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _showForgotPassword(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Password reset is not set up yet. Try again soon!'),
-      ),
-    );
+  /// Sends a password-reset email to the address typed in the email field.
+  Future<void> _showForgotPassword(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final email = _emailController.text.trim();
+
+    if (_emailError != null) {
+      setState(() => _showErrors = true);
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Enter your account email above, then tap again.'),
+        ),
+      );
+      return;
+    }
+
+    try {
+      await const FirebasePasswordResetService().sendPasswordResetEmail(email);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            'If an account exists for $email, a reset link is on its way.',
+          ),
+        ),
+      );
+    } on FirebaseAuthException catch (e) {
+      debugPrint('Password reset failed: ${e.code}');
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            e.code == 'invalid-email'
+                ? 'The email address is invalid.'
+                : 'Could not send the reset email. Please try again.',
+          ),
+        ),
+      );
+    }
   }
 }
 

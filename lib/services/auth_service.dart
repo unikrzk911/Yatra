@@ -5,10 +5,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 /// Provides a simple abstraction over Firebase Authentication so that the
 /// UI screens do not need to communicate with Firebase directly.
 ///
-/// Email/password authentication is fully connected to Firebase.
-/// Social login and phone authentication are currently placeholders and
-/// will be connected when their respective Firebase/provider configuration
-/// is completed.
+/// Email/password is the only sign-in method: users sign up with an email
+/// and password, then log in with that same account.
 class AuthService {
   const AuthService();
 
@@ -50,74 +48,15 @@ class AuthService {
     }
   }
 
-  /// Signs in using Google.
+  /// Sends a verification link to the signed-in user's email.
   ///
-  /// Google Authentication is not configured yet.
-  Future<void> signInWithGoogle() async {
-    throw UnsupportedError('Google sign-in is not configured yet.');
-  }
+  /// Verification is informational only; login does not require it.
+  Future<void> sendEmailVerification() async {
+    final user = FirebaseAuth.instance.currentUser;
 
-  /// Signs in using Facebook.
-  ///
-  /// Facebook Authentication is not configured yet.
-  Future<void> signInWithFacebook() async {
-    throw UnsupportedError('Facebook sign-in is not configured yet.');
-  }
-
-  /// Signs in using Apple.
-  ///
-  /// Apple Authentication is not configured yet.
-  Future<void> signInWithApple() async {
-    throw UnsupportedError('Apple sign-in is not configured yet.');
-  }
-
-  /// Sends a phone verification code.
-  ///
-  /// Phone Authentication is not configured yet.
-  Future<void> sendPhoneVerificationCode({
-    required String countryCode,
-    required String phoneNumber,
-  }) async {
-    throw UnsupportedError(
-      'Firebase Phone Authentication needs to be configured before a '
-      'verification code can be sent.',
-    );
-  }
-
-  /// Verifies a phone authentication code.
-  ///
-  /// Phone Authentication is not configured yet.
-  Future<void> verifyPhoneCode({
-    required String verificationId,
-    required String code,
-  }) async {
-    throw UnsupportedError(
-      'Firebase Phone Authentication needs to be configured before the '
-      'verification code can be verified.',
-    );
-  }
-
-  /// Resends a phone verification code.
-  ///
-  /// Phone Authentication is not configured yet.
-  Future<void> resendPhoneVerificationCode({
-    required String countryCode,
-    required String phoneNumber,
-  }) async {
-    throw UnsupportedError(
-      'Firebase Phone Authentication needs to be configured before the '
-      'verification code can be resent.',
-    );
-  }
-
-  /// Completes phone sign-in.
-  ///
-  /// Phone Authentication is not configured yet.
-  Future<void> signInWithPhone() async {
-    throw UnsupportedError(
-      'Firebase Phone Authentication needs to be configured before phone '
-      'sign-in can complete.',
-    );
+    if (user != null && !user.emailVerified) {
+      await user.sendEmailVerification();
+    }
   }
 
   /// Signs out the currently authenticated Firebase user.

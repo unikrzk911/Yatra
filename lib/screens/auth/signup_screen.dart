@@ -3,11 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-import '../../navigation/app_entry_navigation.dart';
-import '../../services/app_entry.dart';
 import '../../services/auth_service.dart';
 import '../../services/firestore_service.dart';
-import '../../services/profile_session.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/yatra_components.dart';
 import 'login_screen.dart';
@@ -37,7 +34,6 @@ class _SignupScreenState extends State<SignupScreen> {
   bool _obscureConfirm = true;
   bool _showErrors = false;
   bool _submitting = false;
-  bool _socialSubmitting = false;
 
   @override
   void dispose() {
@@ -142,31 +138,50 @@ class _SignupScreenState extends State<SignupScreen> {
         debugPrint('Firestore profile creation failed: $e');
       }
 
+      // ------------------------------------------------------------
+      // STEP 3: Send a verification email, then sign out so the user
+      // logs in with the account they just created. Verification is
+      // not required to log in; a failed send must not fail signup.
+      // ------------------------------------------------------------
+      var verificationSent = true;
+
+      try {
+        await _auth.sendEmailVerification();
+      } catch (e) {
+        verificationSent = false;
+        debugPrint('Verification email failed: $e');
+      }
+
+      await _auth.signOut();
+
       if (!mounted) {
         return;
       }
 
       // ------------------------------------------------------------
-      // STEP 3: Show success message.
+      // STEP 4: Show success message.
       // ------------------------------------------------------------
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Account created successfully. Redirecting you to login...',
+            verificationSent
+                ? 'Account created. We sent a verification link to '
+                      '${_emailController.text.trim()}. Please log in.'
+                : 'Account created. Please log in.',
           ),
-          duration: Duration(seconds: 2),
+          duration: const Duration(seconds: 3),
         ),
       );
 
       // Give the user time to see the success message.
-      await Future.delayed(const Duration(seconds: 2));
+      await Future.delayed(const Duration(seconds: 3));
 
       if (!mounted) {
         return;
       }
 
       // ------------------------------------------------------------
-      // STEP 4: Go to Login.
+      // STEP 5: Go to Login.
       // ------------------------------------------------------------
       Navigator.pushReplacement(
         context,
@@ -223,53 +238,6 @@ class _SignupScreenState extends State<SignupScreen> {
       }
     }
   }
-
-  /// Handles a social sign-up attempt.
-  ///
-  /// Until Firebase social providers are configured, the service throws
-  /// [UnsupportedError], which is shown as a friendly message.
-  Future<void> _socialLogin(Future<void> Function() action) async {
-    if (_socialSubmitting) {
-      return;
-    }
-
-    setState(() => _socialSubmitting = true);
-
-    try {
-      await action();
-
-      if (!mounted) {
-        return;
-      }
-
-      // Social sign-in also follows the central role rules, so an admin who
-      // signs in with a social provider is not dropped onto the tourist home.
-      final entry = await AppEntryResolver(
-        profileLoader: _firestore.getCurrentUserProfile,
-      ).resolveCurrentEntry(session: _session);
-
-      if (!mounted) {
-        return;
-      }
-
-      unawaited(AppEntryNavigation.goToAppEntry(context, entry));
-    } on UnsupportedError {
-      if (!mounted) {
-        return;
-      }
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Social login will be configured soon.')),
-      );
-    } finally {
-      if (mounted) {
-        setState(() => _socialSubmitting = false);
-      }
-    }
-  }
-
-  /// The app-wide profile session, or null in an isolated widget test.
-  ProfileSession? get _session => ProfileSessionScope.maybeOf(context);
 
   @override
   Widget build(BuildContext context) {
@@ -395,43 +363,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         ? 'Creating Account...'
                         : 'Create Account',
                     icon: Icons.person_add_alt,
-                    onPressed: _submitting || _socialSubmitting
-                        ? null
-                        : _createAccount,
-                  ),
-
-                  const SizedBox(height: AppSpacing.xl),
-
-                  const YatraDivider(label: 'or continue with'),
-
-                  const SizedBox(height: AppSpacing.xl),
-
-                  YatraSocialButton(
-                    icon: Icons.g_mobiledata,
-                    label: 'Continue with Google',
-                    loading: _socialSubmitting,
-                    enabled: !_submitting,
-                    onPressed: () => _socialLogin(_auth.signInWithGoogle),
-                  ),
-
-                  const SizedBox(height: AppSpacing.md),
-
-                  YatraSocialButton(
-                    icon: Icons.facebook,
-                    label: 'Continue with Facebook',
-                    loading: _socialSubmitting,
-                    enabled: !_submitting,
-                    onPressed: () => _socialLogin(_auth.signInWithFacebook),
-                  ),
-
-                  const SizedBox(height: AppSpacing.md),
-
-                  YatraSocialButton(
-                    icon: Icons.apple,
-                    label: 'Continue with Apple',
-                    loading: _socialSubmitting,
-                    enabled: !_submitting,
-                    onPressed: () => _socialLogin(_auth.signInWithApple),
+                    onPressed: _submitting ? null : _createAccount,
                   ),
 
                   const SizedBox(height: AppSpacing.xxl),
@@ -444,7 +376,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         style: textTheme.bodyMedium,
                       ),
                       TextButton(
-                        onPressed: _submitting || _socialSubmitting
+                        onPressed: _submitting
                             ? null
                             : () {
                                 Navigator.pushReplacement(
