@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../l10n/app_strings.dart';
+import '../../l10n/l10n.dart';
 import '../../models/itinerary_booking.dart';
 import '../../models/travel_coordinator.dart';
 import '../../models/travel_route_model.dart';
@@ -252,7 +252,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppStrings.tr(language, 'bookings.detailsTitle')),
+        title: Text(context.l10n.bookingsDetailsTitle),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -397,7 +397,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         YatraSectionTitle(
-          title: AppStrings.tr(language, 'bookings.coordinator'),
+          title: context.l10n.bookingsCoordinator,
         ),
         const SizedBox(height: AppSpacing.md),
         YatraCard(
@@ -528,7 +528,7 @@ class _NoCoordinator extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Text(
-                AppStrings.tr(language, 'bookings.coordinatorNotAssigned'),
+                context.l10n.bookingsCoordinatorNotAssigned,
                 style: AppType.bodyEmphasis,
               ),
             ),
@@ -536,7 +536,7 @@ class _NoCoordinator extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          AppStrings.tr(language, 'bookings.coordinatorPending'),
+          context.l10n.bookingsCoordinatorPending,
           style: textTheme.bodySmall,
         ),
         if (canCancel) ...[

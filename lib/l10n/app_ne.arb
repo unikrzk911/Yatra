@@ -1,0 +1,22 @@
+{
+  "@@locale": "ne",
+  "homePlanTrip": "यात्रा योजना",
+  "homeMyBookings": "मेरा बुकिङहरू",
+  "homeSos": "आपतकाल",
+  "homeOffline": "अफलाइन",
+  "bookingsTitle": "मेरा बुकिङहरू",
+  "bookingsEmptyTitle": "कुनै बुकिङ छैन",
+  "bookingsEmptyHint": "तपाईंका बुक गरिएका यात्रा योजनाहरू यहाँ देखिनेछन्।",
+  "bookingsPlanTripCta": "यात्रा योजना बनाउनुहोस्",
+  "bookingsDetailsTitle": "बुकिङ विवरण",
+  "bookingsCoordinator": "ट्राभल कोर्डिनेटर",
+  "bookingsCoordinatorNotAssigned": "अझै तोकिएको छैन।",
+  "bookingsCoordinatorPending": "तपाईंको बुकिङ समीक्षा पछि सम्पर्क जानकारी देखिनेछ।",
+  "adminTitle": "प्रशासक",
+  "adminDashboard": "ड्यासबोर्ड",
+  "adminBookings": "बुकिङ अनुरोधहरू",
+  "sosTitle": "आपतकालीन सहायता",
+  "offlineTitle": "अफलाइन पहुँच",
+  "profileTitle": "प्रोफाइल",
+  "profileLogout": "लगआउट"
+}

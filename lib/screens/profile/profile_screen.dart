@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-import '../../l10n/app_strings.dart';
+import '../../l10n/l10n.dart';
 import '../../models/user_profile.dart';
 import '../../services/auth_service.dart';
 import '../../services/firestore_service.dart';
@@ -411,7 +411,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppStrings.tr(language, 'profile.title')),
+        title: Text(context.l10n.profileTitle),
         actions: const [YatraSosAction()],
       ),
       body: SafeArea(
@@ -552,7 +552,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             YatraCard(
               child: Column(
                 children: [
-                  for (final supported in AppStrings.supportedLanguages)
+                  for (final supported in kSupportedLanguages)
                     ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,

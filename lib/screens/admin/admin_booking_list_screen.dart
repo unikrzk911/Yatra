@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/app_strings.dart';
+import '../../l10n/l10n.dart';
 import '../../models/itinerary_booking.dart';
 import '../../services/admin_booking_repository.dart';
 import '../../services/coordinator_repository.dart';
-import '../../services/profile_session.dart';
 import '../../services/firestore_admin_booking_service.dart';
 import '../../services/firestore_coordinator_service.dart';
 import '../../services/trip_cost_estimator.dart';
@@ -139,10 +138,9 @@ class _AdminBookingListScreenState extends State<AdminBookingListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final language = ProfileSessionScope.languageOf(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(AppStrings.tr(language, 'admin.bookings'))),
+      appBar: AppBar(title: Text(context.l10n.adminBookings)),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

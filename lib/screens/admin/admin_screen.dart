@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../l10n/app_strings.dart';
+import '../../l10n/l10n.dart';
 import '../../models/itinerary_booking.dart';
 import '../../navigation/app_entry_navigation.dart';
 import '../../models/user_profile.dart';
@@ -470,7 +470,7 @@ class _AdminScreenState extends State<AdminScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppStrings.tr(language, 'admin.title')),
+        title: Text(context.l10n.adminTitle),
         actions: [
           // Settings is reachable from the app bar so an admin is never trapped
           // on the dashboard, and signing out does not require the tourist app.
@@ -600,7 +600,7 @@ class _Dashboard extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xl),
 
-        YatraSectionTitle(title: AppStrings.tr(language, 'admin.dashboard')),
+        YatraSectionTitle(title: context.l10n.adminDashboard),
         const SizedBox(height: AppSpacing.md),
 
         if (error != null)
@@ -667,7 +667,7 @@ class _Dashboard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           YatraPrimaryButton(
-            label: AppStrings.tr(language, 'admin.bookings'),
+            label: context.l10n.adminBookings,
             icon: Icons.list_alt_outlined,
             onPressed: () => onOpenList(null),
           ),

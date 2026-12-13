@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/app_strings.dart';
+import '../../l10n/l10n.dart';
 import '../../models/itinerary_booking.dart';
 import '../../services/booking_repository.dart';
 import '../../services/profile_session.dart';
@@ -146,7 +146,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppStrings.tr(language, 'bookings.title')),
+        title: Text(context.l10n.bookingsTitle),
         actions: const [YatraSosAction()],
       ),
       body: SafeArea(child: _buildBody(context, language)),
@@ -225,12 +225,12 @@ class _EmptyState extends StatelessWidget {
         children: [
           YatraEmptyState(
             icon: Icons.event_available_outlined,
-            message: AppStrings.tr(language, 'bookings.emptyTitle'),
-            hint: AppStrings.tr(language, 'bookings.emptyHint'),
+            message: context.l10n.bookingsEmptyTitle,
+            hint: context.l10n.bookingsEmptyHint,
           ),
           const Spacer(),
           YatraPrimaryButton(
-            label: AppStrings.tr(language, 'bookings.planTripCta'),
+            label: context.l10n.bookingsPlanTripCta,
             icon: Icons.rocket_launch_outlined,
             onPressed: onPlanTrip,
           ),

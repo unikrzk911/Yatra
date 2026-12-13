@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'firebase_options.dart';
+import 'l10n/l10n.dart';
 import 'screens/splash/splash_screen.dart';
 import 'services/firestore_package_service.dart';
 import 'services/firestore_place_service.dart';
@@ -101,28 +102,36 @@ class _YatraAppState extends State<YatraApp> {
       session: _profileSession,
       child: TouristCatalogScope(
         controller: _touristCatalog,
-        child: MaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: 'Yatra',
-          theme: AppTheme.light,
-          navigatorKey: navigatorKey,
-          scaffoldMessengerKey: NotificationService.messengerKey,
-          builder: (context, child) {
-            return Listener(
-              behavior: HitTestBehavior.translucent,
-              onPointerDown: (_) {
-                SessionManager.instance.userActivity();
-              },
-              onPointerMove: (_) {
-                SessionManager.instance.userActivity();
-              },
-              onPointerUp: (_) {
-                SessionManager.instance.userActivity();
-              },
-              child: child ?? const SizedBox.shrink(),
-            );
-          },
-          home: const SplashScreen(),
+        // Rebuilds when the profile language changes so the whole app
+        // switches between English and Nepali immediately.
+        child: ListenableBuilder(
+          listenable: _profileSession,
+          builder: (context, _) => MaterialApp(
+            locale: localeForLanguage(_profileSession.profile?.language),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            debugShowCheckedModeBanner: false,
+            title: 'Yatra',
+            theme: AppTheme.light,
+            navigatorKey: navigatorKey,
+            scaffoldMessengerKey: NotificationService.messengerKey,
+            builder: (context, child) {
+              return Listener(
+                behavior: HitTestBehavior.translucent,
+                onPointerDown: (_) {
+                  SessionManager.instance.userActivity();
+                },
+                onPointerMove: (_) {
+                  SessionManager.instance.userActivity();
+                },
+                onPointerUp: (_) {
+                  SessionManager.instance.userActivity();
+                },
+                child: child ?? const SizedBox.shrink(),
+              );
+            },
+            home: const SplashScreen(),
+          ),
         ),
       ),
     );

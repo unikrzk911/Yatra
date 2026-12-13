@@ -3,7 +3,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../l10n/app_strings.dart';
+import '../../l10n/l10n.dart';
 import '../../models/user_profile.dart';
 import '../../services/firestore_service.dart';
 import '../../services/location_service.dart';
@@ -207,10 +207,9 @@ class _SosScreenState extends State<SosScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final language = _profile?.language ?? 'English';
 
     return Scaffold(
-      appBar: AppBar(title: Text(AppStrings.tr(language, 'sos.title'))),
+      appBar: AppBar(title: Text(context.l10n.sosTitle)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.screen),

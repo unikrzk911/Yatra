@@ -1,0 +1,22 @@
+{
+  "@@locale": "en",
+  "homePlanTrip": "Plan Trip",
+  "homeMyBookings": "My Bookings",
+  "homeSos": "SOS",
+  "homeOffline": "Offline",
+  "bookingsTitle": "My Bookings",
+  "bookingsEmptyTitle": "No bookings yet",
+  "bookingsEmptyHint": "Your booked itineraries will appear here.",
+  "bookingsPlanTripCta": "Plan a Trip",
+  "bookingsDetailsTitle": "Booking Details",
+  "bookingsCoordinator": "Travel Coordinator",
+  "bookingsCoordinatorNotAssigned": "Not assigned yet.",
+  "bookingsCoordinatorPending": "Contact information will appear after your booking is reviewed.",
+  "adminTitle": "Admin Frontend",
+  "adminDashboard": "Dashboard",
+  "adminBookings": "Booking Requests",
+  "sosTitle": "Emergency Assistance",
+  "offlineTitle": "Offline Access",
+  "profileTitle": "Profile",
+  "profileLogout": "Logout"
+}
