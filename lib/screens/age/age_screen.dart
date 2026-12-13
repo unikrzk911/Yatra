@@ -101,8 +101,7 @@ class _AgeScreenState extends State<AgeScreen> {
           departureDate: widget.departureDate,
           returnDate: widget.returnDate,
           package: widget.package,
-),
-
+        ),
       ),
     );
   }
@@ -132,10 +131,10 @@ class _AgeScreenState extends State<AgeScreen> {
                           : 'How old are the travellers?',
                       subtitle: isSolo
                           ? 'Your age helps Yatra suggest a suitable '
-                              'travel pace and experience.'
+                                'travel pace and experience.'
                           : 'The ages of all travellers help Yatra '
-                              'calculate a suitable travel pace and duration '
-                              'for the whole group.',
+                                'calculate a suitable travel pace and duration '
+                                'for the whole group.',
                     ),
                     const SizedBox(height: AppSpacing.xxl),
 
@@ -147,8 +146,7 @@ class _AgeScreenState extends State<AgeScreen> {
                           index: index,
                           isSolo: isSolo,
                           adultCount: widget.adultCount,
-                          isValidAge: (value) =>
-                              _isValidAge(value, index),
+                          isValidAge: (value) => _isValidAge(value, index),
                           theme: textTheme,
                           scheme: scheme,
                           onChanged: () => setState(() {}),
@@ -169,10 +167,9 @@ class _AgeScreenState extends State<AgeScreen> {
                 color: Theme.of(context).colorScheme.surface,
                 border: Border(
                   top: BorderSide(
-                    color: Theme.of(context)
-                        .colorScheme
-                        .outlineVariant
-                        .withValues(alpha: 0.6),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.outlineVariant.withValues(alpha: 0.6),
                   ),
                 ),
               ),
@@ -218,17 +215,16 @@ class _AgeField extends StatelessWidget {
     final title = isSolo
         ? 'Your Age'
         : index < adultCount
-            ? 'Adult ${index + 1}'
-            : 'Child ${index - adultCount + 1}';
+        ? 'Adult ${index + 1}'
+        : 'Child ${index - adultCount + 1}';
 
-    final hint =
-        index < adultCount ? 'Enter adult age' : 'Enter child age';
+    final hint = index < adultCount ? 'Enter adult age' : 'Enter child age';
 
     final errorText = (isEmpty || valid)
         ? null
         : index < adultCount
-            ? 'Adults must be 18 or older'
-            : 'Children must be aged 1–17';
+        ? 'Adults must be 18 or older'
+        : 'Children must be aged 1–17';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -243,8 +239,8 @@ class _AgeField extends StatelessWidget {
               color: errorText != null
                   ? scheme.error
                   : valid
-                      ? scheme.primary
-                      : scheme.outlineVariant,
+                  ? scheme.primary
+                  : scheme.outlineVariant,
               width: errorText != null || valid ? 1.5 : 1,
             ),
           ),

@@ -21,10 +21,7 @@ class PlanTripScreen extends StatelessWidget {
             children: [
               const SizedBox(height: 30),
 
-              Text(
-                "Let's plan your journey",
-                style: textTheme.headlineMedium,
-              ),
+              Text("Let's plan your journey", style: textTheme.headlineMedium),
 
               const SizedBox(height: 12),
 
@@ -39,11 +36,7 @@ class PlanTripScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.travel_explore,
-                      size: 42,
-                      color: scheme.primary,
-                    ),
+                    Icon(Icons.travel_explore, size: 42, color: scheme.primary),
                     const SizedBox(height: 16),
                     Text(
                       'Personalized Travel Planning',

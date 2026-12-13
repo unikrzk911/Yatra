@@ -130,22 +130,23 @@ class AppTheme {
   static const Color brand = AppColors.primary;
 
   static ThemeData get light {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: brand,
-      brightness: Brightness.light,
-      dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
-      surface: AppColors.surface,
-    ).copyWith(
-      primary: AppColors.primary,
-      tertiary: AppColors.accent,
-      error: AppColors.danger,
-      outline: AppColors.onSurfaceHint,
-      outlineVariant: const Color(0xFFC9C6C0),
-      surfaceContainerLowest: AppColors.surface,
-      surfaceContainerLow: AppColors.background,
-      surfaceContainer: const Color(0xFFF0EEEA),
-      surfaceContainerHigh: const Color(0xFFE8E6E1),
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: brand,
+          brightness: Brightness.light,
+          dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+          surface: AppColors.surface,
+        ).copyWith(
+          primary: AppColors.primary,
+          tertiary: AppColors.accent,
+          error: AppColors.danger,
+          outline: AppColors.onSurfaceHint,
+          outlineVariant: const Color(0xFFC9C6C0),
+          surfaceContainerLowest: AppColors.surface,
+          surfaceContainerLow: AppColors.background,
+          surfaceContainer: const Color(0xFFF0EEEA),
+          surfaceContainerHigh: const Color(0xFFE8E6E1),
+        );
 
     final base = ThemeData(
       useMaterial3: true,
@@ -304,10 +305,7 @@ class AppTheme {
       // ---- Snackbar ----
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.onSurface,
-        contentTextStyle: const TextStyle(
-          color: Colors.white,
-          fontSize: 14,
-        ),
+        contentTextStyle: const TextStyle(color: Colors.white, fontSize: 14),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),

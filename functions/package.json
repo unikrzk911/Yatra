@@ -1,0 +1,11 @@
+{
+  "name": "yatra-notifications",
+  "private": true,
+  "description": "Push notifications for Yatra booking updates",
+  "main": "index.js",
+  "engines": { "node": "22" },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.0"
+  }
+}

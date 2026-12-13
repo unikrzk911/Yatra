@@ -28,10 +28,7 @@ class WelcomeScreen extends StatelessWidget {
               const Text(
                 'Discover Nepal, One Journey at a Time.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 16),
@@ -39,10 +36,7 @@ class WelcomeScreen extends StatelessWidget {
               const Text(
                 'Your journey through Nepal starts here.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                  height: 1.5,
-                ),
+                style: TextStyle(fontSize: 16, height: 1.5),
               ),
 
               const SizedBox(height: 40),
@@ -53,18 +47,15 @@ class WelcomeScreen extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const PlanTripScreen(),
-                        ),
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const PlanTripScreen(),
+                      ),
                     );
                   },
                   child: const Text(
                     'Start Planning',
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),

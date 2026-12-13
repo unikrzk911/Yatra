@@ -12,6 +12,7 @@ import 'services/firestore_place_service.dart';
 import 'services/firestore_route_service.dart';
 import 'services/exchange_rate_service.dart';
 import 'services/firestore_service.dart';
+import 'services/notification_service.dart';
 import 'services/profile_session.dart';
 import 'services/session_manager.dart';
 import 'services/tourist_catalog_controller.dart';
@@ -105,6 +106,7 @@ class _YatraAppState extends State<YatraApp> {
           title: 'Yatra',
           theme: AppTheme.light,
           navigatorKey: navigatorKey,
+          scaffoldMessengerKey: NotificationService.messengerKey,
           builder: (context, child) {
             return Listener(
               behavior: HitTestBehavior.translucent,

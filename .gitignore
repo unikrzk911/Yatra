@@ -49,3 +49,4 @@ app.*.map.json
 
 # graphify output (regenerate with /graphify)
 graphify-out/
+functions/node_modules/

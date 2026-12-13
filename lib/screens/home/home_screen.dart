@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../models/package_model.dart';
+import '../../services/notification_service.dart';
 import '../../services/tourist_catalog_controller.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
@@ -124,6 +127,12 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     _catalogLoadRequested = true;
+
+    // Booking-update push notifications for the signed-in traveller. Skipped
+    // for injected test catalogs so widget tests stay off Firebase.
+    if (widget.catalog == null) {
+      unawaited(NotificationService.instance.register());
+    }
 
     // Production uses the shared app-level controller and refreshes when a new
     // Home/Preview session opens so recent Admin catalog edits become visible.

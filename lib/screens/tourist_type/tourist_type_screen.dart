@@ -20,9 +20,7 @@ class _TouristTypeScreenState extends State<TouristTypeScreen> {
     final bool canContinue = selectedTouristType != null;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Tourist Type'),
-      ),
+      appBar: AppBar(title: const Text('Tourist Type')),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -60,8 +58,7 @@ class _TouristTypeScreenState extends State<TouristTypeScreen> {
               _touristTypeCard(
                 context: context,
                 title: 'International Tourist',
-                description:
-                    'I am visiting Nepal from another country.',
+                description: 'I am visiting Nepal from another country.',
                 icon: Icons.public,
                 value: 'International Tourist',
                 scheme: scheme,
@@ -115,9 +112,7 @@ class _TouristTypeScreenState extends State<TouristTypeScreen> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected
-                ? scheme.primary
-                : scheme.outline,
+            color: isSelected ? scheme.primary : scheme.outline,
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -126,9 +121,7 @@ class _TouristTypeScreenState extends State<TouristTypeScreen> {
             Icon(
               icon,
               size: 42,
-              color: isSelected
-                  ? scheme.primary
-                  : scheme.onSurfaceVariant,
+              color: isSelected ? scheme.primary : scheme.onSurfaceVariant,
             ),
 
             const SizedBox(width: 16),
@@ -137,20 +130,13 @@ class _TouristTypeScreenState extends State<TouristTypeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleLarge,
-                  ),
+                  Text(title, style: Theme.of(context).textTheme.titleLarge),
 
                   const SizedBox(height: 6),
 
                   Text(
                     description,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium,
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
               ),
@@ -159,12 +145,8 @@ class _TouristTypeScreenState extends State<TouristTypeScreen> {
             const SizedBox(width: 8),
 
             Icon(
-              isSelected
-                  ? Icons.radio_button_checked
-                  : Icons.radio_button_off,
-              color: isSelected
-                  ? scheme.primary
-                  : scheme.onSurfaceVariant,
+              isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
+              color: isSelected ? scheme.primary : scheme.onSurfaceVariant,
             ),
           ],
         ),

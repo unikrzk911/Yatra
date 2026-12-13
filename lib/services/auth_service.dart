@@ -1,5 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'notification_service.dart';
+
 /// Yatra authentication service.
 ///
 /// Provides a simple abstraction over Firebase Authentication so that the
@@ -59,8 +61,10 @@ class AuthService {
     }
   }
 
-  /// Signs out the currently authenticated Firebase user.
+  /// Signs out the currently authenticated Firebase user, first removing this
+  /// device's push token so the next user of the phone does not receive it.
   Future<void> signOut() async {
+    await NotificationService.instance.unregister();
     await FirebaseAuth.instance.signOut();
   }
 }

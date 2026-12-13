@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../screens/auth/login_screen.dart';
+import 'auth_service.dart';
 
 class SessionManager {
   SessionManager._();
@@ -50,7 +51,7 @@ class SessionManager {
   Future<void> logout() async {
     stopTimer();
 
-    await FirebaseAuth.instance.signOut();
+    await const AuthService().signOut();
 
     final navigator = _navigatorKey?.currentState;
 
