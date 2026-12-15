@@ -6,8 +6,7 @@ rem  Safe to re-run: every step skips itself if already done.
 rem ============================================================
 
 rem ---- Edit these if needed ----------------------------------
-rem Android package becomes %ORG%.yatra - must match the Android app
-rem registered in Firebase project yatra-nepal-7c54d for login to work.
+rem ORG is only used if android\ is missing (it is committed in the repo).
 set "ORG=com.example"
 set "FLUTTER=C:\src\flutter"
 set "JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
@@ -36,10 +35,12 @@ call flutter doctor --android-licenses
 
 echo [4/8] Android SDK packages (~3 GB first time)
 if not exist "%SDK%\system-images\android-36\google_apis\x86_64" (
-  call sdkmanager platform-tools emulator "platforms;android-36" "build-tools;36.0.0" "%IMG%" || goto :fail
+  call sdkmanager platform-tools emulator "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0" "%IMG%" || goto :fail
 )
 rem Gradle's own NDK auto-install fails with the new sdkmanager, so install it up front
 if not exist "%SDK%\ndk\28.2.13676358" call sdkmanager "ndk;28.2.13676358" || goto :fail
+rem compileSdk 37 is required by flutter_local_notifications
+if not exist "%SDK%\platforms\android-37.0" call sdkmanager "platforms;android-37.0" || goto :fail
 
 echo [5/8] android\ platform folder
 set "HAD_TEST=1"
