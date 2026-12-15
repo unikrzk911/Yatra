@@ -1639,4 +1639,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recItemNote => 'Note (optional)';
+
+  @override
+  String tripStartsIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Starts in $count days',
+      one: 'Starts tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDayOf(int day, int total, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left days left',
+      one: '1 day left',
+      zero: 'last day',
+    );
+    return 'Day $day of $total · $_temp0';
+  }
+
+  @override
+  String get tripCompleted => 'Trip completed';
 }

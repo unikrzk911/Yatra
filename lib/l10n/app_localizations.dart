@@ -2920,6 +2920,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Note (optional)'**
   String get recItemNote;
+
+  /// No description provided for @tripStartsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Starts tomorrow} other{Starts in {count} days}}'**
+  String tripStartsIn(int count);
+
+  /// No description provided for @tripDayOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of {total} · {left, plural, =0{last day} =1{1 day left} other{{left} days left}}'**
+  String tripDayOf(int day, int total, int left);
+
+  /// No description provided for @tripCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip completed'**
+  String get tripCompleted;
 }
 
 class _AppLocalizationsDelegate

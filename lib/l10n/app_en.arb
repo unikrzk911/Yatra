@@ -836,5 +836,28 @@
   "recViewInMaps": "View in Google Maps",
   "recEditItem": "Edit Itinerary Item",
   "recItemTitle": "Title",
-  "recItemNote": "Note (optional)"
+  "recItemNote": "Note (optional)",
+  "tripStartsIn": "{count, plural, =1{Starts tomorrow} other{Starts in {count} days}}",
+  "@tripStartsIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tripDayOf": "Day {day} of {total} · {left, plural, =0{last day} =1{1 day left} other{{left} days left}}",
+  "@tripDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "tripCompleted": "Trip completed"
 }

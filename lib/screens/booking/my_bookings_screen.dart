@@ -9,6 +9,7 @@ import '../../services/trip_cost_estimator.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/booking_status_chip.dart';
 import '../../widgets/sos_action.dart';
+import '../../widgets/trip_progress.dart';
 import '../../widgets/yatra_components.dart';
 import '../plan_trip/plan_trip_screen.dart';
 import 'booking_details_screen.dart';
@@ -284,6 +285,11 @@ class _BookingCard extends StatelessWidget {
             '${formatDate(booking.endDate)}',
             style: textTheme.bodySmall,
           ),
+          if (booking.status == BookingStatus.pending ||
+              booking.status == BookingStatus.confirmed) ...[
+            const SizedBox(height: AppSpacing.sm),
+            TripProgressBar(start: booking.startDate, end: booking.endDate),
+          ],
           const SizedBox(height: AppSpacing.md),
           Row(
             children: [

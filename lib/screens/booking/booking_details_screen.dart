@@ -13,6 +13,7 @@ import '../../services/google_maps_launcher.dart';
 import '../../services/trip_cost_estimator.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/booking_status_chip.dart';
+import '../../widgets/trip_progress.dart';
 import '../../widgets/yatra_components.dart';
 
 /// Shown when the booking document is gone or not owned by this user.
@@ -273,6 +274,14 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               YatraCard(
                 child: Column(
                   children: [
+                    if (booking.status == BookingStatus.pending ||
+                        booking.status == BookingStatus.confirmed) ...[
+                      TripProgressBar(
+                        start: booking.startDate,
+                        end: booking.endDate,
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
                     YatraInfoRow(
                       label: context.l10n.commonDestination,
                       value: booking.destination,

@@ -470,5 +470,8 @@
   "recViewInMaps": "गुगल नक्सामा हेर्नुहोस्",
   "recEditItem": "यात्रा तालिकाको वस्तु सम्पादन",
   "recItemTitle": "शीर्षक",
-  "recItemNote": "नोट (वैकल्पिक)"
+  "recItemNote": "नोट (वैकल्पिक)",
+  "tripStartsIn": "{count, plural, =1{भोलि सुरु हुन्छ} other{{count} दिनपछि सुरु हुन्छ}}",
+  "tripDayOf": "{total} मध्ये दिन {day} · {left, plural, =0{अन्तिम दिन} other{{left} दिन बाँकी}}",
+  "tripCompleted": "यात्रा सम्पन्न भयो"
 }

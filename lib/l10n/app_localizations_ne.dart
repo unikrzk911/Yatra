@@ -1594,4 +1594,29 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get recItemNote => 'नोट (वैकल्पिक)';
+
+  @override
+  String tripStartsIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिनपछि सुरु हुन्छ',
+      one: 'भोलि सुरु हुन्छ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDayOf(int day, int total, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left दिन बाँकी',
+      zero: 'अन्तिम दिन',
+    );
+    return '$total मध्ये दिन $day · $_temp0';
+  }
+
+  @override
+  String get tripCompleted => 'यात्रा सम्पन्न भयो';
 }
