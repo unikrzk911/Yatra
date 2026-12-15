@@ -9,6 +9,7 @@ import '../../services/tourist_catalog_controller.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/sos_action.dart';
+import '../../widgets/hazard_alerts_banner.dart';
 import '../../widgets/yatra_components.dart';
 import '../booking/my_bookings_screen.dart';
 import '../offline/offline_access_screen.dart';
@@ -209,6 +210,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           _Hero(onPlanTrip: _openPlanTrip),
                           const SizedBox(height: AppSpacing.xl),
+                          // Live alerts; skipped for injected test catalogs.
+                          if (widget.catalog == null)
+                            const HazardAlertsBanner(),
                           _PlanTripCard(onTap: _openPlanTrip),
                           const SizedBox(height: AppSpacing.xl),
                           _QuickActions(onPlanTrip: _openPlanTrip),

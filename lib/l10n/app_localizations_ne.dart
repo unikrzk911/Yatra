@@ -1619,4 +1619,25 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get tripCompleted => 'यात्रा सम्पन्न भयो';
+
+  @override
+  String get hazardTitle => 'यात्रा सूचनाहरू';
+
+  @override
+  String get hazardAvoid => 'यो क्षेत्रमा नजानुहोस्';
+
+  @override
+  String get hazardOpenMap => 'नक्सामा खोल्नुहोस्';
+
+  @override
+  String get hazardLandslide => 'पहिरो';
+
+  @override
+  String get hazardFlood => 'बाढी';
+
+  @override
+  String get hazardRoadBlock => 'सडक अवरुद्ध';
+
+  @override
+  String get hazardOther => 'विपद्';
 }

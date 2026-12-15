@@ -473,5 +473,12 @@
   "recItemNote": "नोट (वैकल्पिक)",
   "tripStartsIn": "{count, plural, =1{भोलि सुरु हुन्छ} other{{count} दिनपछि सुरु हुन्छ}}",
   "tripDayOf": "{total} मध्ये दिन {day} · {left, plural, =0{अन्तिम दिन} other{{left} दिन बाँकी}}",
-  "tripCompleted": "यात्रा सम्पन्न भयो"
+  "tripCompleted": "यात्रा सम्पन्न भयो",
+  "hazardTitle": "यात्रा सूचनाहरू",
+  "hazardAvoid": "यो क्षेत्रमा नजानुहोस्",
+  "hazardOpenMap": "नक्सामा खोल्नुहोस्",
+  "hazardLandslide": "पहिरो",
+  "hazardFlood": "बाढी",
+  "hazardRoadBlock": "सडक अवरुद्ध",
+  "hazardOther": "विपद्"
 }

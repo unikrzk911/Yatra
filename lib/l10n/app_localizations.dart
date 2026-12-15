@@ -2938,6 +2938,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trip completed'**
   String get tripCompleted;
+
+  /// No description provided for @hazardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel alerts'**
+  String get hazardTitle;
+
+  /// No description provided for @hazardAvoid.
+  ///
+  /// In en, this message translates to:
+  /// **'avoid this area'**
+  String get hazardAvoid;
+
+  /// No description provided for @hazardOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in map'**
+  String get hazardOpenMap;
+
+  /// No description provided for @hazardLandslide.
+  ///
+  /// In en, this message translates to:
+  /// **'Landslide'**
+  String get hazardLandslide;
+
+  /// No description provided for @hazardFlood.
+  ///
+  /// In en, this message translates to:
+  /// **'Flood'**
+  String get hazardFlood;
+
+  /// No description provided for @hazardRoadBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Road blocked'**
+  String get hazardRoadBlock;
+
+  /// No description provided for @hazardOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Disaster'**
+  String get hazardOther;
 }
 
 class _AppLocalizationsDelegate

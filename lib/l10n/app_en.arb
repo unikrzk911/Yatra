@@ -859,5 +859,12 @@
       }
     }
   },
-  "tripCompleted": "Trip completed"
+  "tripCompleted": "Trip completed",
+  "hazardTitle": "Travel alerts",
+  "hazardAvoid": "avoid this area",
+  "hazardOpenMap": "Open in map",
+  "hazardLandslide": "Landslide",
+  "hazardFlood": "Flood",
+  "hazardRoadBlock": "Road blocked",
+  "hazardOther": "Disaster"
 }

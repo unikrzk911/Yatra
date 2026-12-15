@@ -1665,4 +1665,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripCompleted => 'Trip completed';
+
+  @override
+  String get hazardTitle => 'Travel alerts';
+
+  @override
+  String get hazardAvoid => 'avoid this area';
+
+  @override
+  String get hazardOpenMap => 'Open in map';
+
+  @override
+  String get hazardLandslide => 'Landslide';
+
+  @override
+  String get hazardFlood => 'Flood';
+
+  @override
+  String get hazardRoadBlock => 'Road blocked';
+
+  @override
+  String get hazardOther => 'Disaster';
 }

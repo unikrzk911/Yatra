@@ -30,6 +30,7 @@ import '../../widgets/yatra_components.dart';
 import 'admin_booking_list_screen.dart';
 import 'admin_content_messages.dart';
 import 'admin_coordinator_list_screen.dart';
+import 'admin_hazard_list_screen.dart';
 import 'admin_package_list_screen.dart';
 import 'admin_place_list_screen.dart';
 import 'admin_route_list_screen.dart';
@@ -280,6 +281,13 @@ class _AdminScreenState extends State<AdminScreen> {
     );
   }
 
+  void _openHazards() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const AdminHazardListScreen()),
+    );
+  }
+
   void _openCoordinators() {
     Navigator.push(
       context,
@@ -526,6 +534,7 @@ class _AdminScreenState extends State<AdminScreen> {
         onRetryBookings: _loadBookings,
         onOpenList: (status) => _openList(context, status),
         onOpenCoordinators: _openCoordinators,
+        onOpenHazards: _openHazards,
         onOpenPlaces: _openPlaces,
         onOpenPackages: _openPackages,
         onOpenRoutes: _openRoutes,
@@ -551,6 +560,7 @@ class _Dashboard extends StatelessWidget {
   final Future<void> Function({bool showLoader}) onRetryBookings;
   final void Function(BookingStatus? status) onOpenList;
   final VoidCallback onOpenCoordinators;
+  final VoidCallback onOpenHazards;
   final VoidCallback onOpenPlaces;
   final VoidCallback onOpenPackages;
   final VoidCallback onOpenRoutes;
@@ -568,6 +578,7 @@ class _Dashboard extends StatelessWidget {
     required this.onRetryBookings,
     required this.onOpenList,
     required this.onOpenCoordinators,
+    required this.onOpenHazards,
     required this.onOpenPlaces,
     required this.onOpenPackages,
     required this.onOpenRoutes,
@@ -680,6 +691,12 @@ class _Dashboard extends StatelessWidget {
           subtitle: 'Manage the content the app shows travellers.',
         ),
         const SizedBox(height: AppSpacing.md),
+        _ContentHubCard(
+          icon: Icons.warning_amber_rounded,
+          label: 'Hazard Alerts',
+          description: 'Landslides, floods and blocked roads travellers see',
+          onTap: onOpenHazards,
+        ),
         _ContentHubCard(
           icon: Icons.support_agent,
           label: 'Coordinators',

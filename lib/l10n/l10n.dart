@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../models/hazard_alert.dart';
 import '../models/itinerary_booking.dart';
 import 'app_localizations.dart';
 
@@ -47,6 +48,13 @@ extension StoredValueLabels on AppLocalizations {
     'Moderately Suitable' => suitabilityModerate,
     'Less Suitable' => suitabilityLess,
     _ => value,
+  };
+
+  String hazardType(HazardType type) => switch (type) {
+    HazardType.landslide => hazardLandslide,
+    HazardType.flood => hazardFlood,
+    HazardType.roadBlock => hazardRoadBlock,
+    HazardType.other => hazardOther,
   };
 
   String bookingStatus(BookingStatus status) => switch (status) {

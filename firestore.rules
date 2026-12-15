@@ -88,6 +88,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Landslide / disaster alerts: everyone signed in reads, admins publish.
+    match /hazards/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
     // Coordinator contact details are admin-only; travellers see the snapshot
     // stored on their booking.
     match /coordinators/{id} {
