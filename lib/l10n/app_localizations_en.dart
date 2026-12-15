@@ -1467,4 +1467,176 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boardYourBudget => 'Your budget';
+
+  @override
+  String get recNoAttractions => 'No attractions are available to add.';
+
+  @override
+  String get recAddAttractionTitle => 'Add an attraction';
+
+  @override
+  String get recEditPlanTitle => 'Edit Trip Plan?';
+
+  @override
+  String get recEditPlanBody =>
+      'You will return to the planning screens. Your saved itinerary edits are kept for this trip.';
+
+  @override
+  String get recStay => 'Stay';
+
+  @override
+  String get recEditPlan => 'Edit Trip Plan';
+
+  @override
+  String get recYourJourney => 'Your Journey';
+
+  @override
+  String get recRecommendedJourney => 'Your Recommended Journey';
+
+  @override
+  String get recIntro =>
+      'This itinerary has been personalized from your trip preferences — destination, dates, budget and travel style.';
+
+  @override
+  String get recOverallSuitability => 'Overall Trip Suitability';
+
+  @override
+  String get recSuitabilityHint =>
+      'A summary of how well this trip fits your selections.';
+
+  @override
+  String get recBudgetWarning => 'Budget Warning';
+
+  @override
+  String get recBudgetCheck => 'Budget Check';
+
+  @override
+  String get recSuitability => 'Suitability';
+
+  @override
+  String get recTravelRoute => 'Your Travel Route';
+
+  @override
+  String recLocalExplorationIn(String dest) {
+    return 'Local exploration in $dest';
+  }
+
+  @override
+  String recAlreadyThere(String dest) {
+    return 'You are already in $dest — exploring the area locally, with no intercity transportation required.';
+  }
+
+  @override
+  String recStopsIn(String places) {
+    return 'Recommendations include stops in: $places';
+  }
+
+  @override
+  String get recSelectedDuration => 'Selected Duration';
+
+  @override
+  String get recRecommendedDuration => 'Recommended Travel Duration';
+
+  @override
+  String get recRemainingDays => 'What About the Remaining Days?';
+
+  @override
+  String get recMoreDestinations => 'Additional Destination Suggestions';
+
+  @override
+  String get recDayByDay => 'Your Day-by-Day Plan';
+
+  @override
+  String get recDayByDayHint =>
+      'A day-by-day breakdown of your journey and sightseeing.';
+
+  @override
+  String get recEditItinerary => 'Edit Itinerary';
+
+  @override
+  String get recNoRoutePlan => 'No route plan is currently available.';
+
+  @override
+  String get recWhyThisTrip => 'Why This Trip?';
+
+  @override
+  String get recPlacesToVisit => 'Places You Can Visit';
+
+  @override
+  String get recPlacesHint =>
+      'Here are some places you can visit during your trip.';
+
+  @override
+  String get recNoAttractionData =>
+      'No attraction data is currently available.';
+
+  @override
+  String get recDetailsUnavailable => 'Details unavailable';
+
+  @override
+  String get recPlanAnother => 'Plan Another Trip';
+
+  @override
+  String get recCostHint =>
+      'Review the cost before submitting a booking request.';
+
+  @override
+  String get recAccommodation => 'Accommodation';
+
+  @override
+  String get recEstimateNote =>
+      'This is an estimate, not a payment. Submitting a booking request does not charge you anything.';
+
+  @override
+  String get recBook => 'Book This Itinerary';
+
+  @override
+  String recDayN(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get recMoveUp => 'Move up';
+
+  @override
+  String get recMoveDown => 'Move down';
+
+  @override
+  String get recEditText => 'Edit text / note';
+
+  @override
+  String get recAddActivity => 'Add Activity';
+
+  @override
+  String get recAddAttraction => 'Add Attraction';
+
+  @override
+  String get recEditingMode => 'Editing Mode';
+
+  @override
+  String get recEditingHint =>
+      'Refine each day\'s schedule, add or remove activities, and edit any title or note. Travel legs stay as planned and cannot be changed here.';
+
+  @override
+  String get recSaveChanges => 'Save Changes';
+
+  @override
+  String get recReset => 'Reset to Recommended';
+
+  @override
+  String recTravelLeg(String from, String to) {
+    return 'Travel · $from → $to';
+  }
+
+  @override
+  String get recViewInMaps => 'View in Google Maps';
+
+  @override
+  String get recEditItem => 'Edit Itinerary Item';
+
+  @override
+  String get recItemTitle => 'Title';
+
+  @override
+  String get recItemNote => 'Note (optional)';
 }

@@ -2614,6 +2614,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your budget'**
   String get boardYourBudget;
+
+  /// No description provided for @recNoAttractions.
+  ///
+  /// In en, this message translates to:
+  /// **'No attractions are available to add.'**
+  String get recNoAttractions;
+
+  /// No description provided for @recAddAttractionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an attraction'**
+  String get recAddAttractionTitle;
+
+  /// No description provided for @recEditPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Trip Plan?'**
+  String get recEditPlanTitle;
+
+  /// No description provided for @recEditPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will return to the planning screens. Your saved itinerary edits are kept for this trip.'**
+  String get recEditPlanBody;
+
+  /// No description provided for @recStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get recStay;
+
+  /// No description provided for @recEditPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Trip Plan'**
+  String get recEditPlan;
+
+  /// No description provided for @recYourJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Journey'**
+  String get recYourJourney;
+
+  /// No description provided for @recRecommendedJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Recommended Journey'**
+  String get recRecommendedJourney;
+
+  /// No description provided for @recIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'This itinerary has been personalized from your trip preferences — destination, dates, budget and travel style.'**
+  String get recIntro;
+
+  /// No description provided for @recOverallSuitability.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall Trip Suitability'**
+  String get recOverallSuitability;
+
+  /// No description provided for @recSuitabilityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A summary of how well this trip fits your selections.'**
+  String get recSuitabilityHint;
+
+  /// No description provided for @recBudgetWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget Warning'**
+  String get recBudgetWarning;
+
+  /// No description provided for @recBudgetCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget Check'**
+  String get recBudgetCheck;
+
+  /// No description provided for @recSuitability.
+  ///
+  /// In en, this message translates to:
+  /// **'Suitability'**
+  String get recSuitability;
+
+  /// No description provided for @recTravelRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Travel Route'**
+  String get recTravelRoute;
+
+  /// No description provided for @recLocalExplorationIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Local exploration in {dest}'**
+  String recLocalExplorationIn(String dest);
+
+  /// No description provided for @recAlreadyThere.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already in {dest} — exploring the area locally, with no intercity transportation required.'**
+  String recAlreadyThere(String dest);
+
+  /// No description provided for @recStopsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendations include stops in: {places}'**
+  String recStopsIn(String places);
+
+  /// No description provided for @recSelectedDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected Duration'**
+  String get recSelectedDuration;
+
+  /// No description provided for @recRecommendedDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended Travel Duration'**
+  String get recRecommendedDuration;
+
+  /// No description provided for @recRemainingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'What About the Remaining Days?'**
+  String get recRemainingDays;
+
+  /// No description provided for @recMoreDestinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional Destination Suggestions'**
+  String get recMoreDestinations;
+
+  /// No description provided for @recDayByDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Day-by-Day Plan'**
+  String get recDayByDay;
+
+  /// No description provided for @recDayByDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A day-by-day breakdown of your journey and sightseeing.'**
+  String get recDayByDayHint;
+
+  /// No description provided for @recEditItinerary.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Itinerary'**
+  String get recEditItinerary;
+
+  /// No description provided for @recNoRoutePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'No route plan is currently available.'**
+  String get recNoRoutePlan;
+
+  /// No description provided for @recWhyThisTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Why This Trip?'**
+  String get recWhyThisTrip;
+
+  /// No description provided for @recPlacesToVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Places You Can Visit'**
+  String get recPlacesToVisit;
+
+  /// No description provided for @recPlacesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Here are some places you can visit during your trip.'**
+  String get recPlacesHint;
+
+  /// No description provided for @recNoAttractionData.
+  ///
+  /// In en, this message translates to:
+  /// **'No attraction data is currently available.'**
+  String get recNoAttractionData;
+
+  /// No description provided for @recDetailsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Details unavailable'**
+  String get recDetailsUnavailable;
+
+  /// No description provided for @recPlanAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan Another Trip'**
+  String get recPlanAnother;
+
+  /// No description provided for @recCostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the cost before submitting a booking request.'**
+  String get recCostHint;
+
+  /// No description provided for @recAccommodation.
+  ///
+  /// In en, this message translates to:
+  /// **'Accommodation'**
+  String get recAccommodation;
+
+  /// No description provided for @recEstimateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an estimate, not a payment. Submitting a booking request does not charge you anything.'**
+  String get recEstimateNote;
+
+  /// No description provided for @recBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book This Itinerary'**
+  String get recBook;
+
+  /// No description provided for @recDayN.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String recDayN(int day);
+
+  /// No description provided for @recMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get recMoveUp;
+
+  /// No description provided for @recMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get recMoveDown;
+
+  /// No description provided for @recEditText.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit text / note'**
+  String get recEditText;
+
+  /// No description provided for @recAddActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Activity'**
+  String get recAddActivity;
+
+  /// No description provided for @recAddAttraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Attraction'**
+  String get recAddAttraction;
+
+  /// No description provided for @recEditingMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing Mode'**
+  String get recEditingMode;
+
+  /// No description provided for @recEditingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Refine each day\'s schedule, add or remove activities, and edit any title or note. Travel legs stay as planned and cannot be changed here.'**
+  String get recEditingHint;
+
+  /// No description provided for @recSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get recSaveChanges;
+
+  /// No description provided for @recReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to Recommended'**
+  String get recReset;
+
+  /// No description provided for @recTravelLeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel · {from} → {to}'**
+  String recTravelLeg(String from, String to);
+
+  /// No description provided for @recViewInMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'View in Google Maps'**
+  String get recViewInMaps;
+
+  /// No description provided for @recEditItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Itinerary Item'**
+  String get recEditItem;
+
+  /// No description provided for @recItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get recItemTitle;
+
+  /// No description provided for @recItemNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get recItemNote;
 }
 
 class _AppLocalizationsDelegate

@@ -747,5 +747,94 @@
   "boardCostSummary": "Route Cost Summary",
   "boardTransportTotal": "Transport total",
   "boardTripTotal": "Estimated trip total",
-  "boardYourBudget": "Your budget"
+  "boardYourBudget": "Your budget",
+  "recNoAttractions": "No attractions are available to add.",
+  "recAddAttractionTitle": "Add an attraction",
+  "recEditPlanTitle": "Edit Trip Plan?",
+  "recEditPlanBody": "You will return to the planning screens. Your saved itinerary edits are kept for this trip.",
+  "recStay": "Stay",
+  "recEditPlan": "Edit Trip Plan",
+  "recYourJourney": "Your Journey",
+  "recRecommendedJourney": "Your Recommended Journey",
+  "recIntro": "This itinerary has been personalized from your trip preferences — destination, dates, budget and travel style.",
+  "recOverallSuitability": "Overall Trip Suitability",
+  "recSuitabilityHint": "A summary of how well this trip fits your selections.",
+  "recBudgetWarning": "Budget Warning",
+  "recBudgetCheck": "Budget Check",
+  "recSuitability": "Suitability",
+  "recTravelRoute": "Your Travel Route",
+  "recLocalExplorationIn": "Local exploration in {dest}",
+  "@recLocalExplorationIn": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "recAlreadyThere": "You are already in {dest} — exploring the area locally, with no intercity transportation required.",
+  "@recAlreadyThere": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "recStopsIn": "Recommendations include stops in: {places}",
+  "@recStopsIn": {
+    "placeholders": {
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "recSelectedDuration": "Selected Duration",
+  "recRecommendedDuration": "Recommended Travel Duration",
+  "recRemainingDays": "What About the Remaining Days?",
+  "recMoreDestinations": "Additional Destination Suggestions",
+  "recDayByDay": "Your Day-by-Day Plan",
+  "recDayByDayHint": "A day-by-day breakdown of your journey and sightseeing.",
+  "recEditItinerary": "Edit Itinerary",
+  "recNoRoutePlan": "No route plan is currently available.",
+  "recWhyThisTrip": "Why This Trip?",
+  "recPlacesToVisit": "Places You Can Visit",
+  "recPlacesHint": "Here are some places you can visit during your trip.",
+  "recNoAttractionData": "No attraction data is currently available.",
+  "recDetailsUnavailable": "Details unavailable",
+  "recPlanAnother": "Plan Another Trip",
+  "recCostHint": "Review the cost before submitting a booking request.",
+  "recAccommodation": "Accommodation",
+  "recEstimateNote": "This is an estimate, not a payment. Submitting a booking request does not charge you anything.",
+  "recBook": "Book This Itinerary",
+  "recDayN": "Day {day}",
+  "@recDayN": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "recMoveUp": "Move up",
+  "recMoveDown": "Move down",
+  "recEditText": "Edit text / note",
+  "recAddActivity": "Add Activity",
+  "recAddAttraction": "Add Attraction",
+  "recEditingMode": "Editing Mode",
+  "recEditingHint": "Refine each day's schedule, add or remove activities, and edit any title or note. Travel legs stay as planned and cannot be changed here.",
+  "recSaveChanges": "Save Changes",
+  "recReset": "Reset to Recommended",
+  "recTravelLeg": "Travel · {from} → {to}",
+  "@recTravelLeg": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "recViewInMaps": "View in Google Maps",
+  "recEditItem": "Edit Itinerary Item",
+  "recItemTitle": "Title",
+  "recItemNote": "Note (optional)"
 }

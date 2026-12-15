@@ -310,9 +310,9 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
     }
 
     if (places.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No attractions are available to add.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.recNoAttractions)));
       return;
     }
 
@@ -323,10 +323,10 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Padding(
+              Padding(
                 padding: EdgeInsets.all(AppSpacing.lg),
                 child: Text(
-                  'Add an attraction',
+                  context.l10n.recAddAttractionTitle,
                   style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -408,22 +408,19 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Edit Trip Plan?'),
-          content: const Text(
-            'You will return to the planning screens. Your saved itinerary '
-            'edits are kept for this trip.',
-          ),
+          title: Text(context.l10n.recEditPlanTitle),
+          content: Text(context.l10n.recEditPlanBody),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Stay'),
+              child: Text(context.l10n.recStay),
             ),
             FilledButton(
               onPressed: () {
                 Navigator.pop(dialogContext);
                 Navigator.pop(context);
               },
-              child: const Text('Edit Trip Plan'),
+              child: Text(context.l10n.recEditPlan),
             ),
           ],
         );
@@ -438,7 +435,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
     final RecommendationResult recommendation = _recommendation;
 
     final ageDisplay = travelType == 'Solo'
-        ? '${ages.isNotEmpty ? ages.first : 18} years'
+        ? context.l10n.budgetYears(ages.isNotEmpty ? ages.first : 18)
         : ages.join(', ');
 
     // A local-exploration route has no intercity segments and the same
@@ -454,11 +451,11 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Your Journey'),
+        title: Text(context.l10n.recYourJourney),
         actions: [
           IconButton(
             icon: const Icon(Icons.edit_outlined),
-            tooltip: 'Edit Trip Plan',
+            tooltip: context.l10n.recEditPlan,
             onPressed: _confirmEditTripPlan,
           ),
         ],
@@ -473,15 +470,14 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               // ==================================================
               // HEADER
               // ==================================================
-              Text('Your Recommended Journey', style: textTheme.headlineMedium),
+              Text(
+                context.l10n.recRecommendedJourney,
+                style: textTheme.headlineMedium,
+              ),
 
               const SizedBox(height: AppSpacing.sm),
 
-              Text(
-                'This itinerary has been personalized from your trip '
-                'preferences — destination, dates, budget and travel style.',
-                style: textTheme.bodyLarge,
-              ),
+              Text(context.l10n.recIntro, style: textTheme.bodyLarge),
 
               const SizedBox(height: AppSpacing.xl),
 
@@ -489,7 +485,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               // TRIP SUMMARY
               // ==================================================
               YatraSectionTitle(
-                title: 'Trip Summary',
+                title: context.l10n.bookingTripSummary,
                 subtitle: recommendation.title,
               ),
 
@@ -499,30 +495,45 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                 child: Column(
                   children: [
                     YatraInfoRow(
-                      label: 'Tourist Type',
+                      label: context.l10n.commonTouristType,
                       value: context.l10n.touristType(touristType),
                     ),
-                    YatraInfoRow(label: 'Destination', value: destination),
                     YatraInfoRow(
-                      label: 'Dates',
+                      label: context.l10n.commonDestination,
+                      value: destination,
+                    ),
+                    YatraInfoRow(
+                      label: context.l10n.seasonDates,
                       value:
                           '${_formatDate(departureDate)} – '
                           '${_formatDate(returnDate)}',
                     ),
-                    YatraInfoRow(label: 'Duration', value: '$duration days'),
-                    YatraInfoRow(label: 'Travelers', value: '$groupSize'),
-                    YatraInfoRow(label: 'Adults', value: '$adultCount'),
-                    YatraInfoRow(label: 'Children', value: '$childCount'),
                     YatraInfoRow(
-                      label: 'Travel Type',
+                      label: context.l10n.commonDuration,
+                      value: context.l10n.commonDays(duration),
+                    ),
+                    YatraInfoRow(
+                      label: context.l10n.commonTravelersLabel,
+                      value: '$groupSize',
+                    ),
+                    YatraInfoRow(
+                      label: context.l10n.commonAdults,
+                      value: '$adultCount',
+                    ),
+                    YatraInfoRow(
+                      label: context.l10n.commonChildren,
+                      value: '$childCount',
+                    ),
+                    YatraInfoRow(
+                      label: context.l10n.commonTravelType,
                       value: context.l10n.travelType(travelType),
                     ),
                     YatraInfoRow(
-                      label: 'Budget',
+                      label: context.l10n.seasonBudget,
                       value: '$currency ${budget.toStringAsFixed(0)}',
                     ),
                     YatraInfoRow(
-                      label: 'Season',
+                      label: context.l10n.seasonLabel,
                       value: context.l10n.season(season),
                     ),
                   ],
@@ -535,9 +546,8 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               // OVERALL TRIP SUITABILITY
               // ==================================================
               YatraSectionTitle(
-                title: 'Overall Trip Suitability',
-                subtitle:
-                    'A summary of how well this trip fits your selections.',
+                title: context.l10n.recOverallSuitability,
+                subtitle: context.l10n.recSuitabilityHint,
               ),
 
               const SizedBox(height: AppSpacing.md),
@@ -612,8 +622,8 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               // ==================================================
               _StatusCard(
                 title: recommendation.budgetIsLow
-                    ? 'Budget Warning'
-                    : 'Budget Check',
+                    ? context.l10n.recBudgetWarning
+                    : context.l10n.recBudgetCheck,
                 message: recommendation.budgetMessage,
                 icon: recommendation.budgetIsLow
                     ? Icons.warning_amber_rounded
@@ -628,32 +638,35 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               // ==================================================
               // OVERVIEW
               // ==================================================
-              YatraSectionTitle(title: 'Trip Overview'),
+              YatraSectionTitle(title: context.l10n.seasonTitle),
 
               const SizedBox(height: AppSpacing.md),
 
               YatraCard(
                 child: Column(
                   children: [
-                    YatraInfoRow(label: 'Destination', value: destination),
                     YatraInfoRow(
-                      label: 'Season',
+                      label: context.l10n.commonDestination,
+                      value: destination,
+                    ),
+                    YatraInfoRow(
+                      label: context.l10n.seasonLabel,
                       value: context.l10n.season(season),
                     ),
                     YatraInfoRow(
-                      label: 'Suitability',
+                      label: context.l10n.recSuitability,
                       value: context.l10n.suitability(suitability),
                     ),
                     YatraInfoRow(
-                      label: 'Budget',
+                      label: context.l10n.seasonBudget,
                       value: '$currency ${budget.toStringAsFixed(0)}',
                     ),
                     YatraInfoRow(
-                      label: 'Transportation',
+                      label: context.l10n.commonTransportation,
                       value: route.transportationDescription,
                     ),
                     YatraInfoRow(
-                      label: 'Travel Type',
+                      label: context.l10n.commonTravelType,
                       value: context.l10n.travelType(travelType),
                     ),
                   ],
@@ -665,7 +678,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               // ==================================================
               // YOUR TRAVEL ROUTE
               // ==================================================
-              YatraSectionTitle(title: 'Your Travel Route'),
+              YatraSectionTitle(title: context.l10n.recTravelRoute),
 
               const SizedBox(height: AppSpacing.md),
 
@@ -685,8 +698,9 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                           const SizedBox(width: AppSpacing.md),
                           Expanded(
                             child: Text(
-                              'Local exploration in '
-                              '${route.destination}',
+                              context.l10n.recLocalExplorationIn(
+                                route.destination,
+                              ),
                               style: textTheme.titleMedium,
                             ),
                           ),
@@ -694,9 +708,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                       ),
                       const SizedBox(height: AppSpacing.sm),
                       Text(
-                        'You are already in ${route.destination} — '
-                        'exploring the area locally, with no intercity '
-                        'transportation required.',
+                        context.l10n.recAlreadyThere(route.destination),
                         style: textTheme.bodyMedium?.copyWith(height: 1.4),
                       ),
                     ] else ...[
@@ -719,7 +731,10 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                     if (route.isRoundTrip &&
                         route.returnSegments.isNotEmpty) ...[
                       const Divider(height: AppSpacing.xxl),
-                      Text('Return Journey', style: textTheme.titleMedium),
+                      Text(
+                        context.l10n.boardReturnJourney,
+                        style: textTheme.titleMedium,
+                      ),
                       const SizedBox(height: AppSpacing.md),
                       ...route.returnSegments.map(
                         (segment) => _routeLeg(
@@ -735,8 +750,9 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                     if (recommendation.routeDestinations.length > 1) ...[
                       const Divider(height: AppSpacing.xxl),
                       Text(
-                        'Recommendations include stops in: '
-                        '${recommendation.routeDestinations.join(', ')}',
+                        context.l10n.recStopsIn(
+                          recommendation.routeDestinations.join(', '),
+                        ),
                         style: textTheme.bodyMedium,
                       ),
                     ],
@@ -749,13 +765,25 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               YatraCard(
                 child: Column(
                   children: [
-                    YatraInfoRow(label: 'Travelers', value: '$groupSize'),
-                    YatraInfoRow(label: 'Adults', value: '$adultCount'),
-                    YatraInfoRow(label: 'Children', value: '$childCount'),
-                    YatraInfoRow(label: 'Age', value: ageDisplay),
                     YatraInfoRow(
-                      label: 'Selected Duration',
-                      value: '$duration days',
+                      label: context.l10n.commonTravelersLabel,
+                      value: '$groupSize',
+                    ),
+                    YatraInfoRow(
+                      label: context.l10n.commonAdults,
+                      value: '$adultCount',
+                    ),
+                    YatraInfoRow(
+                      label: context.l10n.commonChildren,
+                      value: '$childCount',
+                    ),
+                    YatraInfoRow(
+                      label: context.l10n.budgetAge,
+                      value: ageDisplay,
+                    ),
+                    YatraInfoRow(
+                      label: context.l10n.recSelectedDuration,
+                      value: context.l10n.commonDays(duration),
                     ),
                   ],
                 ),
@@ -766,7 +794,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               // ==================================================
               // DURATION
               // ==================================================
-              YatraSectionTitle(title: 'Recommended Travel Duration'),
+              YatraSectionTitle(title: context.l10n.recRecommendedDuration),
 
               const SizedBox(height: AppSpacing.md),
 
@@ -812,7 +840,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               // ==================================================
               // REMAINING DAYS
               // ==================================================
-              YatraSectionTitle(title: 'What About the Remaining Days?'),
+              YatraSectionTitle(title: context.l10n.recRemainingDays),
 
               const SizedBox(height: AppSpacing.md),
 
@@ -820,13 +848,13 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Row(
+                    Row(
                       children: [
                         Icon(Icons.explore_outlined),
                         SizedBox(width: AppSpacing.md),
                         Expanded(
                           child: Text(
-                            'Additional Destination Suggestions',
+                            context.l10n.recMoreDestinations,
                             style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.bold,
@@ -870,9 +898,8 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               // DAY PLAN
               // ==================================================
               YatraSectionTitle(
-                title: 'Your Day-by-Day Plan',
-                subtitle:
-                    'A day-by-day breakdown of your journey and sightseeing.',
+                title: context.l10n.recDayByDay,
+                subtitle: context.l10n.recDayByDayHint,
               ),
 
               const SizedBox(height: AppSpacing.md),
@@ -885,7 +912,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                   child: OutlinedButton.icon(
                     onPressed: _beginEditing,
                     icon: const Icon(Icons.edit_outlined),
-                    label: const Text('Edit Itinerary'),
+                    label: Text(context.l10n.recEditItinerary),
                   ),
                 ),
               ],
@@ -893,9 +920,9 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               const SizedBox(height: AppSpacing.lg),
 
               if (_visibleDayPlans.isEmpty)
-                const YatraEmptyState(
+                YatraEmptyState(
                   icon: Icons.map_outlined,
-                  message: 'No route plan is currently available.',
+                  message: context.l10n.recNoRoutePlan,
                 ),
 
               ..._visibleDayPlans.map((dayPlan) => _dayPlanCard(dayPlan)),
@@ -905,7 +932,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               // ==================================================
               // WHY THIS TRIP
               // ==================================================
-              YatraSectionTitle(title: 'Why This Trip?'),
+              YatraSectionTitle(title: context.l10n.recWhyThisTrip),
 
               const SizedBox(height: AppSpacing.md),
 
@@ -937,21 +964,18 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               // ==================================================
               // SUGGESTED PLACES
               // ==================================================
-              YatraSectionTitle(title: 'Places You Can Visit'),
+              YatraSectionTitle(title: context.l10n.recPlacesToVisit),
 
               const SizedBox(height: AppSpacing.sm),
 
-              Text(
-                'Here are some places you can visit during your trip.',
-                style: textTheme.bodyMedium,
-              ),
+              Text(context.l10n.recPlacesHint, style: textTheme.bodyMedium),
 
               const SizedBox(height: AppSpacing.md),
 
               if (recommendation.suggestedPlaces.isEmpty)
-                const YatraEmptyState(
+                YatraEmptyState(
                   icon: Icons.place_outlined,
-                  message: 'No attraction data is currently available.',
+                  message: context.l10n.recNoAttractionData,
                 ),
 
               ...recommendation.suggestedPlaces.map((placeName) {
@@ -963,7 +987,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                     child: ListTile(
                       leading: const Icon(Icons.location_on_outlined),
                       title: Text(placeName),
-                      subtitle: const Text('Details unavailable'),
+                      subtitle: Text(context.l10n.recDetailsUnavailable),
                     ),
                   );
                 }
@@ -1004,7 +1028,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               // RESTART
               // ==================================================
               YatraPrimaryButton(
-                label: 'Plan Another Trip',
+                label: context.l10n.recPlanAnother,
                 icon: Icons.home_outlined,
                 onPressed: () {
                   Navigator.of(context).popUntil((route) => route.isFirst);
@@ -1040,33 +1064,33 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         YatraSectionTitle(
-          title: 'Estimated Trip Cost',
-          subtitle: 'Review the cost before submitting a booking request.',
+          title: context.l10n.commonEstimatedCost,
+          subtitle: context.l10n.recCostHint,
         ),
         const SizedBox(height: AppSpacing.md),
         YatraCard(
           child: Column(
             children: [
               YatraInfoRow(
-                label: 'Transport',
+                label: context.l10n.commonTransport,
                 value: formatAmount(estimate.transport),
               ),
               YatraInfoRow(
-                label: 'Accommodation',
+                label: context.l10n.recAccommodation,
                 value: formatAmount(estimate.stay),
               ),
               YatraInfoRow(
-                label: 'Activities',
+                label: context.l10n.commonActivities,
                 value: formatAmount(estimate.activity),
               ),
               if (estimate.packagePrice > 0)
                 YatraInfoRow(
-                  label: 'Package',
+                  label: context.l10n.commonPackage,
                   value: formatAmount(estimate.packagePrice),
                 ),
               const Divider(height: AppSpacing.xl),
               YatraInfoRow(
-                label: 'Estimated Trip Cost',
+                label: context.l10n.commonEstimatedCost,
                 value: formatAmount(estimate.total),
                 emphasized: true,
               ),
@@ -1074,14 +1098,10 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        Text(
-          'This is an estimate, not a payment. Submitting a booking request '
-          'does not charge you anything.',
-          style: textTheme.bodySmall,
-        ),
+        Text(context.l10n.recEstimateNote, style: textTheme.bodySmall),
         const SizedBox(height: AppSpacing.xl),
         YatraPrimaryButton(
-          label: 'Book This Itinerary',
+          label: context.l10n.recBook,
           icon: Icons.event_available_outlined,
           onPressed: _openBookingReview,
         ),
@@ -1150,7 +1170,10 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Day ${dayPlan.day}', style: textTheme.titleLarge),
+                    Text(
+                      context.l10n.recDayN(dayPlan.day),
+                      style: textTheme.titleLarge,
+                    ),
                     Text(_formatDate(dayDate), style: AppType.caption),
                   ],
                 ),
@@ -1282,14 +1305,14 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
             children: [
               _moveIconButton(
                 icon: Icons.arrow_upward,
-                tooltip: 'Move up',
+                tooltip: context.l10n.recMoveUp,
                 onPressed: canMoveUp
                     ? () => _requestMove(dayIndex, itemIndex, -1)
                     : null,
               ),
               _moveIconButton(
                 icon: Icons.arrow_downward,
-                tooltip: 'Move down',
+                tooltip: context.l10n.recMoveDown,
                 onPressed: canMoveDown
                     ? () => _requestMove(dayIndex, itemIndex, 1)
                     : null,
@@ -1306,13 +1329,13 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               ),
               IconButton(
                 icon: const Icon(Icons.edit_outlined),
-                tooltip: 'Edit text / note',
+                tooltip: context.l10n.recEditText,
                 visualDensity: VisualDensity.compact,
                 onPressed: () => _openItemEditor(dayIndex, itemIndex),
               ),
               IconButton(
                 icon: Icon(Icons.delete_outline, color: AppColors.danger),
-                tooltip: 'Remove',
+                tooltip: context.l10n.boardRemove,
                 visualDensity: VisualDensity.compact,
                 onPressed: () =>
                     _removeItem(_visibleDayPlans[dayIndex], itemIndex),
@@ -1360,7 +1383,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
           child: OutlinedButton.icon(
             onPressed: () => _addActivity(dayPlan),
             icon: const Icon(Icons.add),
-            label: const Text('Add Activity'),
+            label: Text(context.l10n.recAddActivity),
           ),
         ),
         const SizedBox(width: AppSpacing.md),
@@ -1368,7 +1391,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
           child: OutlinedButton.icon(
             onPressed: () => _addAttraction(dayPlan),
             icon: const Icon(Icons.add_location_alt_outlined),
-            label: const Text('Add Attraction'),
+            label: Text(context.l10n.recAddAttraction),
           ),
         ),
       ],
@@ -1387,15 +1410,16 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               Icon(Icons.edit_outlined, color: AppColors.primary),
               const SizedBox(width: AppSpacing.md),
               Expanded(
-                child: Text('Editing Mode', style: textTheme.titleMedium),
+                child: Text(
+                  context.l10n.recEditingMode,
+                  style: textTheme.titleMedium,
+                ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Refine each day\'s schedule, add or remove activities, and edit '
-            'any title or note. Travel legs stay as planned and cannot be '
-            'changed here.',
+            context.l10n.recEditingHint,
             style: textTheme.bodySmall?.copyWith(height: 1.4),
           ),
           const SizedBox(height: AppSpacing.lg),
@@ -1404,13 +1428,13 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               Expanded(
                 child: OutlinedButton(
                   onPressed: _cancelEditing,
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.commonCancel),
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: YatraPrimaryButton(
-                  label: 'Save Changes',
+                  label: context.l10n.recSaveChanges,
                   icon: Icons.check,
                   onPressed: _saveChanges,
                 ),
@@ -1421,7 +1445,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
           Center(
             child: TextButton(
               onPressed: _resetToRecommended,
-              child: const Text('Reset to Recommended'),
+              child: Text(context.l10n.recReset),
             ),
           ),
         ],
@@ -1465,7 +1489,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Travel · $fromText → $toText',
+                    context.l10n.recTravelLeg(fromText, toText),
                     style: textTheme.titleMedium,
                   ),
 
@@ -1524,7 +1548,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
         );
       },
       icon: const Icon(Icons.map_outlined, size: 18),
-      label: const Text('View in Google Maps'),
+      label: Text(context.l10n.recViewInMaps),
     );
   }
 

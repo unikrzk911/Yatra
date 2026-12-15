@@ -106,7 +106,7 @@ class _DayPlanItemEditorState extends State<_DayPlanItemEditor> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Edit Itinerary Item',
+            context.l10n.recEditItem,
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: AppSpacing.lg),
@@ -114,8 +114,8 @@ class _DayPlanItemEditorState extends State<_DayPlanItemEditor> {
             controller: _titleController,
             autofocus: true,
             textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(
-              labelText: 'Title',
+            decoration: InputDecoration(
+              labelText: context.l10n.recItemTitle,
               border: OutlineInputBorder(),
             ),
           ),
@@ -124,8 +124,8 @@ class _DayPlanItemEditorState extends State<_DayPlanItemEditor> {
             controller: _noteController,
             textInputAction: TextInputAction.done,
             maxLines: 3,
-            decoration: const InputDecoration(
-              labelText: 'Note (optional)',
+            decoration: InputDecoration(
+              labelText: context.l10n.recItemNote,
               border: OutlineInputBorder(),
             ),
           ),
@@ -135,7 +135,7 @@ class _DayPlanItemEditorState extends State<_DayPlanItemEditor> {
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.commonCancel),
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
@@ -146,7 +146,7 @@ class _DayPlanItemEditorState extends State<_DayPlanItemEditor> {
                     _noteController.text,
                   ),
                   icon: const Icon(Icons.check),
-                  label: const Text('Save'),
+                  label: Text(context.l10n.commonSave),
                 ),
               ),
             ],

@@ -1425,4 +1425,173 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get boardYourBudget => 'तपाईंको बजेट';
+
+  @override
+  String get recNoAttractions => 'थप्न कुनै आकर्षण उपलब्ध छैन।';
+
+  @override
+  String get recAddAttractionTitle => 'आकर्षण थप्नुहोस्';
+
+  @override
+  String get recEditPlanTitle => 'यात्रा योजना सम्पादन गर्ने?';
+
+  @override
+  String get recEditPlanBody =>
+      'तपाईं योजना स्क्रिनमा फर्कनुहुनेछ। यो यात्राका लागि गरिएका परिवर्तनहरू सुरक्षित रहन्छन्।';
+
+  @override
+  String get recStay => 'यहीँ बस्नुहोस्';
+
+  @override
+  String get recEditPlan => 'यात्रा योजना सम्पादन';
+
+  @override
+  String get recYourJourney => 'तपाईंको यात्रा';
+
+  @override
+  String get recRecommendedJourney => 'तपाईंका लागि सिफारिस गरिएको यात्रा';
+
+  @override
+  String get recIntro =>
+      'यो यात्रा तालिका तपाईंका रोजाइ — गन्तव्य, मिति, बजेट र यात्रा शैली — अनुसार बनाइएको हो।';
+
+  @override
+  String get recOverallSuitability => 'समग्र यात्रा उपयुक्तता';
+
+  @override
+  String get recSuitabilityHint =>
+      'यो यात्रा तपाईंका रोजाइसँग कति मिल्छ भन्ने सारांश।';
+
+  @override
+  String get recBudgetWarning => 'बजेट चेतावनी';
+
+  @override
+  String get recBudgetCheck => 'बजेट जाँच';
+
+  @override
+  String get recSuitability => 'उपयुक्तता';
+
+  @override
+  String get recTravelRoute => 'तपाईंको यात्रा मार्ग';
+
+  @override
+  String recLocalExplorationIn(String dest) {
+    return '$dest मा स्थानीय भ्रमण';
+  }
+
+  @override
+  String recAlreadyThere(String dest) {
+    return 'तपाईं पहिल्यै $dest मा हुनुहुन्छ — सहरबीचको यातायात बिना नै स्थानीय क्षेत्र घुम्दै।';
+  }
+
+  @override
+  String recStopsIn(String places) {
+    return 'सिफारिसमा यी ठाउँहरूमा बिसौनी समावेश छन्: $places';
+  }
+
+  @override
+  String get recSelectedDuration => 'छानिएको अवधि';
+
+  @override
+  String get recRecommendedDuration => 'सिफारिस गरिएको यात्रा अवधि';
+
+  @override
+  String get recRemainingDays => 'बाँकी दिनहरूमा के गर्ने?';
+
+  @override
+  String get recMoreDestinations => 'थप गन्तव्य सुझावहरू';
+
+  @override
+  String get recDayByDay => 'तपाईंको दिनदिनको योजना';
+
+  @override
+  String get recDayByDayHint => 'यात्रा र घुमघामको दिनदिनको विवरण।';
+
+  @override
+  String get recEditItinerary => 'यात्रा तालिका सम्पादन';
+
+  @override
+  String get recNoRoutePlan => 'अहिले कुनै मार्ग योजना उपलब्ध छैन।';
+
+  @override
+  String get recWhyThisTrip => 'यो यात्रा किन?';
+
+  @override
+  String get recPlacesToVisit => 'तपाईंले घुम्न सक्ने ठाउँहरू';
+
+  @override
+  String get recPlacesHint =>
+      'यात्राका क्रममा तपाईंले घुम्न सक्ने केही ठाउँहरू।';
+
+  @override
+  String get recNoAttractionData => 'अहिले कुनै आकर्षणको जानकारी उपलब्ध छैन।';
+
+  @override
+  String get recDetailsUnavailable => 'विवरण उपलब्ध छैन';
+
+  @override
+  String get recPlanAnother => 'अर्को यात्राको योजना बनाउनुहोस्';
+
+  @override
+  String get recCostHint => 'बुकिङ अनुरोध पठाउनुअघि खर्च हेर्नुहोस्।';
+
+  @override
+  String get recAccommodation => 'बास';
+
+  @override
+  String get recEstimateNote =>
+      'यो अनुमान हो, भुक्तानी होइन। बुकिङ अनुरोध पठाउँदा तपाईंसँग कुनै शुल्क लिइँदैन।';
+
+  @override
+  String get recBook => 'यो यात्रा तालिका बुक गर्नुहोस्';
+
+  @override
+  String recDayN(int day) {
+    return 'दिन $day';
+  }
+
+  @override
+  String get recMoveUp => 'माथि सार्नुहोस्';
+
+  @override
+  String get recMoveDown => 'तल सार्नुहोस्';
+
+  @override
+  String get recEditText => 'शीर्षक / नोट सम्पादन';
+
+  @override
+  String get recAddActivity => 'गतिविधि थप्नुहोस्';
+
+  @override
+  String get recAddAttraction => 'आकर्षण थप्नुहोस्';
+
+  @override
+  String get recEditingMode => 'सम्पादन मोड';
+
+  @override
+  String get recEditingHint =>
+      'हरेक दिनको तालिका मिलाउनुहोस्, गतिविधि थप्नुहोस् वा हटाउनुहोस्, र शीर्षक वा नोट सम्पादन गर्नुहोस्। यात्रा खण्डहरू योजनाअनुसार नै रहन्छन् र यहाँ परिवर्तन गर्न मिल्दैन।';
+
+  @override
+  String get recSaveChanges => 'परिवर्तन सुरक्षित गर्नुहोस्';
+
+  @override
+  String get recReset => 'सिफारिसमा फर्काउनुहोस्';
+
+  @override
+  String recTravelLeg(String from, String to) {
+    return 'यात्रा · $from → $to';
+  }
+
+  @override
+  String get recViewInMaps => 'गुगल नक्सामा हेर्नुहोस्';
+
+  @override
+  String get recEditItem => 'यात्रा तालिकाको वस्तु सम्पादन';
+
+  @override
+  String get recItemTitle => 'शीर्षक';
+
+  @override
+  String get recItemNote => 'नोट (वैकल्पिक)';
 }
