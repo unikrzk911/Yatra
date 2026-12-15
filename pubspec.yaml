@@ -27,6 +27,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: any
+  flutter_local_notifications: ^23.2.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

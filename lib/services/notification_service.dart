@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter/material.dart';
 
 /// Push notifications for booking updates.
@@ -15,9 +16,39 @@ class NotificationService {
 
   static final NotificationService instance = NotificationService._();
 
-  /// Lets foreground notifications show as a snackbar on any screen.
+  /// Kept for app-wide snackbars (MaterialApp.scaffoldMessengerKey).
   static final GlobalKey<ScaffoldMessengerState> messengerKey =
       GlobalKey<ScaffoldMessengerState>();
+
+  /// High-importance channel so Android shows a heads-up popup. The Cloud
+  /// Function and the manifest's default channel use the same id.
+  static const AndroidNotificationChannel channel = AndroidNotificationChannel(
+    'booking_updates',
+    'Booking updates',
+    description: 'Booking confirmations and coordinator assignments',
+    importance: Importance.high,
+  );
+
+  final FlutterLocalNotificationsPlugin _local =
+      FlutterLocalNotificationsPlugin();
+  bool _localReady = false;
+
+  /// Creates the channel. Must run before the first push arrives, otherwise
+  /// Android falls back to a silent default channel.
+  Future<void> _ensureLocal() async {
+    if (_localReady) return;
+    await _local.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      ),
+    );
+    await _local
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(channel);
+    _localReady = true;
+  }
 
   StreamSubscription<String>? _tokenRefresh;
   StreamSubscription<RemoteMessage>? _foreground;
@@ -33,6 +64,7 @@ class NotificationService {
     if (uid == null || uid == _registeredUid) return;
 
     try {
+      await _ensureLocal();
       final messaging = FirebaseMessaging.instance;
       final settings = await messaging.requestPermission();
 
@@ -53,16 +85,26 @@ class NotificationService {
         });
       });
 
-      // The system tray only shows notifications while the app is in the
-      // background; in the foreground, surface them as a snackbar.
+      // Android does not display FCM notifications while the app is in the
+      // foreground, so post the same popup ourselves.
       await _foreground?.cancel();
       _foreground = FirebaseMessaging.onMessage.listen((message) {
-        final title = message.notification?.title;
-        final body = message.notification?.body;
-        if (title == null && body == null) return;
+        final notification = message.notification;
+        if (notification == null) return;
 
-        messengerKey.currentState?.showSnackBar(
-          SnackBar(content: Text([title, body].whereType<String>().join('\n'))),
+        _local.show(
+          id: message.messageId.hashCode,
+          title: notification.title,
+          body: notification.body,
+          notificationDetails: NotificationDetails(
+            android: AndroidNotificationDetails(
+              channel.id,
+              channel.name,
+              channelDescription: channel.description,
+              importance: Importance.high,
+              priority: Priority.high,
+            ),
+          ),
         );
       });
     } catch (e) {

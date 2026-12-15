@@ -52,6 +52,8 @@ exports.notifyBookingUpdate = onDocumentUpdated("bookings/{bookingId}", async (e
     tokens,
     notification,
     data: { bookingId: event.params.bookingId },
+    // High priority + the app's high-importance channel = heads-up popup.
+    android: { priority: "high", notification: { channelId: "booking_updates" } },
   });
 
   // Drop tokens for uninstalled apps or signed-out devices.

@@ -3,6 +3,11 @@
         android:label="yatra"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- Push notifications use the high-importance channel created in
+             NotificationService, so Android shows a heads-up popup. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="booking_updates" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
