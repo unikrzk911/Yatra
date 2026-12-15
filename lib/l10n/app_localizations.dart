@@ -2980,6 +2980,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Disaster'**
   String get hazardOther;
+
+  /// No description provided for @offlineMapsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a map for offline use'**
+  String get offlineMapsReady;
+
+  /// No description provided for @offlineMapsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Do this on Wi-Fi before your trip. Google Maps keeps the area on your phone, so maps and directions work without internet in the mountains.'**
+  String get offlineMapsIntro;
+
+  /// No description provided for @offlineMapsStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your destination below. Google Maps opens on that area.'**
+  String get offlineMapsStep1;
+
+  /// No description provided for @offlineMapsStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'In Google Maps, tap your profile picture → Offline maps → Select your own map.'**
+  String get offlineMapsStep2;
+
+  /// No description provided for @offlineMapsStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the blue box to cover where you will travel, then tap Download.'**
+  String get offlineMapsStep3;
+
+  /// No description provided for @offlineMapsStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved maps expire after about a year; Google Maps updates them on Wi-Fi.'**
+  String get offlineMapsStep4;
+
+  /// No description provided for @offlineMapsOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open Google Maps. Install or update it from the Play Store.'**
+  String get offlineMapsOpenFailed;
 }
 
 class _AppLocalizationsDelegate

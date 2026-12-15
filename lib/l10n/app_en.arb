@@ -866,5 +866,12 @@
   "hazardLandslide": "Landslide",
   "hazardFlood": "Flood",
   "hazardRoadBlock": "Road blocked",
-  "hazardOther": "Disaster"
+  "hazardOther": "Disaster",
+  "offlineMapsReady": "Save a map for offline use",
+  "offlineMapsIntro": "Do this on Wi-Fi before your trip. Google Maps keeps the area on your phone, so maps and directions work without internet in the mountains.",
+  "offlineMapsStep1": "Tap your destination below. Google Maps opens on that area.",
+  "offlineMapsStep2": "In Google Maps, tap your profile picture → Offline maps → Select your own map.",
+  "offlineMapsStep3": "Move the blue box to cover where you will travel, then tap Download.",
+  "offlineMapsStep4": "Saved maps expire after about a year; Google Maps updates them on Wi-Fi.",
+  "offlineMapsOpenFailed": "Could not open Google Maps. Install or update it from the Play Store."
 }

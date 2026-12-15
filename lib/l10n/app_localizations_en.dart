@@ -1686,4 +1686,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hazardOther => 'Disaster';
+
+  @override
+  String get offlineMapsReady => 'Save a map for offline use';
+
+  @override
+  String get offlineMapsIntro =>
+      'Do this on Wi-Fi before your trip. Google Maps keeps the area on your phone, so maps and directions work without internet in the mountains.';
+
+  @override
+  String get offlineMapsStep1 =>
+      'Tap your destination below. Google Maps opens on that area.';
+
+  @override
+  String get offlineMapsStep2 =>
+      'In Google Maps, tap your profile picture → Offline maps → Select your own map.';
+
+  @override
+  String get offlineMapsStep3 =>
+      'Move the blue box to cover where you will travel, then tap Download.';
+
+  @override
+  String get offlineMapsStep4 =>
+      'Saved maps expire after about a year; Google Maps updates them on Wi-Fi.';
+
+  @override
+  String get offlineMapsOpenFailed =>
+      'Could not open Google Maps. Install or update it from the Play Store.';
 }
