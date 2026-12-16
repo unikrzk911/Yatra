@@ -45,12 +45,6 @@ class Place {
   String get imageUrl =>
       imageUrls.isNotEmpty ? imageUrls.first : legacyImageUrl;
 
-  /// The cover photo, or null when the place has no usable image.
-  String? get coverImageUrl {
-    final image = imageUrl;
-    return image.isEmpty ? null : image;
-  }
-
   /// Universal entry fee (NPR) shared by all tourists.
   final double entryFee;
 
@@ -81,15 +75,6 @@ class Place {
     required this.recommendedHours,
     this.active = true,
   }) : legacyImageUrl = imageUrl;
-
-  /// Resolve the entry fee that applies to [touristType].
-  double entryFeeFor(String touristType) {
-    return priceForTouristType(
-      touristType: touristType,
-      universalPrice: entryFee,
-      pricing: touristEntryFee,
-    );
-  }
 
   /// Stable, human-readable registry id derived from the place itself.
   ///

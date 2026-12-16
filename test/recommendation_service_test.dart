@@ -60,6 +60,5 @@ void main() {
 
   test('helper entry points agree with generate', () {
     expect(RecommendationService.minimumDaysFor(route: _route), greaterThan(0));
-    expect(RecommendationService.getDayPlans(route: _route), isNotEmpty);
   });
 }

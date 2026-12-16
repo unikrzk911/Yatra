@@ -159,17 +159,3 @@ const List<TourPackage> tourPackages = [
     includedPlaces: ['Chitwan National Park', 'Sauraha'],
   ),
 ];
-
-/// Distinct regions across all packages, preserving their first-seen order.
-/// Used to build the home page's region filter chips.
-List<String> get packageRegions {
-  final regions = <String>[];
-
-  for (final package in tourPackages) {
-    if (!regions.contains(package.region)) {
-      regions.add(package.region);
-    }
-  }
-
-  return regions;
-}

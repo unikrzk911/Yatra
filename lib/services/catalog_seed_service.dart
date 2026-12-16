@@ -30,8 +30,6 @@ class CatalogSeedReport {
   final int skippedPackages;
   final List<String> failures;
 
-  int get createdTotal => createdCoordinators + createdPlaces + createdPackages;
-
   int get skippedTotal => skippedCoordinators + skippedPlaces + skippedPackages;
 
   bool get hasFailures => failures.isNotEmpty;

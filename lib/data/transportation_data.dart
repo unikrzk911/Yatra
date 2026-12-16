@@ -300,21 +300,6 @@ List<TransportationOption> transportOptionsFor(String destination) {
   return const [];
 }
 
-TransportationOption? transportOptionForDestination(
-  String destination,
-  String mode,
-) {
-  final options = transportOptionsFor(destination);
-
-  for (final option in options) {
-    if (_normalize(option.name) == _normalize(mode)) {
-      return option;
-    }
-  }
-
-  return null;
-}
-
 // ============================================================
 // LOCAL EXPLORATION DETECTION
 // ============================================================

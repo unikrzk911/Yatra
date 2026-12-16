@@ -1742,24 +1742,4 @@ class RecommendationService {
       route: route,
     ).minimumDays;
   }
-
-  static List<DayPlan> getDayPlans({
-    required TravelRoute route,
-    List<Place> places = const <Place>[],
-  }) {
-    return generate(
-      places: places,
-      touristType: 'Domestic Tourist',
-      destination: route.destination,
-      budget: 0,
-      currency: '',
-      ages: const [],
-      travelType: 'Solo',
-      groupSize: 1,
-      adultCount: 1,
-      childCount: 0,
-      duration: 0,
-      route: route,
-    ).dayPlans;
-  }
 }

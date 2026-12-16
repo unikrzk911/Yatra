@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../models/user_profile.dart';
 import '../screens/admin/admin_screen.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/auth/tourist_type_setup_screen.dart';
 import '../screens/home/home_screen.dart';
 import '../services/app_entry.dart';
-import '../services/firestore_service.dart';
 
 /// The one place that turns an [AppEntry] into a screen.
 ///
@@ -55,41 +53,5 @@ class AppEntryNavigation {
     }
 
     return navigator.pushReplacement(route);
-  }
-
-  /// Resolves the current entry and navigates to it.
-  ///
-  /// This is the single call that answers "where does this user go now?", and
-  /// is what the splash screen, the login screen and the tourist-type setup
-  /// screen all use.
-  static Future<AppEntry> resolveAndGo({
-    required BuildContext context,
-    UserProfileLoader? profileLoader,
-    bool replaceAll = true,
-  }) async {
-    final entry = await AppEntryResolver(
-      profileLoader: profileLoader,
-    ).resolveCurrentEntry();
-
-    if (!context.mounted) return entry;
-
-    await goToAppEntry(context, entry, replaceAll: replaceAll);
-
-    return entry;
-  }
-}
-
-/// Convenience for screens that already hold a [UserProfile] and therefore
-/// already know the destination without another Firestore read.
-extension AppEntryNavigationOnContext on BuildContext {
-  Future<void> goToEntryForProfile(
-    UserProfile? profile, {
-    bool replaceAll = true,
-  }) {
-    return AppEntryNavigation.goToAppEntry(
-      this,
-      resolveAppEntry(profile),
-      replaceAll: replaceAll,
-    );
   }
 }

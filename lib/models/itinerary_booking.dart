@@ -116,7 +116,5 @@ class ItineraryBooking {
 
   String get tripTypeLabel => route.tripDirectionDescription;
 
-  String get goingRouteDescription => route.routeDescription;
-
   String get completeRouteDescription => route.completeRouteDescription;
 }

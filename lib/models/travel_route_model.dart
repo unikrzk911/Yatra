@@ -68,10 +68,6 @@ class TravelRoute {
     return segments.isEmpty && localTransportation != null;
   }
 
-  bool get isOneWay {
-    return tripDirection == TripDirection.oneWay;
-  }
-
   bool get isRoundTrip {
     return tripDirection == TripDirection.roundTrip;
   }

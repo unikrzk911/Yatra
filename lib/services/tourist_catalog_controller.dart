@@ -38,8 +38,6 @@ class TouristCatalogController extends ChangeNotifier {
   // ------------------------------------------------------------
 
   CatalogStatus _status = CatalogStatus.idle;
-  CatalogStatus _refreshStatus = CatalogStatus.idle;
-
   List<Place> _placeCatalog = const <Place>[];
   List<TourPackage> _packageCatalog = const <TourPackage>[];
 
@@ -53,8 +51,6 @@ class TouristCatalogController extends ChangeNotifier {
 
   List<RouteConfig> _routeCatalog = const <RouteConfig>[];
 
-  String? _routeErrorMessage;
-
   /// Keeps track of an active route-loading operation.
   ///
   /// Multiple callers share the same operation instead of sending
@@ -67,9 +63,6 @@ class TouristCatalogController extends ChangeNotifier {
 
   /// Current loading state of places and packages.
   CatalogStatus get status => _status;
-
-  /// Status of a background refresh of places and packages.
-  CatalogStatus get refreshStatus => _refreshStatus;
 
   /// Active places currently available to the tourist application.
   List<Place> get places => _placeCatalog;
@@ -92,9 +85,6 @@ class TouristCatalogController extends ChangeNotifier {
     return result;
   }
 
-  /// Whether the places and packages catalog has completed loading.
-  bool get isReady => _status == CatalogStatus.ready;
-
   /// Whether the initial places and packages load is in progress.
   bool get isLoading =>
       _status == CatalogStatus.loading && _placeCatalog.isEmpty;
@@ -108,9 +98,6 @@ class TouristCatalogController extends ChangeNotifier {
   /// Error message for the places and packages catalog.
   String? get errorMessage => _errorMessage;
 
-  /// Whether places and packages are currently being refreshed.
-  bool get isRefreshing => _refreshStatus == CatalogStatus.loading;
-
   // ------------------------------------------------------------
   // ROUTE GETTERS
   // ------------------------------------------------------------
@@ -120,15 +107,6 @@ class TouristCatalogController extends ChangeNotifier {
 
   /// Current loading state of the route catalog.
   CatalogStatus get routeStatus => _routeStatus;
-
-  /// Error message for the route catalog, if one exists.
-  String? get routeErrorMessage => _routeErrorMessage;
-
-  /// Whether the route catalog is currently loading.
-  bool get isRouteLoading => _routeStatus == CatalogStatus.loading;
-
-  /// Whether at least one route configuration is available.
-  bool get hasRouteData => _routeCatalog.isNotEmpty;
 
   // ------------------------------------------------------------
   // ROUTE LOADING
@@ -172,8 +150,6 @@ class TouristCatalogController extends ChangeNotifier {
   /// Performs the actual route repository request.
   Future<void> _performRouteLoad() async {
     _routeStatus = CatalogStatus.loading;
-    _routeErrorMessage = null;
-
     notifyListeners();
 
     try {
@@ -189,28 +165,12 @@ class TouristCatalogController extends ChangeNotifier {
       _routeCatalog = List<RouteConfig>.unmodifiable(loadedRoutes);
 
       _routeStatus = CatalogStatus.ready;
-      _routeErrorMessage = null;
     } catch (_) {
       // Do not erase previously loaded routes when a refresh fails.
       _routeStatus = CatalogStatus.error;
-
-      if (_routeCatalog.isEmpty) {
-        _routeErrorMessage =
-            'Live route information is unavailable. '
-            'Showing built-in route references.';
-      } else {
-        _routeErrorMessage =
-            'Unable to refresh live routes. '
-            'Showing the last loaded route data.';
-      }
     }
 
     notifyListeners();
-  }
-
-  /// Explicitly reloads only the route catalog.
-  Future<void> refreshRoutes() {
-    return _loadRoutes(force: true);
   }
 
   // ------------------------------------------------------------
@@ -241,11 +201,7 @@ class TouristCatalogController extends ChangeNotifier {
     }
 
     // A refresh over existing data keeps the current lists visible.
-    final bool isRefresh = _status == CatalogStatus.ready;
-
-    if (isRefresh) {
-      _refreshStatus = CatalogStatus.loading;
-    } else {
+    if (_status != CatalogStatus.ready) {
       _status = CatalogStatus.loading;
     }
 
@@ -266,15 +222,12 @@ class TouristCatalogController extends ChangeNotifier {
       _packageCatalog = List<TourPackage>.unmodifiable(loadedPackages);
 
       _status = CatalogStatus.ready;
-      _refreshStatus = CatalogStatus.idle;
       _errorMessage = null;
     } catch (_) {
       // Preserve previously loaded data if the request fails.
       _status = _placeCatalog.isEmpty && _packageCatalog.isEmpty
           ? CatalogStatus.error
           : CatalogStatus.ready;
-
-      _refreshStatus = CatalogStatus.idle;
 
       _errorMessage = 'Unable to load travel information. Please try again.';
     }
@@ -316,26 +269,6 @@ class TouristCatalogController extends ChangeNotifier {
   // ------------------------------------------------------------
   // PACKAGE LOOKUP
   // ------------------------------------------------------------
-
-  /// Finds a package by its ID.
-  ///
-  /// Returns null when the package is not in the active catalog.
-  TourPackage? packageById(String id) {
-    for (final package in _packageCatalog) {
-      if (package.id == id) {
-        return package;
-      }
-    }
-
-    return null;
-  }
-
-  /// Returns active packages belonging to the specified region.
-  List<TourPackage> packagesForRegion(String region) {
-    return _packageCatalog
-        .where((package) => package.region == region)
-        .toList();
-  }
 
   // ------------------------------------------------------------
   // CLEANUP
@@ -392,10 +325,5 @@ class TouristCatalogScope extends InheritedNotifier<TouristCatalogController> {
   /// Gets the active packages catalog, or an empty list if unavailable.
   static List<TourPackage> packagesOf(BuildContext context) {
     return maybeOf(context)?.packages ?? const <TourPackage>[];
-  }
-
-  /// Gets the active routes catalog, or an empty list if unavailable.
-  static List<RouteConfig> routesOf(BuildContext context) {
-    return maybeOf(context)?.routes ?? const <RouteConfig>[];
   }
 }

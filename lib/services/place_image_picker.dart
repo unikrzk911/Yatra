@@ -11,8 +11,6 @@ class PickedImage {
 
   /// Original file name, used only to keep a sensible file extension.
   final String? fileName;
-
-  int get byteLength => bytes.length;
 }
 
 /// Where an admin picks a place photo from.
