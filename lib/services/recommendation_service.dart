@@ -1343,12 +1343,11 @@ class RecommendationService {
   }) {
     int score = 75;
 
-    // Season suitability. Every known level earns the bonus, "less
-    // suitable" included: the original text match ("contains 'suitable'")
-    // rewarded all four, and the golden matrix pins that behaviour.
-    if (suitability != null) {
-      score += 10;
-    }
+    score += switch (suitability) {
+      Suitability.less => -20,
+      null => 0,
+      _ => 10,
+    };
 
     if (season == Season.autumn || season == Season.spring) {
       score += 5;
