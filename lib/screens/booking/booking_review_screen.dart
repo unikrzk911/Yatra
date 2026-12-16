@@ -80,10 +80,6 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
   late final BookingRepository _repository =
       widget.repository ?? FirestoreBookingService();
 
-  String _formatDate(DateTime date) {
-    return '${date.day}/${date.month}/${date.year}';
-  }
-
   String _currency(double nprAmount) {
     return TripCostEstimator.formatInCurrency(nprAmount, widget.currency);
   }
@@ -204,8 +200,8 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
                     YatraInfoRow(
                       label: context.l10n.commonTripDates,
                       value:
-                          '${_formatDate(widget.startDate)} – '
-                          '${_formatDate(widget.endDate)}',
+                          '${formatShortDate(widget.startDate)} – '
+                          '${formatShortDate(widget.endDate)}',
                     ),
                     YatraInfoRow(
                       label: context.l10n.commonTripType,

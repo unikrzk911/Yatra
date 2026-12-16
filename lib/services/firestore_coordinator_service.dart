@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'require_user.dart';
 import '../models/catalog_slug.dart';
 import '../models/travel_coordinator.dart';
 import 'catalog_document_id.dart';
@@ -38,7 +39,7 @@ class FirestoreCoordinatorService implements CoordinatorRepository {
   Future<List<TravelCoordinator>> getCoordinators({
     bool includeInactive = false,
   }) async {
-    _requireUser();
+    _auth.requireUser();
 
     final snapshot = await _collection.get();
 
@@ -59,7 +60,7 @@ class FirestoreCoordinatorService implements CoordinatorRepository {
 
   @override
   Future<TravelCoordinator?> getCoordinatorById(String id) async {
-    _requireUser();
+    _auth.requireUser();
 
     final snapshot = await _collection.doc(id).get();
 
@@ -86,7 +87,7 @@ class FirestoreCoordinatorService implements CoordinatorRepository {
     required String email,
     String? id,
   }) async {
-    _requireUser();
+    _auth.requireUser();
 
     _validate(name: name, phone: phone, email: email);
 
@@ -119,7 +120,7 @@ class FirestoreCoordinatorService implements CoordinatorRepository {
     required String phone,
     required String email,
   }) async {
-    _requireUser();
+    _auth.requireUser();
 
     _validate(name: name, phone: phone, email: email);
 
@@ -142,7 +143,7 @@ class FirestoreCoordinatorService implements CoordinatorRepository {
   /// clobbering a concurrent rename and leaves `createdAt` intact.
   @override
   Future<void> setCoordinatorActive(String id, bool active) async {
-    _requireUser();
+    _auth.requireUser();
 
     await _collection.doc(id).update({
       'active': active,
@@ -158,15 +159,5 @@ class FirestoreCoordinatorService implements CoordinatorRepository {
     if (name.trim().isEmpty || phone.trim().isEmpty || email.trim().isEmpty) {
       throw ArgumentError('Name, phone and email are all required.');
     }
-  }
-
-  User _requireUser() {
-    final user = _auth.currentUser;
-
-    if (user == null) {
-      throw StateError('No authenticated user found.');
-    }
-
-    return user;
   }
 }

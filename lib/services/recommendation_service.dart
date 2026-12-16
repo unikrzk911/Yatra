@@ -9,9 +9,7 @@ export '../models/day_plan.dart';
 
 /// Complete recommendation result.
 class RecommendationResult {
-  // ============================================================
-  // DURATION
-  // ============================================================
+  // Duration
 
   final int minimumDays;
   final int maximumDays;
@@ -21,24 +19,16 @@ class RecommendationResult {
   final int visitDays;
   final int returnDays;
 
-  // ============================================================
-  // GENERAL RECOMMENDATION
-  // ============================================================
+  // General recommendation
 
   final String title;
-  final String summary;
-
-  // ============================================================
-  // SUITABILITY
-  // ============================================================
+  // Suitability
 
   final String overallSuitability;
   final int overallScore;
   final List<String> suitabilityFactors;
 
-  // ============================================================
-  // BUDGET
-  // ============================================================
+  // Budget
 
   final bool budgetIsLow;
   final String budgetMessage;
@@ -49,15 +39,11 @@ class RecommendationResult {
   /// Detailed per-component trip cost estimate.
   final TripCostEstimate tripCostEstimate;
 
-  // ============================================================
-  // ROUTE
-  // ============================================================
+  // Route
 
   final List<String> routeDestinations;
 
-  // ============================================================
-  // DURATION MESSAGE
-  // ============================================================
+  // Duration message
 
   final String recommendedDurationTitle;
   final String recommendedDurationMessage;
@@ -65,22 +51,16 @@ class RecommendationResult {
   final bool durationIsTooShort;
   final bool durationIsTooLong;
 
-  // ============================================================
-  // REMAINING DAYS
-  // ============================================================
+  // Remaining days
 
   final String remainingDaysMessage;
   final List<String> additionalDestinations;
 
-  // ============================================================
-  // DAY PLAN
-  // ============================================================
+  // Day plan
 
   final List<DayPlan> dayPlans;
 
-  // ============================================================
-  // OTHER
-  // ============================================================
+  // Other
 
   final List<String> reasons;
   final List<String> suggestedPlaces;
@@ -93,7 +73,6 @@ class RecommendationResult {
     required this.visitDays,
     required this.returnDays,
     required this.title,
-    required this.summary,
     required this.overallSuitability,
     required this.overallScore,
     required this.suitabilityFactors,
@@ -116,9 +95,7 @@ class RecommendationResult {
 }
 
 class RecommendationService {
-  // ============================================================
-  // CHILD AGE ANALYSIS
-  // ============================================================
+  // Child age analysis
 
   /// Gets the ages belonging to children.
   ///
@@ -202,9 +179,7 @@ class RecommendationService {
     ).any((age) => age >= 13 && age < 18);
   }
 
-  // ============================================================
-  // MAIN METHOD
-  // ============================================================
+  // Main method
 
   /// Builds an itinerary recommendation for [route].
   ///
@@ -243,9 +218,7 @@ class RecommendationService {
 
     required TravelRoute route,
   }) {
-    // ==========================================================
-    // NORMALIZE GROUP COUNTS
-    // ==========================================================
+    // Normalize group counts
 
     final int normalizedAdultCount = adultCount < 0 ? 0 : adultCount;
 
@@ -257,43 +230,36 @@ class RecommendationService {
       childCount: normalizedChildCount,
     );
 
-    // ==========================================================
-    // 1. OUTBOUND TRAVEL DAYS
-    // ==========================================================
+    // Outbound travel days
 
     final int travelDays = _calculateOutboundTravelDays(route);
 
-    // ==========================================================
-    // 2. DESTINATION VISIT DAYS
-    // ==========================================================
+    // Destination visit days
 
     final int visitDays = _calculateVisitDays(
       destination: route.destination,
       isRoundTrip: route.isRoundTrip,
     );
 
-    // ==========================================================
-    // 3. RETURN TRAVEL DAYS
-    // ==========================================================
+    // Return travel days
 
     final int returnDays = route.isRoundTrip
         ? _calculateReturnTravelDays(route)
         : 0;
 
-    // ==========================================================
-    // 4. ACTUAL ROUTE DURATION
-    // ==========================================================
+    // Actual route duration
 
     final int minimumDays =
         travelDays + visitDays + returnDays + route.explorationDays;
 
     final int maximumDays = minimumDays + 1;
 
-    final String recommendedTime = appL10n.recDaysRange(minimumDays, maximumDays);
+    final String recommendedTime = appL10n.recDaysRange(
+      minimumDays,
+      maximumDays,
+    );
 
-    // ==========================================================
-    // 5. DAY-BY-DAY PLAN
-    // ==========================================================
+    // Day-by-day plan
 
     // The detailed itinerary should cover the recommended core journey only.
     // The user's full selected date range is handled separately by the
@@ -312,9 +278,7 @@ class RecommendationService {
       actualJourneyDays: minimumDays,
     );
 
-    // ==========================================================
-    // 6. DESTINATION PLACES
-    // ==========================================================
+    // Destination places
 
     final List<Place> destinationPlaces = _getDestinationPlaces(
       route.destination,
@@ -325,31 +289,15 @@ class RecommendationService {
         .map((place) => place.name)
         .toList();
 
-    // ==========================================================
-    // 7. ROUTE DESTINATIONS
-    // ==========================================================
+    // Route destinations
 
     final List<String> routeDestinations = _getRouteDestinations(route);
 
-    // ==========================================================
-    // 8. GENERAL RECOMMENDATION
-    // ==========================================================
+    // General recommendation
 
     final String title = appL10n.recTripTitle(recommendedTime);
 
-    final String summary = _buildSummary(
-      destination: route.destination,
-      route: route,
-      minimumDays: minimumDays,
-      maximumDays: maximumDays,
-      adultCount: normalizedAdultCount,
-      childCount: normalizedChildCount,
-      childAges: childAges,
-    );
-
-    // ==========================================================
-    // 9. SUITABILITY
-    // ==========================================================
+    // Suitability
 
     final int overallScore = _calculateOverallScore(
       touristType: touristType,
@@ -377,9 +325,7 @@ class RecommendationService {
       destination: route.destination,
     );
 
-    // ==========================================================
-    // 10. BUDGET
-    // ==========================================================
+    // Budget
 
     // Base journey days exclude the extra per-stop exploration days; those are
     // priced separately from route.stopPlans so they are not double counted.
@@ -413,16 +359,16 @@ class RecommendationService {
       childCount: normalizedChildCount,
     );
 
-    // ==========================================================
-    // 11. DURATION STATUS
-    // ==========================================================
+    // Duration status
 
     final bool durationIsTooShort = duration < minimumDays;
 
     final bool durationIsTooLong = duration > maximumDays;
 
-    final String recommendedDurationMessage =
-        appL10n.recDurationFor(route.destination, recommendedTime);
+    final String recommendedDurationMessage = appL10n.recDurationFor(
+      route.destination,
+      recommendedTime,
+    );
 
     final String durationMessage = _buildDurationMessage(
       selectedDuration: duration,
@@ -436,9 +382,7 @@ class RecommendationService {
         ? appL10n.recDurationExtraTitle
         : appL10n.recDurationTitle;
 
-    // ==========================================================
-    // 12. REMAINING DAYS
-    // ==========================================================
+    // Remaining days
 
     final int remainingDays = duration > minimumDays
         ? duration - minimumDays
@@ -455,9 +399,7 @@ class RecommendationService {
       destination: route.destination,
     );
 
-    // ==========================================================
-    // 13. REASONS
-    // ==========================================================
+    // Reasons
 
     final List<String> reasons = _buildReasons(
       touristType: touristType,
@@ -473,9 +415,7 @@ class RecommendationService {
       childAges: childAges,
     );
 
-    // ==========================================================
-    // RETURN RESULT
-    // ==========================================================
+    // Return result
 
     return RecommendationResult(
       minimumDays: minimumDays,
@@ -485,7 +425,6 @@ class RecommendationService {
       visitDays: visitDays,
       returnDays: returnDays,
       title: title,
-      summary: summary,
       overallSuitability: overallSuitability,
       overallScore: overallScore,
       suitabilityFactors: suitabilityFactors,
@@ -507,9 +446,7 @@ class RecommendationService {
     );
   }
 
-  // ============================================================
-  // OUTBOUND TRAVEL
-  // ============================================================
+  // Outbound travel
 
   static int _calculateOutboundTravelDays(TravelRoute route) {
     if (route.segments.isEmpty) {
@@ -529,9 +466,7 @@ class RecommendationService {
     return totalDays;
   }
 
-  // ============================================================
-  // RETURN TRAVEL
-  // ============================================================
+  // Return travel
 
   static int _calculateReturnTravelDays(TravelRoute route) {
     if (!route.isRoundTrip || route.returnSegments.isEmpty) {
@@ -551,9 +486,7 @@ class RecommendationService {
     return totalDays;
   }
 
-  // ============================================================
-  // TRANSPORTATION DAYS
-  // ============================================================
+  // Transportation days
 
   static int _daysForTransport({
     required String from,
@@ -600,9 +533,7 @@ class RecommendationService {
     return 1;
   }
 
-  // ============================================================
-  // TREKKING DAYS
-  // ============================================================
+  // Trekking days
 
   static int _trekkingDays({required String from, required String to}) {
     if (from.contains('lukla') && to.contains('namche')) {
@@ -628,9 +559,7 @@ class RecommendationService {
     return 2;
   }
 
-  // ============================================================
-  // DESTINATION VISIT DAYS
-  // ============================================================
+  // Destination visit days
 
   static int _calculateVisitDays({
     required String destination,
@@ -665,9 +594,7 @@ class RecommendationService {
     return isRoundTrip ? 3 : 2;
   }
 
-  // ============================================================
-  // DAY-BY-DAY PLAN
-  // ============================================================
+  // Day-by-day plan
 
   static List<DayPlan> _generateDayPlans({
     List<Place> catalog = const <Place>[],
@@ -1051,9 +978,7 @@ class RecommendationService {
     return plans;
   }
 
-  // ============================================================
-  // STOP-PLAN DAYS
-  // ============================================================
+  // Stop-plan days
 
   /// Builds the day plans for the traveller's extra stay days at specific
   /// route stops. Each selected stop contributes its exploration days in
@@ -1112,9 +1037,7 @@ class RecommendationService {
     return plans;
   }
 
-  // ============================================================
-  // GET DESTINATION PLACES
-  // ============================================================
+  // Get destination places
 
   static List<Place> _getDestinationPlaces(
     String destination,
@@ -1142,9 +1065,7 @@ class RecommendationService {
     }).toList();
   }
 
-  // ============================================================
-  // CREATE VISIT PLANS
-  // ============================================================
+  // Create visit plans
 
   static List<DayPlan> _createVisitPlans({
     required List<Place> places,
@@ -1161,9 +1082,7 @@ class RecommendationService {
       return plans;
     }
 
-    // ==========================================================
-    // AGE INFORMATION
-    // ==========================================================
+    // Age information
 
     final bool hasVeryYoungChild = _hasVeryYoungChild(
       ages,
@@ -1191,9 +1110,7 @@ class RecommendationService {
 
     final bool hasSenior = ages.any((age) => age >= 60);
 
-    // ==========================================================
-    // NO PLACES
-    // ==========================================================
+    // No places
 
     if (places.isEmpty) {
       for (int i = 0; i < numberOfDays; i++) {
@@ -1203,9 +1120,7 @@ class RecommendationService {
       return plans;
     }
 
-    // ==========================================================
-    // EVEREST SPECIAL ITINERARY
-    // ==========================================================
+    // Everest special itinerary
 
     final bool isEverest = places.any(
       (place) => place.location.toLowerCase().trim() == 'everest',
@@ -1217,25 +1132,15 @@ class RecommendationService {
 
         final List<DayPlanItem> items = [];
 
-        // ------------------------------------------------------
-        // VERY YOUNG CHILD
-        // ------------------------------------------------------
+        // Very young child
 
         if (hasVeryYoungChild) {
           if (i.isEven) {
             items.add(
-              DayPlanItem.activity(
-                activity:
-                    appL10n.dayEasyFamilyBreaks,
-              ),
+              DayPlanItem.activity(activity: appL10n.dayEasyFamilyBreaks),
             );
           } else {
-            items.add(
-              DayPlanItem.activity(
-                activity:
-                    appL10n.dayRestVeryYoung,
-              ),
-            );
+            items.add(DayPlanItem.activity(activity: appL10n.dayRestVeryYoung));
           }
 
           plans.add(DayPlan(day: day, items: items));
@@ -1243,9 +1148,7 @@ class RecommendationService {
           continue;
         }
 
-        // ------------------------------------------------------
-        // YOUNG CHILD
-        // ------------------------------------------------------
+        // Young child
 
         if (hasYoungChild) {
           if (i == 0 || i.isEven) {
@@ -1253,18 +1156,11 @@ class RecommendationService {
               items.add(DayPlanItem.attraction(place: places[i]));
             } else {
               items.add(
-                DayPlanItem.activity(
-                  activity: appL10n.dayEasySightseeing,
-                ),
+                DayPlanItem.activity(activity: appL10n.dayEasySightseeing),
               );
             }
           } else {
-            items.add(
-              DayPlanItem.activity(
-                activity:
-                    appL10n.dayRestChildren,
-              ),
-            );
+            items.add(DayPlanItem.activity(activity: appL10n.dayRestChildren));
           }
 
           plans.add(DayPlan(day: day, items: items));
@@ -1272,20 +1168,13 @@ class RecommendationService {
           continue;
         }
 
-        // ------------------------------------------------------
-        // OLDER CHILD / TEENAGER / SENIOR
-        // ------------------------------------------------------
+        // Older child / teenager / senior
 
         if (hasOlderChild || hasTeenager || hasSenior) {
           if (i < places.length) {
             items.add(DayPlanItem.attraction(place: places[i]));
           } else {
-            items.add(
-              DayPlanItem.activity(
-                activity:
-                    appL10n.dayEverestAcclim,
-              ),
-            );
+            items.add(DayPlanItem.activity(activity: appL10n.dayEverestAcclim));
           }
 
           plans.add(DayPlan(day: day, items: items));
@@ -1293,57 +1182,32 @@ class RecommendationService {
           continue;
         }
 
-        // ------------------------------------------------------
-        // ADULT-ONLY EVEREST
-        // ------------------------------------------------------
+        // Adult-only everest
 
         if (i < places.length) {
           items.add(DayPlanItem.attraction(place: places[i]));
         } else {
           switch (i) {
             case 2:
-              items.add(
-                DayPlanItem.activity(
-                  activity:
-                      appL10n.dayNamche,
-                ),
-              );
+              items.add(DayPlanItem.activity(activity: appL10n.dayNamche));
               break;
 
             case 3:
-              items.add(
-                DayPlanItem.activity(
-                  activity:
-                      appL10n.dayTrekPrep,
-                ),
-              );
+              items.add(DayPlanItem.activity(activity: appL10n.dayTrekPrep));
               break;
 
             case 4:
-              items.add(
-                DayPlanItem.activity(
-                  activity:
-                      appL10n.dayRestReturn,
-                ),
-              );
+              items.add(DayPlanItem.activity(activity: appL10n.dayRestReturn));
               break;
 
             case 5:
               items.add(
-                DayPlanItem.activity(
-                  activity:
-                      appL10n.dayFinalEverest,
-                ),
+                DayPlanItem.activity(activity: appL10n.dayFinalEverest),
               );
               break;
 
             default:
-              items.add(
-                DayPlanItem.activity(
-                  activity:
-                      appL10n.dayEverestNext,
-                ),
-              );
+              items.add(DayPlanItem.activity(activity: appL10n.dayEverestNext));
           }
         }
 
@@ -1353,9 +1217,7 @@ class RecommendationService {
       return plans;
     }
 
-    // ==========================================================
-    // OTHER DESTINATIONS
-    // ==========================================================
+    // Other destinations
 
     final List<List<Place>> placesPerDay = List.generate(
       numberOfDays,
@@ -1378,18 +1240,14 @@ class RecommendationService {
       }
     }
 
-    // ==========================================================
-    // CREATE DAY PLANS
-    // ==========================================================
+    // Create day plans
 
     for (int i = 0; i < numberOfDays; i++) {
       final List<DayPlanItem> items = placesPerDay[i]
           .map((place) => DayPlanItem.attraction(place: place))
           .toList();
 
-      // --------------------------------------------------------
-      // VERY YOUNG CHILD
-      // --------------------------------------------------------
+      // Very young child
 
       if (hasVeryYoungChild) {
         if (i.isOdd) {
@@ -1397,10 +1255,7 @@ class RecommendationService {
             DayPlan(
               day: startingDay + i,
               items: [
-                DayPlanItem.activity(
-                  activity:
-                      appL10n.dayRestFamilyBreaks,
-                ),
+                DayPlanItem.activity(activity: appL10n.dayRestFamilyBreaks),
               ],
             ),
           );
@@ -1408,12 +1263,7 @@ class RecommendationService {
           plans.add(
             DayPlan(
               day: startingDay + i,
-              items: [
-                DayPlanItem.activity(
-                  activity:
-                      appL10n.dayEasyVeryYoung,
-                ),
-              ],
+              items: [DayPlanItem.activity(activity: appL10n.dayEasyVeryYoung)],
             ),
           );
         } else {
@@ -1423,9 +1273,7 @@ class RecommendationService {
         continue;
       }
 
-      // --------------------------------------------------------
-      // YOUNG CHILD
-      // --------------------------------------------------------
+      // Young child
 
       if (hasYoungChild) {
         if (items.isEmpty) {
@@ -1433,10 +1281,7 @@ class RecommendationService {
             DayPlan(
               day: startingDay + i,
               items: [
-                DayPlanItem.activity(
-                  activity:
-                      appL10n.dayEasyRegularRest,
-                ),
+                DayPlanItem.activity(activity: appL10n.dayEasyRegularRest),
               ],
             ),
           );
@@ -1447,20 +1292,13 @@ class RecommendationService {
         continue;
       }
 
-      // --------------------------------------------------------
-      // OLDER CHILD / TEENAGER / SENIOR
-      // --------------------------------------------------------
+      // Older child / teenager / senior
 
       if (items.isEmpty && (hasOlderChild || hasTeenager || hasSenior)) {
         plans.add(
           DayPlan(
             day: startingDay + i,
-            items: [
-              DayPlanItem.activity(
-                activity:
-                    appL10n.dayRestGroup,
-              ),
-            ],
+            items: [DayPlanItem.activity(activity: appL10n.dayRestGroup)],
           ),
         );
       } else {
@@ -1471,9 +1309,7 @@ class RecommendationService {
     return plans;
   }
 
-  // ============================================================
-  // ROUTE DESTINATIONS
-  // ============================================================
+  // Route destinations
 
   static List<String> _getRouteDestinations(TravelRoute route) {
     final List<String> destinations = [];
@@ -1495,43 +1331,7 @@ class RecommendationService {
     return destinations;
   }
 
-  // ============================================================
-  // SUMMARY
-  // ============================================================
-
-  static String _buildSummary({
-    required String destination,
-    required TravelRoute route,
-    required int minimumDays,
-    required int maximumDays,
-    required int adultCount,
-    required int childCount,
-    required List<int> childAges,
-  }) {
-    final String direction = route.isRoundTrip ? 'round trip' : 'one-way trip';
-
-    String travellerDescription = '$adultCount adult(s)';
-
-    if (childCount > 0) {
-      travellerDescription += ' and $childCount child(ren)';
-
-      if (childAges.isNotEmpty) {
-        travellerDescription += ' aged ${childAges.join(', ')}';
-      }
-    }
-
-    return 'For a $direction to $destination, '
-        'the recommended duration is '
-        '$minimumDays-$maximumDays days for '
-        '$travellerDescription. '
-        'This includes the time needed to travel to the '
-        'destination, explore important places, and '
-        '${route.isRoundTrip ? 'return to your starting point.' : 'complete the destination visit.'}';
-  }
-
-  // ============================================================
-  // SUITABILITY SCORE
-  // ============================================================
+  // Suitability score
 
   static int _calculateOverallScore({
     required String touristType,
@@ -1550,9 +1350,7 @@ class RecommendationService {
 
     final String suitabilityLower = suitability.toLowerCase();
 
-    // ----------------------------------------------------------
-    // SEASON SUITABILITY
-    // ----------------------------------------------------------
+    // Season suitability
 
     if (suitabilityLower.contains('good') ||
         suitabilityLower.contains('excellent') ||
@@ -1569,18 +1367,14 @@ class RecommendationService {
       score += 5;
     }
 
-    // ----------------------------------------------------------
-    // MUSTANG MONSOON
-    // ----------------------------------------------------------
+    // Mustang monsoon
 
     if (destination.toLowerCase().contains('mustang') &&
         seasonLower.contains('monsoon')) {
       score -= 15;
     }
 
-    // ----------------------------------------------------------
-    // CHILD AGE IMPACT
-    // ----------------------------------------------------------
+    // Child age impact
 
     final List<int> childAges = _getChildAges(
       ages,
@@ -1642,9 +1436,7 @@ class RecommendationService {
       score += 1;
     }
 
-    // ----------------------------------------------------------
-    // GROUP SIZE
-    // ----------------------------------------------------------
+    // Group size
 
     if (groupSize >= 6) {
       score -= 2;
@@ -1654,9 +1446,7 @@ class RecommendationService {
       score += 2;
     }
 
-    // ----------------------------------------------------------
-    // TRAVEL TYPE
-    // ----------------------------------------------------------
+    // Travel type
 
     final String travelTypeLower = travelType.toLowerCase();
 
@@ -1670,9 +1460,7 @@ class RecommendationService {
       score += 1;
     }
 
-    // ----------------------------------------------------------
-    // TOURIST TYPE
-    // ----------------------------------------------------------
+    // Tourist type
 
     final String touristTypeLower = touristType.toLowerCase();
 
@@ -1685,9 +1473,7 @@ class RecommendationService {
     return score.clamp(0, 100);
   }
 
-  // ============================================================
-  // SUITABILITY TEXT
-  // ============================================================
+  // Suitability text
 
   static String _getOverallSuitability(int score) {
     if (score >= 90) {
@@ -1709,9 +1495,7 @@ class RecommendationService {
     return appL10n.recScoreCaution;
   }
 
-  // ============================================================
-  // SUITABILITY FACTORS
-  // ============================================================
+  // Suitability factors
 
   static List<String> _buildSuitabilityFactors({
     required String touristType,
@@ -1726,41 +1510,25 @@ class RecommendationService {
   }) {
     final List<String> factors = [];
 
-    // ----------------------------------------------------------
-    // TOURIST TYPE
-    // ----------------------------------------------------------
+    // Tourist type
 
     final String touristTypeLower = touristType.toLowerCase();
 
     if (touristTypeLower.contains('international')) {
-      factors.add(
-        appL10n.recFactorIntl,
-      );
+      factors.add(appL10n.recFactorIntl);
     } else if (touristTypeLower.contains('domestic')) {
-      factors.add(
-        appL10n.recFactorDomestic,
-      );
+      factors.add(appL10n.recFactorDomestic);
     }
 
-    factors.add(
-      appL10n.recFactorSeason,
-    );
+    factors.add(appL10n.recFactorSeason);
 
-    factors.add(
-      appL10n.recFactorRoute,
-    );
+    factors.add(appL10n.recFactorRoute);
 
-    // ----------------------------------------------------------
-    // GROUP COMPOSITION
-    // ----------------------------------------------------------
+    // Group composition
 
-    factors.add(
-      appL10n.recFactorGroup(adultCount, childCount),
-    );
+    factors.add(appL10n.recFactorGroup(adultCount, childCount));
 
-    // ----------------------------------------------------------
-    // AGE FACTORS
-    // ----------------------------------------------------------
+    // Age factors
 
     final List<int> childAges = _getChildAges(
       ages,
@@ -1772,96 +1540,60 @@ class RecommendationService {
       final int youngestChild = childAges.reduce((a, b) => a < b ? a : b);
 
       if (youngestChild <= 4) {
-        factors.add(
-          appL10n.recFactorVeryYoung,
-        );
+        factors.add(appL10n.recFactorVeryYoung);
       } else if (youngestChild <= 8) {
-        factors.add(
-          appL10n.recFactorChild,
-        );
+        factors.add(appL10n.recFactorChild);
       } else if (youngestChild <= 12) {
-        factors.add(
-          appL10n.recFactorOlderChild,
-        );
+        factors.add(appL10n.recFactorOlderChild);
       } else {
-        factors.add(
-          appL10n.recFactorTeen,
-        );
+        factors.add(appL10n.recFactorTeen);
       }
 
-      factors.add(
-        appL10n.recFactorChildAges(childAges.join(', ')),
-      );
+      factors.add(appL10n.recFactorChildAges(childAges.join(', ')));
     } else if (adultCount > 0 && childCount == 0) {
-      factors.add(
-        appL10n.recFactorAdults,
-      );
+      factors.add(appL10n.recFactorAdults);
     }
 
     if (ages.any((age) => age >= 60)) {
-      factors.add(
-        appL10n.recFactorSenior,
-      );
+      factors.add(appL10n.recFactorSenior);
     }
 
-    // ----------------------------------------------------------
-    // GROUP
-    // ----------------------------------------------------------
+    // Group
 
     if (groupSize > 1) {
-      factors.add(
-        appL10n.recFactorGroupSupport,
-      );
+      factors.add(appL10n.recFactorGroupSupport);
     } else {
-      factors.add(
-        appL10n.recFactorSolo,
-      );
+      factors.add(appL10n.recFactorSolo);
     }
 
-    // ----------------------------------------------------------
-    // MUSTANG
-    // ----------------------------------------------------------
+    // Mustang
 
     if (destination.toLowerCase().contains('mustang')) {
-      factors.add(
-        appL10n.recFactorMustang,
-      );
+      factors.add(appL10n.recFactorMustang);
     }
 
-    // ----------------------------------------------------------
-    // FAMILY
-    // ----------------------------------------------------------
+    // Family
 
     if (travelType.toLowerCase().contains('family')) {
-      factors.add(
-        appL10n.recFactorFamily,
-      );
+      factors.add(appL10n.recFactorFamily);
     }
 
-    // ----------------------------------------------------------
-    // MONSOON
-    // ----------------------------------------------------------
+    // Monsoon
 
     if (season.toLowerCase().contains('monsoon') &&
         destination.toLowerCase().contains('mustang')) {
-      factors.add(
-        appL10n.recFactorMonsoonMustang,
-      );
+      factors.add(appL10n.recFactorMonsoonMustang);
     }
 
     return factors;
   }
 
-  // ============================================================
-  // BUDGET ESTIMATION
-  // ============================================================
+  // Budget estimation
 
   // Budget estimation (per-component estimate + three-tier verdict) is now
   // delegated to TripCostEstimator. See generate() above.
 
-  // ============================================================
-  // DURATION MESSAGE
-  // ============================================================
+  // Duration message
 
   static String _buildDurationMessage({
     required int selectedDuration,
@@ -1883,9 +1615,7 @@ class RecommendationService {
     return appL10n.recDurationFits(selectedDuration);
   }
 
-  // ============================================================
-  // REMAINING DAYS MESSAGE
-  // ============================================================
+  // Remaining days message
 
   static String _buildRemainingDaysMessage({
     required int selectedDuration,
@@ -1905,9 +1635,7 @@ class RecommendationService {
     );
   }
 
-  // ============================================================
-  // ADDITIONAL DESTINATIONS
-  // ============================================================
+  // Additional destinations
 
   static List<String> _getAdditionalDestinations({
     required String destination,
@@ -1941,9 +1669,7 @@ class RecommendationService {
     return ['Kathmandu', 'Pokhara', 'Chitwan'];
   }
 
-  // ============================================================
-  // REASONS
-  // ============================================================
+  // Reasons
 
   static List<String> _buildReasons({
     required String touristType,
@@ -1960,142 +1686,74 @@ class RecommendationService {
   }) {
     final List<String> reasons = [];
 
-    // ----------------------------------------------------------
-    // TOURIST TYPE
-    // ----------------------------------------------------------
+    // Tourist type
 
     final String touristTypeLower = touristType.toLowerCase();
 
     if (touristTypeLower.contains('international')) {
-      reasons.add(
-        appL10n.recReasonIntl,
-      );
+      reasons.add(appL10n.recReasonIntl);
     } else if (touristTypeLower.contains('domestic')) {
-      reasons.add(
-        appL10n.recReasonDomestic,
-      );
+      reasons.add(appL10n.recReasonDomestic);
     }
 
-    // ----------------------------------------------------------
-    // GROUP COMPOSITION
-    // ----------------------------------------------------------
+    // Group composition
 
-    reasons.add(
-      appL10n.recReasonGroup(adultCount, childCount),
-    );
+    reasons.add(appL10n.recReasonGroup(adultCount, childCount));
 
-    // ----------------------------------------------------------
-    // AGE REASON
-    // ----------------------------------------------------------
+    // Age reason
 
     if (childAges.isNotEmpty) {
       final int youngestChild = childAges.reduce((a, b) => a < b ? a : b);
 
       if (youngestChild <= 4) {
-        reasons.add(
-          appL10n.recReasonVeryYoung(youngestChild),
-        );
+        reasons.add(appL10n.recReasonVeryYoung(youngestChild));
       } else if (youngestChild <= 8) {
-        reasons.add(
-          appL10n.recReasonYoung(youngestChild),
-        );
+        reasons.add(appL10n.recReasonYoung(youngestChild));
       } else if (youngestChild <= 12) {
-        reasons.add(
-          appL10n.recReasonOlder(youngestChild),
-        );
+        reasons.add(appL10n.recReasonOlder(youngestChild));
       } else {
-        reasons.add(
-          appL10n.recReasonTeen(youngestChild),
-        );
+        reasons.add(appL10n.recReasonTeen(youngestChild));
       }
 
       reasons.add(appL10n.recReasonChildAges(childAges.join(', ')));
     }
 
-    reasons.add(
-      appL10n.recReasonRoute,
-    );
+    reasons.add(appL10n.recReasonRoute);
 
-    reasons.add(
-      appL10n.recReasonSeparate,
-    );
+    reasons.add(appL10n.recReasonSeparate);
 
-    // ----------------------------------------------------------
-    // TRIP DIRECTION
-    // ----------------------------------------------------------
+    // Trip direction
 
     if (route.isRoundTrip) {
-      reasons.add(
-        appL10n.recReasonRoundTrip,
-      );
+      reasons.add(appL10n.recReasonRoundTrip);
     } else {
-      reasons.add(
-        appL10n.recReasonOneWay,
-      );
+      reasons.add(appL10n.recReasonOneWay);
     }
 
-    // ----------------------------------------------------------
-    // MUSTANG
-    // ----------------------------------------------------------
+    // Mustang
 
     if (destination.toLowerCase().contains('mustang')) {
-      reasons.add(
-        appL10n.recReasonMustang,
-      );
+      reasons.add(appL10n.recReasonMustang);
     }
 
-    // ----------------------------------------------------------
-    // EVEREST
-    // ----------------------------------------------------------
+    // Everest
 
     if (destination.toLowerCase().contains('everest')) {
-      reasons.add(
-        appL10n.recReasonEverest,
-      );
+      reasons.add(appL10n.recReasonEverest);
     }
 
-    // ----------------------------------------------------------
-    // FAMILY
-    // ----------------------------------------------------------
+    // Family
 
     if (travelType.toLowerCase().contains('family')) {
-      reasons.add(
-        appL10n.recReasonFamily,
-      );
+      reasons.add(appL10n.recReasonFamily);
     }
 
-    reasons.add(
-      appL10n.recReasonNotExpanded,
-    );
+    reasons.add(appL10n.recReasonNotExpanded);
 
     return reasons;
   }
 
-  // ============================================================
-  // CONVENIENCE METHODS
-  // ============================================================
-
-  static String getRecommendedTime({
-    required TravelRoute route,
-    List<Place> places = const <Place>[],
-  }) {
-    return generate(
-      places: places,
-      touristType: 'Domestic Tourist',
-      destination: route.destination,
-      season: '',
-      suitability: '',
-      budget: 0,
-      currency: '',
-      ages: const [],
-      travelType: 'Solo',
-      groupSize: 1,
-      adultCount: 1,
-      childCount: 0,
-      duration: 0,
-      route: route,
-    ).recommendedTime;
-  }
+  // Convenience methods
 
   /// Minimum number of days this route needs, including any extra
   /// exploration/stay days chosen by the traveller on top of the core

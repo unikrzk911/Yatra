@@ -2,6 +2,19 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
+/// Compact numeric date, e.g. 7/3/2026.
+String formatShortDate(DateTime date) =>
+    '${date.day}/${date.month}/${date.year}';
+
+/// An amount for an editable text field: no decimals when whole, else two.
+String formatPlainAmount(double? value) {
+  if (value == null) return '';
+
+  return value == value.roundToDouble()
+      ? value.toStringAsFixed(0)
+      : value.toStringAsFixed(2);
+}
+
 /// Reusable, theme-aware Yatra UI components.
 ///
 /// Keep shared pieces here instead of re-implementing styled containers,

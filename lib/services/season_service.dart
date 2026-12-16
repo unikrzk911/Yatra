@@ -47,8 +47,7 @@ class SeasonService {
           return SeasonResult(
             season: 'Monsoon',
             suitability: 'Less Suitable',
-            message:
-                l10n.seasonMsgMustangMonsoon,
+            message: l10n.seasonMsgMustangMonsoon,
           );
         }
 
@@ -56,16 +55,14 @@ class SeasonService {
           return SeasonResult(
             season: season,
             suitability: 'Highly Suitable',
-            message:
-                l10n.seasonMsgMustangGood(label),
+            message: l10n.seasonMsgMustangGood(label),
           );
         }
 
         return SeasonResult(
           season: season,
           suitability: 'Moderately Suitable',
-          message:
-              l10n.seasonMsgMustangWinter,
+          message: l10n.seasonMsgMustangWinter,
         );
 
       case 'Pokhara':
@@ -73,16 +70,14 @@ class SeasonService {
           return SeasonResult(
             season: 'Monsoon',
             suitability: 'Moderately Suitable',
-            message:
-                l10n.seasonMsgPokharaMonsoon,
+            message: l10n.seasonMsgPokharaMonsoon,
           );
         }
 
         return SeasonResult(
           season: season,
           suitability: 'Suitable',
-          message:
-              l10n.seasonMsgPokharaOk(label),
+          message: l10n.seasonMsgPokharaOk(label),
         );
 
       case 'Chitwan':
@@ -90,8 +85,7 @@ class SeasonService {
           return SeasonResult(
             season: 'Monsoon',
             suitability: 'Moderately Suitable',
-            message:
-                l10n.seasonMsgChitwanMonsoon,
+            message: l10n.seasonMsgChitwanMonsoon,
           );
         }
 
@@ -107,8 +101,7 @@ class SeasonService {
           return SeasonResult(
             season: 'Monsoon',
             suitability: 'Less Suitable',
-            message:
-                l10n.seasonMsgTrekMonsoon,
+            message: l10n.seasonMsgTrekMonsoon,
           );
         }
 
@@ -116,16 +109,14 @@ class SeasonService {
           return SeasonResult(
             season: season,
             suitability: 'Highly Suitable',
-            message:
-                l10n.seasonMsgTrekGood(label),
+            message: l10n.seasonMsgTrekGood(label),
           );
         }
 
         return SeasonResult(
           season: season,
           suitability: 'Moderately Suitable',
-          message:
-              l10n.seasonMsgTrekCold(label),
+          message: l10n.seasonMsgTrekCold(label),
         );
 
       case 'Kathmandu':
@@ -133,8 +124,7 @@ class SeasonService {
         return SeasonResult(
           season: season,
           suitability: 'Suitable',
-          message:
-              l10n.seasonMsgKathmandu(label),
+          message: l10n.seasonMsgKathmandu(label),
         );
     }
   }

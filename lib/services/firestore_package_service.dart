@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'require_user.dart';
 import '../models/catalog_slug.dart';
 import '../models/package_model.dart';
 import 'catalog_document_id.dart';
@@ -29,7 +30,7 @@ class FirestorePackageService implements PackageRepository {
   Future<List<TourPackage>> getAllPackages({
     bool includeInactive = false,
   }) async {
-    _requireUser();
+    _auth.requireUser();
 
     final Query<Map<String, dynamic>> query = includeInactive
         ? _collection
@@ -54,7 +55,7 @@ class FirestorePackageService implements PackageRepository {
 
   @override
   Future<TourPackage?> getPackageById(String id) async {
-    _requireUser();
+    _auth.requireUser();
 
     final snapshot = await _collection.doc(id).get();
 
@@ -76,7 +77,7 @@ class FirestorePackageService implements PackageRepository {
 
   @override
   Future<TourPackage> createPackage(TourPackage package) async {
-    _requireUser();
+    _auth.requireUser();
 
     _validate(package);
 
@@ -101,7 +102,7 @@ class FirestorePackageService implements PackageRepository {
 
   @override
   Future<void> updatePackage(TourPackage package) async {
-    _requireUser();
+    _auth.requireUser();
 
     _validate(package);
 
@@ -119,7 +120,7 @@ class FirestorePackageService implements PackageRepository {
 
   @override
   Future<void> setPackageActive(String id, bool active) async {
-    _requireUser();
+    _auth.requireUser();
 
     await _collection.doc(id).update({
       'active': active,
@@ -139,15 +140,5 @@ class FirestorePackageService implements PackageRepository {
     if (package.durationDays < 1) {
       throw ArgumentError('A package must last at least one day.');
     }
-  }
-
-  User _requireUser() {
-    final user = _auth.currentUser;
-
-    if (user == null) {
-      throw StateError('No authenticated user found.');
-    }
-
-    return user;
   }
 }

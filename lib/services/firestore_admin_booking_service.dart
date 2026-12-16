@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'require_user.dart';
 import '../models/itinerary_booking.dart';
 import '../models/travel_coordinator.dart';
 import 'admin_booking_repository.dart';
@@ -38,7 +39,7 @@ class FirestoreAdminBookingService implements AdminBookingRepository {
   /// is done in Dart so this does not require a composite Firestore index.
   @override
   Future<List<ItineraryBooking>> getAllBookings() async {
-    _requireUser();
+    _auth.requireUser();
 
     final snapshot = await _bookings.get();
 
@@ -62,7 +63,7 @@ class FirestoreAdminBookingService implements AdminBookingRepository {
   /// belongs to the tourist repository only.
   @override
   Future<ItineraryBooking?> getBookingById(String bookingId) async {
-    _requireUser();
+    _auth.requireUser();
 
     final snapshot = await _bookings.doc(bookingId).get();
 
@@ -92,7 +93,7 @@ class FirestoreAdminBookingService implements AdminBookingRepository {
     String bookingId,
     BookingStatus status,
   ) async {
-    _requireUser();
+    _auth.requireUser();
 
     await _bookings.doc(bookingId).update({
       'status': status.name,
@@ -110,7 +111,7 @@ class FirestoreAdminBookingService implements AdminBookingRepository {
     String bookingId,
     TravelCoordinator? coordinator,
   ) async {
-    _requireUser();
+    _auth.requireUser();
 
     await _bookings.doc(bookingId).update({
       'assignedCoordinator': coordinator == null
@@ -118,15 +119,5 @@ class FirestoreAdminBookingService implements AdminBookingRepository {
           : BookingFirestoreMapper.coordinatorToMap(coordinator),
       'updatedAt': FieldValue.serverTimestamp(),
     });
-  }
-
-  User _requireUser() {
-    final user = _auth.currentUser;
-
-    if (user == null) {
-      throw StateError('No authenticated user found.');
-    }
-
-    return user;
   }
 }

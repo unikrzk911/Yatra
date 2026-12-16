@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'require_user.dart';
 import '../models/route_config.dart';
 import 'route_firestore_mapper.dart';
 import 'route_repository.dart';
@@ -22,7 +23,7 @@ class FirestoreRouteService implements RouteRepository {
 
   @override
   Future<List<RouteConfig>> getAllRoutes({bool includeInactive = false}) async {
-    _requireUser();
+    _auth.requireUser();
 
     final Query<Map<String, dynamic>> query = includeInactive
         ? _collection
@@ -63,7 +64,7 @@ class FirestoreRouteService implements RouteRepository {
 
   @override
   Future<RouteConfig?> getRouteById(String routeId) async {
-    _requireUser();
+    _auth.requireUser();
 
     final snapshot = await _collection.doc(routeId).get();
 
@@ -85,7 +86,7 @@ class FirestoreRouteService implements RouteRepository {
 
   @override
   Future<RouteConfig> createRoute(RouteConfig route, {String? id}) async {
-    _requireUser();
+    _auth.requireUser();
     _validate(route);
 
     final document = id == null || id.trim().isEmpty
@@ -101,7 +102,7 @@ class FirestoreRouteService implements RouteRepository {
 
   @override
   Future<void> updateRoute(RouteConfig route) async {
-    _requireUser();
+    _auth.requireUser();
     _validate(route);
 
     if (route.id.trim().isEmpty) {
@@ -118,7 +119,7 @@ class FirestoreRouteService implements RouteRepository {
 
   @override
   Future<void> setRouteActive(String routeId, bool active) async {
-    _requireUser();
+    _auth.requireUser();
 
     await _collection.doc(routeId).update({
       'active': active,
@@ -148,15 +149,5 @@ class FirestoreRouteService implements RouteRepository {
         throw ArgumentError('Unsupported transportation mode: $mode');
       }
     }
-  }
-
-  User _requireUser() {
-    final user = _auth.currentUser;
-
-    if (user == null) {
-      throw StateError('No authenticated user found.');
-    }
-
-    return user;
   }
 }

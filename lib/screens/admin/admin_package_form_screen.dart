@@ -78,17 +78,17 @@ class _AdminPackageFormScreenState extends State<AdminPackageFormScreen> {
   );
 
   late final TextEditingController _priceController = TextEditingController(
-    text: _formatAmount(widget.package?.price),
+    text: formatPlainAmount(widget.package?.price),
   );
 
   late final TextEditingController _domesticPriceController =
       TextEditingController(
-        text: _formatAmount(widget.package?.touristPrice?.domestic),
+        text: formatPlainAmount(widget.package?.touristPrice?.domestic),
       );
 
   late final TextEditingController _internationalPriceController =
       TextEditingController(
-        text: _formatAmount(widget.package?.touristPrice?.international),
+        text: formatPlainAmount(widget.package?.touristPrice?.international),
       );
 
   late String _difficulty =
@@ -97,7 +97,9 @@ class _AdminPackageFormScreenState extends State<AdminPackageFormScreen> {
       : kPackageDifficultyOptions.first;
 
   late final TextEditingController _ratingController = TextEditingController(
-    text: widget.package == null ? '' : _formatAmount(widget.package!.rating),
+    text: widget.package == null
+        ? ''
+        : formatPlainAmount(widget.package!.rating),
   );
 
   late final TextEditingController _imageUrlController = TextEditingController(
@@ -442,14 +444,6 @@ class _AdminPackageFormScreenState extends State<AdminPackageFormScreen> {
     if (_fieldErrors.isEmpty) return;
 
     setState(_fieldErrors.clear);
-  }
-
-  static String _formatAmount(double? value) {
-    if (value == null) return '';
-
-    return value == value.roundToDouble()
-        ? value.toStringAsFixed(0)
-        : value.toStringAsFixed(2);
   }
 
   static double? _parseAmount(String text) {

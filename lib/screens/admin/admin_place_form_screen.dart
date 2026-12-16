@@ -78,17 +78,17 @@ class _AdminPlaceFormScreenState extends State<AdminPlaceFormScreen> {
       TextEditingController(text: widget.place?.description ?? '');
 
   late final TextEditingController _entryFeeController = TextEditingController(
-    text: _formatAmount(widget.place?.entryFee),
+    text: formatPlainAmount(widget.place?.entryFee),
   );
 
   late final TextEditingController _domesticFeeController =
       TextEditingController(
-        text: _formatAmount(widget.place?.touristEntryFee?.domestic),
+        text: formatPlainAmount(widget.place?.touristEntryFee?.domestic),
       );
 
   late final TextEditingController _internationalFeeController =
       TextEditingController(
-        text: _formatAmount(widget.place?.touristEntryFee?.international),
+        text: formatPlainAmount(widget.place?.touristEntryFee?.international),
       );
 
   late final TextEditingController _openingHoursController =
@@ -101,7 +101,7 @@ class _AdminPlaceFormScreenState extends State<AdminPlaceFormScreen> {
       TextEditingController(text: widget.place?.travelTrip ?? '');
 
   late final TextEditingController _hoursController = TextEditingController(
-    text: _formatAmount(widget.place?.recommendedHours),
+    text: formatPlainAmount(widget.place?.recommendedHours),
   );
 
   late bool _useTouristPricing = widget.place?.touristEntryFee != null;
@@ -189,14 +189,6 @@ class _AdminPlaceFormScreenState extends State<AdminPlaceFormScreen> {
     if (_fieldErrors.isEmpty) return;
 
     setState(_fieldErrors.clear);
-  }
-
-  static String _formatAmount(double? value) {
-    if (value == null) return '';
-
-    return value == value.roundToDouble()
-        ? value.toStringAsFixed(0)
-        : value.toStringAsFixed(2);
   }
 
   /// Parses a non-negative number, returning null when the text is not a

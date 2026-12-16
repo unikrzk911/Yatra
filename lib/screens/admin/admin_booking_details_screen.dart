@@ -122,10 +122,6 @@ class _AdminBookingDetailsScreenState extends State<AdminBookingDetailsScreen> {
     }
   }
 
-  String _formatDate(DateTime date) {
-    return '${date.day}/${date.month}/${date.year}';
-  }
-
   /// Persists one admin action, then re-reads the booking.
   ///
   /// The screen is only disabled while the write is in flight, so a double tap
@@ -330,8 +326,8 @@ class _AdminBookingDetailsScreenState extends State<AdminBookingDetailsScreen> {
                     YatraInfoRow(
                       label: 'Trip Dates',
                       value:
-                          '${_formatDate(booking.startDate)} – '
-                          '${_formatDate(booking.endDate)}',
+                          '${formatShortDate(booking.startDate)} – '
+                          '${formatShortDate(booking.endDate)}',
                     ),
                     YatraInfoRow(
                       label: 'Trip Type',

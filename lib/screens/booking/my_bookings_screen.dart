@@ -110,10 +110,6 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
     }
   }
 
-  String _formatDate(DateTime date) {
-    return '${date.day}/${date.month}/${date.year}';
-  }
-
   Future<void> _openDetails(ItineraryBooking booking) async {
     await Navigator.push(
       context,
@@ -202,7 +198,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
           for (final booking in bookings)
             _BookingCard(
               booking: booking,
-              formatDate: _formatDate,
+              formatDate: formatShortDate,
               onTap: () => _openDetails(booking),
             ),
         ],

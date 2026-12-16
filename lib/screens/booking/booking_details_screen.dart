@@ -122,10 +122,6 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     }
   }
 
-  String _formatDate(DateTime date) {
-    return '${date.day}/${date.month}/${date.year}';
-  }
-
   Future<void> _openUrl(Uri uri) async {
     final opened = await launchUrl(uri);
 
@@ -294,8 +290,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     YatraInfoRow(
                       label: context.l10n.commonTripDates,
                       value:
-                          '${_formatDate(booking.startDate)} – '
-                          '${_formatDate(booking.endDate)}',
+                          '${formatShortDate(booking.startDate)} – '
+                          '${formatShortDate(booking.endDate)}',
                     ),
                     YatraInfoRow(
                       label: context.l10n.commonTripType,

@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'require_user.dart';
 import '../models/itinerary_booking.dart';
 import '../models/travel_route_model.dart';
 import 'booking_firestore_mapper.dart';
@@ -48,7 +49,7 @@ class FirestoreBookingService implements BookingRepository {
     required TravelRoute route,
     required List<DayPlan> dayPlans,
   }) async {
-    final user = _requireUser();
+    final user = _auth.requireUser();
 
     // Snapshot the traveller's profile name at booking time.
     final customerName = await _readCustomerName(user);
@@ -111,7 +112,7 @@ class FirestoreBookingService implements BookingRepository {
   /// Firestore index for this query.
   @override
   Future<List<ItineraryBooking>> getCurrentUserBookings() async {
-    final user = _requireUser();
+    final user = _auth.requireUser();
 
     final snapshot = await _bookings.where('userId', isEqualTo: user.uid).get();
 
@@ -132,7 +133,7 @@ class FirestoreBookingService implements BookingRepository {
   /// Reads a single booking only when it belongs to the authenticated user.
   @override
   Future<ItineraryBooking?> getBookingById(String bookingId) async {
-    final user = _requireUser();
+    final user = _auth.requireUser();
 
     final snapshot = await _bookings.doc(bookingId).get();
 
@@ -162,7 +163,7 @@ class FirestoreBookingService implements BookingRepository {
   /// Firestore with status = cancelled.
   @override
   Future<void> cancelBooking(String bookingId) async {
-    final user = _requireUser();
+    final user = _auth.requireUser();
     final reference = _bookings.doc(bookingId);
 
     await _firestore.runTransaction((transaction) async {
@@ -247,15 +248,5 @@ class FirestoreBookingService implements BookingRepository {
         : normalized.padRight(6, 'X');
 
     return 'YT-$year-$suffix';
-  }
-
-  User _requireUser() {
-    final user = _auth.currentUser;
-
-    if (user == null) {
-      throw StateError('No authenticated user found.');
-    }
-
-    return user;
   }
 }

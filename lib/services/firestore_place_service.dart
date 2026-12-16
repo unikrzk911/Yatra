@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'require_user.dart';
 import '../models/place_model.dart';
 import 'catalog_document_id.dart';
 import 'catalog_firestore_mapper.dart';
@@ -28,7 +29,7 @@ class FirestorePlaceService implements PlaceRepository {
   /// or a tourist catalog read only ever surfaces live places.
   @override
   Future<List<Place>> getAllPlaces({bool includeInactive = false}) async {
-    _requireUser();
+    _auth.requireUser();
 
     final Query<Map<String, dynamic>> query = includeInactive
         ? _collection
@@ -53,7 +54,7 @@ class FirestorePlaceService implements PlaceRepository {
 
   @override
   Future<Place?> getPlaceById(String placeId) async {
-    _requireUser();
+    _auth.requireUser();
 
     final snapshot = await _collection.doc(placeId).get();
 
@@ -75,7 +76,7 @@ class FirestorePlaceService implements PlaceRepository {
 
   @override
   Future<Place> createPlace(Place place, {String? id}) async {
-    _requireUser();
+    _auth.requireUser();
 
     _validate(place);
 
@@ -97,7 +98,7 @@ class FirestorePlaceService implements PlaceRepository {
 
   @override
   Future<void> updatePlace(Place place) async {
-    _requireUser();
+    _auth.requireUser();
 
     _validate(place);
 
@@ -116,7 +117,7 @@ class FirestorePlaceService implements PlaceRepository {
   /// Writes only `active` and `updatedAt`.
   @override
   Future<void> setPlaceActive(String placeId, bool active) async {
-    _requireUser();
+    _auth.requireUser();
 
     await _collection.doc(placeId).update({
       'active': active,
@@ -132,15 +133,5 @@ class FirestorePlaceService implements PlaceRepository {
     if (place.entryFee < 0 || place.recommendedHours < 0) {
       throw ArgumentError('Entry fee and hours must be zero or more.');
     }
-  }
-
-  User _requireUser() {
-    final user = _auth.currentUser;
-
-    if (user == null) {
-      throw StateError('No authenticated user found.');
-    }
-
-    return user;
   }
 }
