@@ -10,6 +10,7 @@ import '../../models/travel_route_model.dart';
 import '../../data/transportation_data.dart';
 import '../../services/destination_route_graph.dart';
 import '../../services/recommendation_service.dart';
+import '../../services/season_service.dart';
 import '../../services/tourist_catalog_controller.dart';
 import '../../services/trip_cost_estimator.dart';
 import '../../widgets/yatra_components.dart';
@@ -22,8 +23,8 @@ class BoardingScreen extends StatefulWidget {
   final String destination;
   final DateTime departureDate;
   final DateTime returnDate;
-  final String season;
-  final String suitability;
+  final Season season;
+  final Suitability suitability;
   final String currency;
   final double budget;
   final List<int> ages;

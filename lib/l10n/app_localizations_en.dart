@@ -64,9 +64,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTitle => 'Profile';
 
   @override
-  String get profileLogout => 'Logout';
-
-  @override
   String get authEmailRequired => 'Email is required';
 
   @override
@@ -251,16 +248,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonContinue => 'Continue';
 
   @override
-  String get welcomeTitle => 'Discover Nepal, One Journey at a Time.';
-
-  @override
-  String get welcomeSubtitle => 'Your journey through Nepal starts here.';
-
-  @override
   String get commonStartPlanning => 'Start Planning';
-
-  @override
-  String get welcomeLogIn => 'Already have an account? Log in';
 
   @override
   String get commonPlanYourTrip => 'Plan Your Trip';
@@ -542,13 +530,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineComing => 'Coming with Offline Sync';
-
-  @override
-  String get offlineMaps => 'Offline Google Maps';
-
-  @override
-  String get offlineMapsHint =>
-      'Download the Google Maps area for your destination so it works without a connection during an emergency or in remote areas.';
 
   @override
   String get offlineComingSoon => 'Coming soon';
@@ -883,17 +864,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get touristTypeAsQuestion => 'Who are you travelling as?';
-
-  @override
-  String get touristTypeAsHint =>
-      'Choose the option that best describes your trip.';
-
-  @override
-  String get touristTypeDomesticLong =>
-      'I am travelling within Nepal as a domestic tourist.';
-
-  @override
   String get budgetNotProvided => 'Not provided';
 
   @override
@@ -999,23 +969,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonContinueToRoute => 'Continue to Route Builder';
 
   @override
-  String get transportHint =>
-      'Choose from the transportation options available for your selected destination to plan your journey.';
-
-  @override
-  String get transportOptions => 'Available Options';
-
-  @override
-  String get transportOptionsHint => 'Tap an option to record your selection.';
-
-  @override
-  String get transportNone =>
-      'No transportation options are available for this destination yet.';
-
-  @override
-  String get transportAvailable => 'Available';
-
-  @override
   String get seasonSpring => 'Spring';
 
   @override
@@ -1026,9 +979,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seasonWinter => 'Winter';
-
-  @override
-  String get seasonPeak => 'Peak';
 
   @override
   String get suitabilityHigh => 'Highly Suitable';
@@ -1112,23 +1062,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seasonLabel => 'Season';
 
   @override
-  String get placesSuggested => 'Suggested Places';
-
-  @override
-  String get placesNone => 'No places available for this destination yet.';
-
-  @override
-  String placesEntryFee(String fee) {
-    return 'Entry Fee: $fee';
-  }
-
-  @override
   String get placesFree => 'Free';
-
-  @override
-  String placesOpeningHoursValue(String hours) {
-    return 'Opening Hours: $hours';
-  }
 
   @override
   String get packageAbout => 'About this trip';
@@ -2095,10 +2029,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Mustang travel should account for changing mountain weather and road conditions.';
 
   @override
-  String get recFactorFamily =>
-      'Family travel benefits from allowing additional rest and flexible activities.';
-
-  @override
   String get recFactorMonsoonMustang =>
       'Monsoon conditions may affect Mustang road travel and accessibility.';
 
@@ -2163,10 +2093,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recReasonEverest =>
       'Everest trips require additional time for trekking and acclimatization.';
-
-  @override
-  String get recReasonFamily =>
-      'Family travel is considered with a more comfortable and flexible itinerary.';
 
   @override
   String get recReasonNotExpanded =>

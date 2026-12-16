@@ -3,6 +3,7 @@ import '../models/journey_stop_plan.dart';
 import '../models/place_model.dart';
 import '../models/travel_route_model.dart';
 import '../models/day_plan.dart';
+import 'season_service.dart';
 import 'trip_cost_estimator.dart';
 
 export '../models/day_plan.dart';
@@ -195,8 +196,8 @@ class RecommendationService {
     List<Place> places = const <Place>[],
     required String touristType,
     required String destination,
-    required String season,
-    required String suitability,
+    Season? season,
+    Suitability? suitability,
     required double budget,
     required String currency,
     required List<int> ages,
@@ -316,11 +317,9 @@ class RecommendationService {
     final List<String> suitabilityFactors = _buildSuitabilityFactors(
       touristType: touristType,
       season: season,
-      suitability: suitability,
       ages: ages,
       adultCount: normalizedAdultCount,
       childCount: normalizedChildCount,
-      travelType: travelType,
       groupSize: groupSize,
       destination: route.destination,
     );
@@ -407,8 +406,6 @@ class RecommendationService {
       route: route,
       minimumDays: minimumDays,
       maximumDays: maximumDays,
-      season: season,
-      travelType: travelType,
       ages: ages,
       adultCount: normalizedAdultCount,
       childCount: normalizedChildCount,
@@ -1335,8 +1332,8 @@ class RecommendationService {
 
   static int _calculateOverallScore({
     required String touristType,
-    required String season,
-    required String suitability,
+    required Season? season,
+    required Suitability? suitability,
     required List<int> ages,
     required int adultCount,
     required int childCount,
@@ -1346,31 +1343,21 @@ class RecommendationService {
   }) {
     int score = 75;
 
-    final String seasonLower = season.toLowerCase();
-
-    final String suitabilityLower = suitability.toLowerCase();
-
-    // Season suitability
-
-    if (suitabilityLower.contains('good') ||
-        suitabilityLower.contains('excellent') ||
-        suitabilityLower.contains('suitable')) {
+    // Season suitability. Every known level earns the bonus, "less
+    // suitable" included: the original text match ("contains 'suitable'")
+    // rewarded all four, and the golden matrix pins that behaviour.
+    if (suitability != null) {
       score += 10;
     }
 
-    if (suitabilityLower.contains('poor') ||
-        suitabilityLower.contains('unsuitable')) {
-      score -= 20;
-    }
-
-    if (seasonLower.contains('autumn') || seasonLower.contains('spring')) {
+    if (season == Season.autumn || season == Season.spring) {
       score += 5;
     }
 
     // Mustang monsoon
 
     if (destination.toLowerCase().contains('mustang') &&
-        seasonLower.contains('monsoon')) {
+        season == Season.monsoon) {
       score -= 15;
     }
 
@@ -1462,11 +1449,9 @@ class RecommendationService {
 
     // Tourist type
 
-    final String touristTypeLower = touristType.toLowerCase();
-
-    if (touristTypeLower.contains('international')) {
+    if (touristType == 'International Tourist') {
       score += 1;
-    } else if (touristTypeLower.contains('domestic')) {
+    } else if (touristType == 'Domestic Tourist') {
       score += 2;
     }
 
@@ -1499,12 +1484,10 @@ class RecommendationService {
 
   static List<String> _buildSuitabilityFactors({
     required String touristType,
-    required String season,
-    required String suitability,
+    required Season? season,
     required List<int> ages,
     required int adultCount,
     required int childCount,
-    required String travelType,
     required int groupSize,
     required String destination,
   }) {
@@ -1512,11 +1495,9 @@ class RecommendationService {
 
     // Tourist type
 
-    final String touristTypeLower = touristType.toLowerCase();
-
-    if (touristTypeLower.contains('international')) {
+    if (touristType == 'International Tourist') {
       factors.add(appL10n.recFactorIntl);
-    } else if (touristTypeLower.contains('domestic')) {
+    } else if (touristType == 'Domestic Tourist') {
       factors.add(appL10n.recFactorDomestic);
     }
 
@@ -1572,15 +1553,9 @@ class RecommendationService {
       factors.add(appL10n.recFactorMustang);
     }
 
-    // Family
-
-    if (travelType.toLowerCase().contains('family')) {
-      factors.add(appL10n.recFactorFamily);
-    }
-
     // Monsoon
 
-    if (season.toLowerCase().contains('monsoon') &&
+    if (season == Season.monsoon &&
         destination.toLowerCase().contains('mustang')) {
       factors.add(appL10n.recFactorMonsoonMustang);
     }
@@ -1677,8 +1652,6 @@ class RecommendationService {
     required TravelRoute route,
     required int minimumDays,
     required int maximumDays,
-    required String season,
-    required String travelType,
     required List<int> ages,
     required int adultCount,
     required int childCount,
@@ -1688,11 +1661,9 @@ class RecommendationService {
 
     // Tourist type
 
-    final String touristTypeLower = touristType.toLowerCase();
-
-    if (touristTypeLower.contains('international')) {
+    if (touristType == 'International Tourist') {
       reasons.add(appL10n.recReasonIntl);
-    } else if (touristTypeLower.contains('domestic')) {
+    } else if (touristType == 'Domestic Tourist') {
       reasons.add(appL10n.recReasonDomestic);
     }
 
@@ -1742,12 +1713,6 @@ class RecommendationService {
       reasons.add(appL10n.recReasonEverest);
     }
 
-    // Family
-
-    if (travelType.toLowerCase().contains('family')) {
-      reasons.add(appL10n.recReasonFamily);
-    }
-
     reasons.add(appL10n.recReasonNotExpanded);
 
     return reasons;
@@ -1766,8 +1731,6 @@ class RecommendationService {
       places: places,
       touristType: 'Domestic Tourist',
       destination: route.destination,
-      season: '',
-      suitability: '',
       budget: 0,
       currency: '',
       ages: const [],
@@ -1788,8 +1751,6 @@ class RecommendationService {
       places: places,
       touristType: 'Domestic Tourist',
       destination: route.destination,
-      season: '',
-      suitability: '',
       budget: 0,
       currency: '',
       ages: const [],

@@ -345,8 +345,8 @@ class _DestinationHero extends StatelessWidget {
   final String destination;
   final String packageTitle;
   final String? imageUrl;
-  final String season;
-  final String suitability;
+  final Season season;
+  final Suitability suitability;
 
   const _DestinationHero({
     required this.destination,
@@ -495,7 +495,7 @@ class _SeasonCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  result.suitability,
+                  context.l10n.suitability(result.suitability),
                   style: AppType.label.copyWith(fontSize: 20, color: color),
                 ),
               ],
@@ -506,33 +506,29 @@ class _SeasonCard extends StatelessWidget {
     );
   }
 
-  Color _suitabilityColor(String suitability) {
+  Color _suitabilityColor(Suitability suitability) {
     switch (suitability) {
-      case 'Highly Suitable':
+      case Suitability.high:
         return AppColors.success;
-      case 'Suitable':
+      case Suitability.suitable:
         return AppColors.primary;
-      case 'Moderately Suitable':
+      case Suitability.moderate:
         return AppColors.warning;
-      case 'Less Suitable':
+      case Suitability.less:
         return AppColors.danger;
-      default:
-        return AppColors.primary;
     }
   }
 
-  IconData _suitabilityIcon(String suitability) {
+  IconData _suitabilityIcon(Suitability suitability) {
     switch (suitability) {
-      case 'Highly Suitable':
+      case Suitability.high:
         return Icons.verified;
-      case 'Suitable':
+      case Suitability.suitable:
         return Icons.check_circle;
-      case 'Moderately Suitable':
+      case Suitability.moderate:
         return Icons.thumbs_up_down;
-      case 'Less Suitable':
+      case Suitability.less:
         return Icons.warning_amber;
-      default:
-        return Icons.info_outline;
     }
   }
 }
@@ -546,8 +542,8 @@ class _SeasonAdvisory extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final lessSuitable =
-        result.suitability == 'Less Suitable' ||
-        result.suitability == 'Moderately Suitable';
+        result.suitability == Suitability.less ||
+        result.suitability == Suitability.moderate;
     final accent = lessSuitable ? AppColors.warning : AppColors.primary;
 
     return Container(
@@ -693,14 +689,14 @@ class _TripCostCard extends StatelessWidget {
 }
 
 class _SeasonCostNote extends StatelessWidget {
-  final String season;
+  final Season season;
 
   const _SeasonCostNote({required this.season});
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final peak = season == 'Peak' || season == 'Monsoon';
+    final peak = season == Season.monsoon;
 
     return Container(
       width: double.infinity,
@@ -753,7 +749,7 @@ class _TripProfileGrid extends StatelessWidget {
   final String travelType;
   final double budget;
   final String currency;
-  final String season;
+  final Season season;
   final ColorScheme scheme;
   final TextTheme textTheme;
 
@@ -817,7 +813,7 @@ class _TripProfileGrid extends StatelessWidget {
             ),
             _ProfileTile(
               icon: Icons.luggage,
-              value: travelType,
+              value: context.l10n.travelType(travelType),
               label: context.l10n.commonTravelType,
             ),
             _ProfileTile(
@@ -827,7 +823,7 @@ class _TripProfileGrid extends StatelessWidget {
             ),
             _ProfileTile(
               icon: Icons.landscape_outlined,
-              value: season,
+              value: context.l10n.season(season),
               label: context.l10n.seasonLabel,
             ),
           ],

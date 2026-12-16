@@ -33,10 +33,7 @@ Future<void> confirmSosAndOpen(BuildContext context) async {
     context: context,
     builder: (dialogContext) => AlertDialog(
       title: Text(context.l10n.sosConfirmTitle),
-      content: Text(
-        context.l10n.sosConfirmBody,
-        textAlign: TextAlign.center,
-      ),
+      content: Text(context.l10n.sosConfirmBody, textAlign: TextAlign.center),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialogContext, false),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yatra/l10n/l10n.dart';
 import 'package:yatra/screens/boarding/boarding_screen.dart';
+import 'package:yatra/services/season_service.dart';
 
 void main() {
   testWidgets('Mustang boarding options come from the route graph', (
@@ -20,8 +21,8 @@ void main() {
           destination: 'Mustang',
           departureDate: DateTime(2027, 10, 1),
           returnDate: DateTime(2027, 10, 8),
-          season: 'Autumn',
-          suitability: 'Highly Suitable',
+          season: Season.autumn,
+          suitability: Suitability.high,
           currency: 'NPR',
           budget: 200000,
           ages: const [30],

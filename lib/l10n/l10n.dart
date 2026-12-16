@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../models/hazard_alert.dart';
 import '../models/itinerary_booking.dart';
+import '../services/season_service.dart';
 import 'app_localizations.dart';
 
 export 'app_localizations.dart';
@@ -45,21 +46,18 @@ extension StoredValueLabels on AppLocalizations {
     _ => value,
   };
 
-  String season(String value) => switch (value) {
-    'Spring' => seasonSpring,
-    'Monsoon' => seasonMonsoon,
-    'Autumn' => seasonAutumn,
-    'Winter' => seasonWinter,
-    'Peak' => seasonPeak,
-    _ => value,
+  String season(Season value) => switch (value) {
+    Season.spring => seasonSpring,
+    Season.monsoon => seasonMonsoon,
+    Season.autumn => seasonAutumn,
+    Season.winter => seasonWinter,
   };
 
-  String suitability(String value) => switch (value) {
-    'Highly Suitable' => suitabilityHigh,
-    'Suitable' => suitabilitySuitable,
-    'Moderately Suitable' => suitabilityModerate,
-    'Less Suitable' => suitabilityLess,
-    _ => value,
+  String suitability(Suitability value) => switch (value) {
+    Suitability.high => suitabilityHigh,
+    Suitability.suitable => suitabilitySuitable,
+    Suitability.moderate => suitabilityModerate,
+    Suitability.less => suitabilityLess,
   };
 
   String transport(String value) => switch (value) {

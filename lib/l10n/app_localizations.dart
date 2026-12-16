@@ -203,12 +203,6 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profileTitle;
 
-  /// No description provided for @profileLogout.
-  ///
-  /// In en, this message translates to:
-  /// **'Logout'**
-  String get profileLogout;
-
   /// No description provided for @authEmailRequired.
   ///
   /// In en, this message translates to:
@@ -551,29 +545,11 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get commonContinue;
 
-  /// No description provided for @welcomeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Discover Nepal, One Journey at a Time.'**
-  String get welcomeTitle;
-
-  /// No description provided for @welcomeSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your journey through Nepal starts here.'**
-  String get welcomeSubtitle;
-
   /// No description provided for @commonStartPlanning.
   ///
   /// In en, this message translates to:
   /// **'Start Planning'**
   String get commonStartPlanning;
-
-  /// No description provided for @welcomeLogIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Already have an account? Log in'**
-  String get welcomeLogIn;
 
   /// No description provided for @commonPlanYourTrip.
   ///
@@ -1060,18 +1036,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming with Offline Sync'**
   String get offlineComing;
-
-  /// No description provided for @offlineMaps.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline Google Maps'**
-  String get offlineMaps;
-
-  /// No description provided for @offlineMapsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Download the Google Maps area for your destination so it works without a connection during an emergency or in remote areas.'**
-  String get offlineMapsHint;
 
   /// No description provided for @offlineComingSoon.
   ///
@@ -1631,24 +1595,6 @@ abstract class AppLocalizations {
   /// **'Age group: {group}'**
   String ageGroup(String group);
 
-  /// No description provided for @touristTypeAsQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Who are you travelling as?'**
-  String get touristTypeAsQuestion;
-
-  /// No description provided for @touristTypeAsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the option that best describes your trip.'**
-  String get touristTypeAsHint;
-
-  /// No description provided for @touristTypeDomesticLong.
-  ///
-  /// In en, this message translates to:
-  /// **'I am travelling within Nepal as a domestic tourist.'**
-  String get touristTypeDomesticLong;
-
   /// No description provided for @budgetNotProvided.
   ///
   /// In en, this message translates to:
@@ -1841,36 +1787,6 @@ abstract class AppLocalizations {
   /// **'Continue to Route Builder'**
   String get commonContinueToRoute;
 
-  /// No description provided for @transportHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose from the transportation options available for your selected destination to plan your journey.'**
-  String get transportHint;
-
-  /// No description provided for @transportOptions.
-  ///
-  /// In en, this message translates to:
-  /// **'Available Options'**
-  String get transportOptions;
-
-  /// No description provided for @transportOptionsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap an option to record your selection.'**
-  String get transportOptionsHint;
-
-  /// No description provided for @transportNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No transportation options are available for this destination yet.'**
-  String get transportNone;
-
-  /// No description provided for @transportAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Available'**
-  String get transportAvailable;
-
   /// No description provided for @seasonSpring.
   ///
   /// In en, this message translates to:
@@ -1894,12 +1810,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Winter'**
   String get seasonWinter;
-
-  /// No description provided for @seasonPeak.
-  ///
-  /// In en, this message translates to:
-  /// **'Peak'**
-  String get seasonPeak;
 
   /// No description provided for @suitabilityHigh.
   ///
@@ -2033,35 +1943,11 @@ abstract class AppLocalizations {
   /// **'Season'**
   String get seasonLabel;
 
-  /// No description provided for @placesSuggested.
-  ///
-  /// In en, this message translates to:
-  /// **'Suggested Places'**
-  String get placesSuggested;
-
-  /// No description provided for @placesNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No places available for this destination yet.'**
-  String get placesNone;
-
-  /// No description provided for @placesEntryFee.
-  ///
-  /// In en, this message translates to:
-  /// **'Entry Fee: {fee}'**
-  String placesEntryFee(String fee);
-
   /// No description provided for @placesFree.
   ///
   /// In en, this message translates to:
   /// **'Free'**
   String get placesFree;
-
-  /// No description provided for @placesOpeningHoursValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Opening Hours: {hours}'**
-  String placesOpeningHoursValue(String hours);
 
   /// No description provided for @packageAbout.
   ///
@@ -3610,12 +3496,6 @@ abstract class AppLocalizations {
   /// **'Mustang travel should account for changing mountain weather and road conditions.'**
   String get recFactorMustang;
 
-  /// No description provided for @recFactorFamily.
-  ///
-  /// In en, this message translates to:
-  /// **'Family travel benefits from allowing additional rest and flexible activities.'**
-  String get recFactorFamily;
-
   /// No description provided for @recFactorMonsoonMustang.
   ///
   /// In en, this message translates to:
@@ -3705,12 +3585,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everest trips require additional time for trekking and acclimatization.'**
   String get recReasonEverest;
-
-  /// No description provided for @recReasonFamily.
-  ///
-  /// In en, this message translates to:
-  /// **'Family travel is considered with a more comfortable and flexible itinerary.'**
-  String get recReasonFamily;
 
   /// No description provided for @recReasonNotExpanded.
   ///

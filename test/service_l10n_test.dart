@@ -25,6 +25,6 @@ void main() {
     expect(season.message, appL10n.seasonMsgChitwanMonsoon);
     expect(season.message, isNot(contains('Rain')));
     // Stored values stay English so logic and Firestore keep matching.
-    expect(season.suitability, 'Moderately Suitable');
+    expect(season.suitability, Suitability.moderate);
   });
 }

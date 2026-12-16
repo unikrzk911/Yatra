@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yatra/models/travel_route_model.dart';
 import 'package:yatra/services/recommendation_service.dart';
+import 'package:yatra/services/season_service.dart';
 
 const _route = TravelRoute(
   boardingPoint: 'Kathmandu',
@@ -18,8 +19,8 @@ RecommendationResult _generate({required double budget, int duration = 5}) =>
     RecommendationService.generate(
       touristType: 'Domestic Tourist',
       destination: 'Pokhara',
-      season: 'Autumn',
-      suitability: 'Highly Suitable',
+      season: Season.autumn,
+      suitability: Suitability.high,
       budget: budget,
       currency: 'NPR',
       ages: const [30, 28, 7],

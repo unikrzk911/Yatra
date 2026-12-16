@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 
 /// A single transportation mode available for a destination.
 ///
-/// This is the shared typed representation used by both
-/// [TransportationScreen] and [BoardingScreen] so that they agree
-/// about which modes are available for each destination.
+/// The typed representation [BoardingScreen] uses to decide which modes are
+/// available for each destination.
 class TransportationOption {
   /// Canonical mode name, e.g. 'Flight', 'Jeep', 'Bus'.
   final String name;

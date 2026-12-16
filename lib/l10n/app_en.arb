@@ -18,7 +18,6 @@
   "sosTitle": "Emergency Assistance",
   "offlineTitle": "Offline Access",
   "profileTitle": "Profile",
-  "profileLogout": "Logout",
   "authEmailRequired": "Email is required",
   "authEmailInvalid": "Enter a valid email address",
   "authPasswordRequired": "Password is required",
@@ -97,10 +96,7 @@
   "touristTypeInternational": "International Tourist",
   "touristTypeInternationalHint": "I am visiting Nepal from another country.",
   "commonContinue": "Continue",
-  "welcomeTitle": "Discover Nepal, One Journey at a Time.",
-  "welcomeSubtitle": "Your journey through Nepal starts here.",
   "commonStartPlanning": "Start Planning",
-  "welcomeLogIn": "Already have an account? Log in",
   "commonPlanYourTrip": "Plan Your Trip",
   "planTripTitle": "Let's plan your journey",
   "planTripSubtitle": "We'll help you create a personalized travel plan for Nepal.",
@@ -210,8 +206,6 @@
   },
   "offlineIntro": "Your trips keep working without internet. Open Yatra once on a connection after booking, and your bookings, itineraries and trip progress are saved on this phone.",
   "offlineComing": "Coming with Offline Sync",
-  "offlineMaps": "Offline Google Maps",
-  "offlineMapsHint": "Download the Google Maps area for your destination so it works without a connection during an emergency or in remote areas.",
   "offlineComingSoon": "Coming soon",
   "offlineSos": "Offline SOS Data",
   "offlineSosHint": "Keep the last-known location and emergency contact cached so SOS guidance is available without a connection.",
@@ -371,9 +365,6 @@
       }
     }
   },
-  "touristTypeAsQuestion": "Who are you travelling as?",
-  "touristTypeAsHint": "Choose the option that best describes your trip.",
-  "touristTypeDomesticLong": "I am travelling within Nepal as a domestic tourist.",
   "budgetNotProvided": "Not provided",
   "budgetYears": "{age} years",
   "@budgetYears": {
@@ -433,16 +424,10 @@
   "destIncreaseBudget": "Increase the budget above or choose a shorter trip.",
   "commonTransportation": "Transportation",
   "commonContinueToRoute": "Continue to Route Builder",
-  "transportHint": "Choose from the transportation options available for your selected destination to plan your journey.",
-  "transportOptions": "Available Options",
-  "transportOptionsHint": "Tap an option to record your selection.",
-  "transportNone": "No transportation options are available for this destination yet.",
-  "transportAvailable": "Available",
   "seasonSpring": "Spring",
   "seasonMonsoon": "Monsoon",
   "seasonAutumn": "Autumn",
   "seasonWinter": "Winter",
-  "seasonPeak": "Peak",
   "suitabilityHigh": "Highly Suitable",
   "suitabilitySuitable": "Suitable",
   "suitabilityModerate": "Moderately Suitable",
@@ -493,25 +478,7 @@
   },
   "seasonDates": "Dates",
   "seasonLabel": "Season",
-  "placesSuggested": "Suggested Places",
-  "placesNone": "No places available for this destination yet.",
-  "placesEntryFee": "Entry Fee: {fee}",
-  "@placesEntryFee": {
-    "placeholders": {
-      "fee": {
-        "type": "String"
-      }
-    }
-  },
   "placesFree": "Free",
-  "placesOpeningHoursValue": "Opening Hours: {hours}",
-  "@placesOpeningHoursValue": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "packageAbout": "About this trip",
   "packageAboutHint": "A closer look at what this trip includes.",
   "packageHighlights": "Highlights",
@@ -1103,7 +1070,6 @@
   "recFactorGroupSupport": "Travelling as a group can provide additional support during the journey.",
   "recFactorSolo": "Solo travel requires additional attention to transportation and safety.",
   "recFactorMustang": "Mustang travel should account for changing mountain weather and road conditions.",
-  "recFactorFamily": "Family travel benefits from allowing additional rest and flexible activities.",
   "recFactorMonsoonMustang": "Monsoon conditions may affect Mustang road travel and accessibility.",
   "recReasonIntl": "The recommendation considers the needs of international travellers visiting Nepal, including local travel conditions and acclimatization.",
   "recReasonDomestic": "The recommendation considers that domestic travellers are travelling within Nepal and may have greater familiarity with local travel conditions.",
@@ -1150,6 +1116,5 @@
   "recReasonOneWay": "Your one-way selection calculates the journey to the destination without adding a return journey.",
   "recReasonMustang": "Mustang requires additional time to explore attractions such as Jomsom, Kagbeni and Marpha.",
   "recReasonEverest": "Everest trips require additional time for trekking and acclimatization.",
-  "recReasonFamily": "Family travel is considered with a more comfortable and flexible itinerary.",
   "recReasonNotExpanded": "The recommendation is not expanded just because the traveller has more available days."
 }

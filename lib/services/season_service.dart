@@ -1,8 +1,12 @@
 import '../l10n/l10n.dart';
 
+enum Season { spring, monsoon, autumn, winter }
+
+enum Suitability { high, suitable, moderate, less }
+
 class SeasonResult {
-  final String season;
-  final String suitability;
+  final Season season;
+  final Suitability suitability;
   final String message;
 
   const SeasonResult({
@@ -17,115 +21,75 @@ class SeasonService {
     required String destination,
     required DateTime departureDate,
   }) {
-    final month = departureDate.month;
-
-    String season;
-
-    if (month >= 3 && month <= 5) {
-      season = 'Spring';
-    } else if (month >= 6 && month <= 8) {
-      season = 'Monsoon';
-    } else if (month >= 9 && month <= 11) {
-      season = 'Autumn';
-    } else {
-      season = 'Winter';
-    }
-
-    return _analyzeDestination(destination: destination, season: season);
+    return _analyzeDestination(
+      destination: destination,
+      season: seasonOfMonth(departureDate.month),
+    );
   }
+
+  static Season seasonOfMonth(int month) => switch (month) {
+    >= 3 && <= 5 => Season.spring,
+    >= 6 && <= 8 => Season.monsoon,
+    >= 9 && <= 11 => Season.autumn,
+    _ => Season.winter,
+  };
 
   static SeasonResult _analyzeDestination({
     required String destination,
-    required String season,
+    required Season season,
   }) {
     final l10n = appL10n;
     final label = l10n.season(season);
+    final favorable = season == Season.autumn || season == Season.spring;
+
+    SeasonResult result(Suitability suitability, String message) =>
+        SeasonResult(
+          season: season,
+          suitability: suitability,
+          message: message,
+        );
 
     switch (destination) {
       case 'Mustang':
-        if (season == 'Monsoon') {
-          return SeasonResult(
-            season: 'Monsoon',
-            suitability: 'Less Suitable',
-            message: l10n.seasonMsgMustangMonsoon,
-          );
+        if (season == Season.monsoon) {
+          return result(Suitability.less, l10n.seasonMsgMustangMonsoon);
         }
 
-        if (season == 'Autumn' || season == 'Spring') {
-          return SeasonResult(
-            season: season,
-            suitability: 'Highly Suitable',
-            message: l10n.seasonMsgMustangGood(label),
-          );
+        if (favorable) {
+          return result(Suitability.high, l10n.seasonMsgMustangGood(label));
         }
 
-        return SeasonResult(
-          season: season,
-          suitability: 'Moderately Suitable',
-          message: l10n.seasonMsgMustangWinter,
-        );
+        return result(Suitability.moderate, l10n.seasonMsgMustangWinter);
 
       case 'Pokhara':
-        if (season == 'Monsoon') {
-          return SeasonResult(
-            season: 'Monsoon',
-            suitability: 'Moderately Suitable',
-            message: l10n.seasonMsgPokharaMonsoon,
-          );
+        if (season == Season.monsoon) {
+          return result(Suitability.moderate, l10n.seasonMsgPokharaMonsoon);
         }
 
-        return SeasonResult(
-          season: season,
-          suitability: 'Suitable',
-          message: l10n.seasonMsgPokharaOk(label),
-        );
+        return result(Suitability.suitable, l10n.seasonMsgPokharaOk(label));
 
       case 'Chitwan':
-        if (season == 'Monsoon') {
-          return SeasonResult(
-            season: 'Monsoon',
-            suitability: 'Moderately Suitable',
-            message: l10n.seasonMsgChitwanMonsoon,
-          );
+        if (season == Season.monsoon) {
+          return result(Suitability.moderate, l10n.seasonMsgChitwanMonsoon);
         }
 
-        return SeasonResult(
-          season: season,
-          suitability: 'Suitable',
-          message: l10n.seasonMsgChitwanOk(label),
-        );
+        return result(Suitability.suitable, l10n.seasonMsgChitwanOk(label));
 
       case 'Everest':
       case 'Annapurna':
-        if (season == 'Monsoon') {
-          return SeasonResult(
-            season: 'Monsoon',
-            suitability: 'Less Suitable',
-            message: l10n.seasonMsgTrekMonsoon,
-          );
+        if (season == Season.monsoon) {
+          return result(Suitability.less, l10n.seasonMsgTrekMonsoon);
         }
 
-        if (season == 'Autumn' || season == 'Spring') {
-          return SeasonResult(
-            season: season,
-            suitability: 'Highly Suitable',
-            message: l10n.seasonMsgTrekGood(label),
-          );
+        if (favorable) {
+          return result(Suitability.high, l10n.seasonMsgTrekGood(label));
         }
 
-        return SeasonResult(
-          season: season,
-          suitability: 'Moderately Suitable',
-          message: l10n.seasonMsgTrekCold(label),
-        );
+        return result(Suitability.moderate, l10n.seasonMsgTrekCold(label));
 
       case 'Kathmandu':
       default:
-        return SeasonResult(
-          season: season,
-          suitability: 'Suitable',
-          message: l10n.seasonMsgKathmandu(label),
-        );
+        return result(Suitability.suitable, l10n.seasonMsgKathmandu(label));
     }
   }
 }

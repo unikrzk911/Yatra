@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yatra/l10n/l10n.dart';
 import 'package:yatra/models/travel_route_model.dart';
 import 'package:yatra/services/recommendation_service.dart';
 import 'package:yatra/services/season_service.dart';
@@ -29,7 +30,9 @@ Map<String, Object?> _case({
   final route = TravelRoute(
     boardingPoint: from,
     destination: destination,
-    segments: [RouteSegment(from: from, to: destination, transportation: 'Bus')],
+    segments: [
+      RouteSegment(from: from, to: destination, transportation: 'Bus'),
+    ],
   );
   final adults = travelType == 'Solo' ? 1 : 2;
   final result = RecommendationService.generate(
@@ -49,7 +52,11 @@ Map<String, Object?> _case({
   );
 
   return {
-    'season': [season.season, season.suitability, season.message],
+    'season': [
+      appL10n.season(season.season),
+      appL10n.suitability(season.suitability),
+      season.message,
+    ],
     'score': [result.overallScore, result.overallSuitability],
     'days': [result.minimumDays, result.maximumDays],
     'duration': [

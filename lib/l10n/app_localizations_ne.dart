@@ -65,9 +65,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get profileTitle => 'प्रोफाइल';
 
   @override
-  String get profileLogout => 'लगआउट';
-
-  @override
   String get authEmailRequired => 'इमेल आवश्यक छ';
 
   @override
@@ -255,16 +252,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get commonContinue => 'जारी राख्नुहोस्';
 
   @override
-  String get welcomeTitle => 'नेपाल पत्ता लगाउनुहोस्, एक पटकमा एउटा यात्रा।';
-
-  @override
-  String get welcomeSubtitle => 'नेपालभरको तपाईंको यात्रा यहाँबाट सुरु हुन्छ।';
-
-  @override
   String get commonStartPlanning => 'योजना सुरु गर्नुहोस्';
-
-  @override
-  String get welcomeLogIn => 'पहिल्यै खाता छ? लगइन गर्नुहोस्';
 
   @override
   String get commonPlanYourTrip => 'आफ्नो यात्राको योजना बनाउनुहोस्';
@@ -536,13 +524,6 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get offlineComing => 'अफलाइन सिंकसँगै आउँदैछ';
-
-  @override
-  String get offlineMaps => 'अफलाइन गुगल नक्सा';
-
-  @override
-  String get offlineMapsHint =>
-      'आपतकाल वा दुर्गम क्षेत्रमा इन्टरनेट बिना पनि चलोस् भनी आफ्नो गन्तव्यको गुगल नक्सा क्षेत्र डाउनलोड गर्नुहोस्।';
 
   @override
   String get offlineComingSoon => 'छिट्टै आउँदैछ';
@@ -858,17 +839,6 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String get touristTypeAsQuestion => 'तपाईं कुन रूपमा यात्रा गर्दै हुनुहुन्छ?';
-
-  @override
-  String get touristTypeAsHint =>
-      'तपाईंको यात्रालाई सबैभन्दा राम्रोसँग जनाउने विकल्प छान्नुहोस्।';
-
-  @override
-  String get touristTypeDomesticLong =>
-      'म आन्तरिक पर्यटकका रूपमा नेपालभित्र यात्रा गर्दैछु।';
-
-  @override
   String get budgetNotProvided => 'दिइएको छैन';
 
   @override
@@ -975,23 +945,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get commonContinueToRoute => 'रुट बिल्डरमा जानुहोस्';
 
   @override
-  String get transportHint =>
-      'यात्राको योजनाका लागि छानिएको गन्तव्यमा उपलब्ध यातायात विकल्पहरूबाट छान्नुहोस्।';
-
-  @override
-  String get transportOptions => 'उपलब्ध विकल्पहरू';
-
-  @override
-  String get transportOptionsHint => 'छान्न विकल्पमा थिच्नुहोस्।';
-
-  @override
-  String get transportNone =>
-      'यो गन्तव्यका लागि अहिलेसम्म कुनै यातायात विकल्प उपलब्ध छैन।';
-
-  @override
-  String get transportAvailable => 'उपलब्ध';
-
-  @override
   String get seasonSpring => 'वसन्त';
 
   @override
@@ -1002,9 +955,6 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get seasonWinter => 'हिउँद';
-
-  @override
-  String get seasonPeak => 'मुख्य';
 
   @override
   String get suitabilityHigh => 'धेरै उपयुक्त';
@@ -1082,23 +1032,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get seasonLabel => 'ऋतु';
 
   @override
-  String get placesSuggested => 'सुझाइएका ठाउँहरू';
-
-  @override
-  String get placesNone => 'यो गन्तव्यका लागि अहिलेसम्म कुनै ठाउँ उपलब्ध छैन।';
-
-  @override
-  String placesEntryFee(String fee) {
-    return 'प्रवेश शुल्क: $fee';
-  }
-
-  @override
   String get placesFree => 'निःशुल्क';
-
-  @override
-  String placesOpeningHoursValue(String hours) {
-    return 'खुल्ने समय: $hours';
-  }
 
   @override
   String get packageAbout => 'यो यात्राबारे';
@@ -2041,10 +1975,6 @@ class AppLocalizationsNe extends AppLocalizations {
       'मुस्ताङ यात्रामा परिवर्तनशील हिमाली मौसम र सडकको अवस्थालाई ध्यान दिनुपर्छ।';
 
   @override
-  String get recFactorFamily =>
-      'पारिवारिक यात्रामा थप आराम र लचिला गतिविधि राख्दा फाइदा हुन्छ।';
-
-  @override
   String get recFactorMonsoonMustang =>
       'मनसुनले मुस्ताङको सडक यात्रा र पहुँचमा असर गर्न सक्छ।';
 
@@ -2109,10 +2039,6 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get recReasonEverest =>
       'सगरमाथा यात्रामा पदयात्रा र अनुकूलनका लागि थप समय चाहिन्छ।';
-
-  @override
-  String get recReasonFamily =>
-      'पारिवारिक यात्राका लागि बढी आरामदायी र लचिलो यात्रा योजना राखिएको छ।';
 
   @override
   String get recReasonNotExpanded =>
