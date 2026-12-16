@@ -7,7 +7,8 @@ import '../../widgets/sos_action.dart';
 import '../../widgets/yatra_components.dart';
 
 /// Offline Access: guided Google Maps offline-area downloads for each
-/// destination, plus the offline features still on the roadmap.
+/// destination, what works offline today (cached trips), and what's still
+/// on the roadmap.
 class OfflineAccessScreen extends StatelessWidget {
   const OfflineAccessScreen({super.key});
 
@@ -46,13 +47,6 @@ class OfflineAccessScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
 
             _OfflineCard(
-              icon: Icons.route_outlined,
-              title: context.l10n.offlineSavedPlans,
-              description: context.l10n.offlineSavedPlansHint,
-              badge: context.l10n.offlineComingSoon,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            _OfflineCard(
               icon: Icons.emergency_outlined,
               title: context.l10n.offlineSos,
               description: context.l10n.offlineSosHint,
@@ -67,6 +61,10 @@ class OfflineAccessScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  _TodayRow(
+                    icon: Icons.check_circle_outline,
+                    text: context.l10n.offlineWorksTrips,
+                  ),
                   _TodayRow(
                     icon: Icons.check_circle_outline,
                     text: context.l10n.offlineWorksMaps,

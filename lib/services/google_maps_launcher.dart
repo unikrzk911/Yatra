@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/google_maps_queries.dart';
+import '../l10n/l10n.dart';
 
 /// Minimal Google Maps navigation integration.
 ///
@@ -134,9 +135,7 @@ class GoogleMapsLauncher {
 
     if (!opened && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Unable to open Google Maps on this device.'),
-        ),
+        SnackBar(content: Text(context.l10n.mapsOpenFailed)),
       );
     }
   }
@@ -146,20 +145,16 @@ class GoogleMapsLauncher {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Map & Offline Access'),
-          content: const Text(
-            'Yatra uses Google Maps for navigation. If you may travel '
-            'without internet, download the required area in Google Maps '
-            'before your trip for offline use.',
-          ),
+          title: Text(context.l10n.mapsOfflineTitle),
+          content: Text(context.l10n.mapsOfflineBody),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.commonCancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(dialogContext, true),
-              child: const Text('Open Google Maps'),
+              child: Text(context.l10n.mapsOpen),
             ),
           ],
         );

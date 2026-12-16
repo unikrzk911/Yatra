@@ -549,7 +549,7 @@ class _NoCoordinator extends StatelessWidget {
         if (canCancel) ...[
           const SizedBox(height: AppSpacing.lg),
           YatraSecondaryButton(
-            label: 'Cancel Booking Request',
+            label: context.l10n.bookingCancelRequest,
             icon: Icons.close,
             onPressed: onCancel,
           ),
@@ -587,14 +587,14 @@ class _CoordinatorTile extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.md),
-        YatraInfoRow(label: 'Phone', value: coordinator.phone),
-        YatraInfoRow(label: 'Email', value: coordinator.email),
+        YatraInfoRow(label: context.l10n.commonPhone, value: coordinator.phone),
+        YatraInfoRow(label: context.l10n.authEmail, value: coordinator.email),
         const SizedBox(height: AppSpacing.sm),
         Row(
           children: [
             Expanded(
               child: YatraSecondaryButton(
-                label: 'Call',
+                label: context.l10n.commonCall,
                 icon: Icons.call_outlined,
                 expanded: false,
                 onPressed: onCall,
@@ -603,7 +603,7 @@ class _CoordinatorTile extends StatelessWidget {
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: YatraSecondaryButton(
-                label: 'Email',
+                label: context.l10n.authEmail,
                 icon: Icons.mail_outline,
                 expanded: false,
                 onPressed: onEmail,

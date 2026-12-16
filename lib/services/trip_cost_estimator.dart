@@ -1,4 +1,5 @@
 import '../data/destination_cost_profiles.dart';
+import '../l10n/l10n.dart';
 import '../models/package_model.dart';
 import '../models/tourist_pricing.dart';
 import '../models/travel_route_model.dart';
@@ -422,11 +423,11 @@ class TripCostEstimator {
   static String verdictTitle(BudgetVerdict verdict) {
     switch (verdict) {
       case BudgetVerdict.insufficient:
-        return 'Budget Too Low';
+        return appL10n.budgetVerdictLow;
       case BudgetVerdict.suitable:
-        return 'Budget Sufficient';
+        return appL10n.budgetVerdictOk;
       case BudgetVerdict.excessive:
-        return 'Budget More Than Enough';
+        return appL10n.budgetVerdictHigh;
     }
   }
 
@@ -446,22 +447,19 @@ class TripCostEstimator {
       case BudgetVerdict.insufficient:
         final shortfall = estimate.total - budgetNpr;
         final shortfallDisplay = formatInCurrency(shortfall, currency);
-        return 'Your budget of $budgetDisplay is not enough for this trip. '
-            'The estimated total is $totalDisplay. '
-            'You are about $shortfallDisplay short. '
-            'Consider increasing your budget or reducing optional expenses.';
+        return appL10n.budgetMsgLow(
+          budgetDisplay,
+          totalDisplay,
+          shortfallDisplay,
+        );
 
       case BudgetVerdict.suitable:
-        return 'Your budget of $budgetDisplay is suitable for this trip '
-            '(estimated $totalDisplay). You have enough for the journey '
-            'and the recommended comfort level.';
+        return appL10n.budgetMsgOk(budgetDisplay, totalDisplay);
 
       case BudgetVerdict.excessive:
         final spare = budgetNpr - estimate.total;
         final spareDisplay = formatInCurrency(spare, currency);
-        return 'Your budget of $budgetDisplay exceeds the estimated '
-            '$totalDisplay by about $spareDisplay. '
-            'You have significant room for upgrades or extra activities.';
+        return appL10n.budgetMsgHigh(budgetDisplay, totalDisplay, spareDisplay);
     }
   }
 
@@ -504,10 +502,10 @@ class TripCostEstimator {
       currency,
     );
 
-    return 'Your budget is not enough for this trip.\n'
-        'Your budget: $budgetDisplay\n'
-        'Estimated minimum: $minimumDisplay\n'
-        'Additional amount needed: $shortfallDisplay.\n'
-        'Increase your budget or adjust your trip.';
+    return appL10n.budgetMinShortfall(
+      budgetDisplay,
+      minimumDisplay,
+      shortfallDisplay,
+    );
   }
 }

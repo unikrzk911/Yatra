@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
 import '../../models/package_model.dart';
+import '../../services/firestore_booking_service.dart';
 import '../../services/notification_service.dart';
 import '../../services/tourist_catalog_controller.dart';
 import '../../theme/app_theme.dart';
@@ -134,6 +135,10 @@ class _HomeScreenState extends State<HomeScreen> {
     // for injected test catalogs so widget tests stay off Firebase.
     if (widget.catalog == null) {
       unawaited(NotificationService.instance.register());
+
+      // Pull every booking into the offline cache now, so trips stay
+      // trackable in the mountains even if My Bookings was never opened.
+      FirestoreBookingService().getCurrentUserBookings().ignore();
     }
 
     // Production uses the shared app-level controller and refreshes when a new

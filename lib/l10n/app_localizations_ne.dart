@@ -532,7 +532,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get offlineIntro =>
-      'यी सुविधाहरू अफलाइन-सिंक चरणमा आउँदैछन्। यो स्क्रिन आगामी योजनाको झलक हो।';
+      'इन्टरनेट बिना पनि तपाईंका यात्राहरू चल्छन्। बुकिङपछि एक पटक इन्टरनेटमा Yatra खोल्नुहोस्, तपाईंका बुकिङ, यात्रा योजना र यात्राको प्रगति यो फोनमा सुरक्षित हुन्छन्।';
 
   @override
   String get offlineComing => 'अफलाइन सिंकसँगै आउँदैछ';
@@ -546,13 +546,6 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get offlineComingSoon => 'छिट्टै आउँदैछ';
-
-  @override
-  String get offlineSavedPlans => 'सुरक्षित यात्रा योजनाहरू';
-
-  @override
-  String get offlineSavedPlansHint =>
-      'डाटा बिना पनि आफ्ना यात्रा योजनाहरू पढ्न मिल्ने बनाउनुहोस् — मार्ग, बिसौनी, खर्च र बुकिङको अवस्था।';
 
   @override
   String get offlineSos => 'अफलाइन SOS डाटा';
@@ -574,6 +567,10 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get offlineWorksRoute => 'मार्ग अफलाइन बनाइन्छ, इन्टरनेट चाहिँदैन।';
+
+  @override
+  String get offlineWorksTrips =>
+      'मेरा बुकिङ, दिनअनुसार यात्रा योजना र यात्रा प्रगति अफलाइनमै खुल्छन्। अवस्था परिवर्तन इन्टरनेट जोडिएपछि सिंक हुन्छ।';
 
   @override
   String get commonTryAgain => 'फेरि प्रयास गर्नुहोस्';
@@ -1668,4 +1665,456 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get offlineMapsOpenFailed =>
       'गुगल नक्सा खोल्न सकिएन। प्ले स्टोरबाट इन्स्टल वा अद्यावधिक गर्नुहोस्।';
+
+  @override
+  String get sosConfirmTitle => 'आपतकालीन SOS पठाउने?';
+
+  @override
+  String get sosConfirmBody =>
+      'तपाईंको हालको स्थान र आपतकालीन सन्देश तपाईंको आपतकालीन सम्पर्कका लागि तयार गरिनेछ।';
+
+  @override
+  String get sosSend => 'SOS पठाउनुहोस्';
+
+  @override
+  String get bookingCancelRequest => 'बुकिङ अनुरोध रद्द गर्नुहोस्';
+
+  @override
+  String get commonCall => 'फोन गर्नुहोस्';
+
+  @override
+  String get mapsOpenFailed => 'यो फोनमा Google Maps खोल्न सकिएन।';
+
+  @override
+  String get mapsOfflineTitle => 'नक्सा र अफलाइन पहुँच';
+
+  @override
+  String get mapsOfflineBody =>
+      'Yatra ले बाटो देखाउन Google Maps प्रयोग गर्छ। इन्टरनेट बिना यात्रा गर्नुपर्ने हुन सक्छ भने, यात्राअघि नै Google Maps मा आवश्यक क्षेत्र अफलाइन प्रयोगका लागि डाउनलोड गर्नुहोस्।';
+
+  @override
+  String get mapsOpen => 'Google Maps खोल्नुहोस्';
+
+  @override
+  String get transportBus => 'बस';
+
+  @override
+  String get transportLocalBus => 'स्थानीय बस';
+
+  @override
+  String get transportFlight => 'हवाई उडान';
+
+  @override
+  String get transportJeep => 'जिप';
+
+  @override
+  String get transportMotorbike => 'मोटरसाइकल';
+
+  @override
+  String get transportPrivateVehicle => 'निजी सवारी';
+
+  @override
+  String get transportTrek => 'पदयात्रा';
+
+  @override
+  String get transportWalking => 'पैदल';
+
+  @override
+  String get transportTaxi => 'ट्याक्सी';
+
+  @override
+  String get localWalkingDesc => 'नजिकका आकर्षणहरू पैदल घुम्नुहोस्';
+
+  @override
+  String get localWalkingDetails =>
+      'छोटो दूरी र हिँड्न सजिलो क्षेत्रका लागि उत्तम';
+
+  @override
+  String get localBusDesc => 'स्थानीय सार्वजनिक बस सेवा प्रयोग गर्नुहोस्';
+
+  @override
+  String get localBusDetails => 'लामो स्थानीय यात्राका लागि सस्तो विकल्प';
+
+  @override
+  String get localTaxiDesc => 'आकर्षणहरूबीच ट्याक्सीमा यात्रा गर्नुहोस्';
+
+  @override
+  String get localTaxiDetails => 'स्थानीय घुमघामका लागि सजिलो र लचिलो';
+
+  @override
+  String get localMotorbikeDesc => 'मोटरसाइकलमा स्थानीय क्षेत्र घुम्नुहोस्';
+
+  @override
+  String get localMotorbikeDetails => 'अनुभवी चालकका लागि उपयुक्त';
+
+  @override
+  String get localPrivateDesc => 'निजी कार वा सवारीमा यात्रा गर्नुहोस्';
+
+  @override
+  String get localPrivateDetails => 'परिवार र समूहका लागि आरामदायी विकल्प';
+
+  @override
+  String routeLocalTransport(Object transport) {
+    return 'स्थानीय यातायात: $transport';
+  }
+
+  @override
+  String get routeNoTransport => 'कुनै यातायात छानिएको छैन';
+
+  @override
+  String routeExploreLocally(Object destination) {
+    return '$destination स्थानीय रूपमा घुम्नुहोस्';
+  }
+
+  @override
+  String get dayActivity => 'गतिविधि';
+
+  @override
+  String get dayUnknownAttraction => 'अज्ञात आकर्षण';
+
+  @override
+  String get dayRecommendedActivity => 'सिफारिस गरिएको गतिविधि';
+
+  @override
+  String dayExploreExtra(Object place) {
+    return '$place र वरपरको क्षेत्र आफ्नै गतिमा थप समय लिएर घुम्नुहोस्';
+  }
+
+  @override
+  String get dayEasyFamilyBreaks =>
+      'बारम्बार आराम गर्दै परिवारमैत्री सजिलो घुमघाम';
+
+  @override
+  String get dayRestVeryYoung =>
+      'सानो बच्चाका लागि उपयुक्त आराम दिन र हल्का अनुकूलन';
+
+  @override
+  String get dayEasySightseeing => 'सजिलो दृश्यावलोकन र परिवारमैत्री घुमघाम';
+
+  @override
+  String get dayRestChildren =>
+      'बालबालिकाका लागि उपयुक्त आराम, सजिलो घुमघाम र अनुकूलन';
+
+  @override
+  String get dayEverestAcclim => 'सगरमाथा क्षेत्रमा अनुकूलन, आराम र घुमघाम';
+
+  @override
+  String get dayNamche => 'नाम्चे बजार वरपर अनुकूलन र घुमघाम';
+
+  @override
+  String get dayTrekPrep => 'पदयात्राको तयारी र सगरमाथा क्षेत्रको घुमघाम';
+
+  @override
+  String get dayRestReturn => 'आराम, अनुकूलन र फर्कने यात्राको तयारी';
+
+  @override
+  String get dayFinalEverest =>
+      'सगरमाथा क्षेत्रको अन्तिम घुमघाम र पदयात्राको तयारी';
+
+  @override
+  String get dayEverestNext =>
+      'सगरमाथा क्षेत्र घुम्नुहोस् र अर्को चरणको तयारी गर्नुहोस्';
+
+  @override
+  String get dayRestFamilyBreaks =>
+      'आराम, परिवारमैत्री गतिविधि र बारम्बार विश्राम';
+
+  @override
+  String get dayEasyVeryYoung =>
+      'सानो बच्चाका लागि उपयुक्त सजिलो स्थानीय घुमघाम';
+
+  @override
+  String get dayEasyRegularRest =>
+      'सजिलो दृश्यावलोकन, परिवारमैत्री गतिविधि र नियमित आराम';
+
+  @override
+  String get dayRestGroup => 'समूहका लागि उपयुक्त आराम र सजिलो स्थानीय घुमघाम';
+
+  @override
+  String get budgetVerdictLow => 'बजेट अपुग';
+
+  @override
+  String get budgetVerdictOk => 'बजेट पर्याप्त';
+
+  @override
+  String get budgetVerdictHigh => 'बजेट आवश्यकभन्दा बढी';
+
+  @override
+  String budgetMsgLow(Object budget, Object total, Object shortfall) {
+    return 'तपाईंको $budget बजेट यो यात्राका लागि पुग्दैन। अनुमानित कुल खर्च $total हो। तपाईंलाई करिब $shortfall नपुग छ। बजेट बढाउने वा ऐच्छिक खर्च घटाउने विचार गर्नुहोस्।';
+  }
+
+  @override
+  String budgetMsgOk(Object budget, Object total) {
+    return 'तपाईंको $budget बजेट यो यात्राका लागि उपयुक्त छ (अनुमानित $total)। यात्रा र सिफारिस गरिएको सुविधास्तरका लागि पर्याप्त छ।';
+  }
+
+  @override
+  String budgetMsgHigh(Object budget, Object total, Object spare) {
+    return 'तपाईंको $budget बजेट अनुमानित $total भन्दा करिब $spare बढी छ। राम्रो सुविधा वा थप गतिविधिका लागि प्रशस्त ठाउँ छ।';
+  }
+
+  @override
+  String budgetMinShortfall(Object budget, Object minimum, Object shortfall) {
+    return 'तपाईंको बजेट यो यात्राका लागि पुग्दैन।\nतपाईंको बजेट: $budget\nअनुमानित न्यूनतम: $minimum\nथप चाहिने रकम: $shortfall।\nबजेट बढाउनुहोस् वा यात्रा मिलाउनुहोस्।';
+  }
+
+  @override
+  String get seasonMsgMustangMonsoon =>
+      'मनसुनमा वर्षा, कठिन सडक र पहिरोको सम्भावना हुन्छ। यात्राका लागि थप योजना चाहिन सक्छ।';
+
+  @override
+  String seasonMsgMustangGood(Object season) {
+    return '$season सामान्यतया मुस्ताङ घुम्न अनुकूल समय हो।';
+  }
+
+  @override
+  String get seasonMsgMustangWinter =>
+      'जाडोमा उच्च क्षेत्रमा धेरै चिसो र कठिन अवस्था हुन सक्छ। यात्राअघि स्थानीय अवस्था बुझ्नुहोस्।';
+
+  @override
+  String get seasonMsgPokharaMonsoon =>
+      'वर्षाले बाहिरी गतिविधि र दृश्यमा असर गर्न सक्छ। मौसम हेरेर गतिविधि योजना बनाउनुहोस्।';
+
+  @override
+  String seasonMsgPokharaOk(Object season) {
+    return '$season पोखरा घुम्न राम्रो समय हुन सक्छ। बाहिरी गतिविधिअघि मौसम हेर्नुहोस्।';
+  }
+
+  @override
+  String get seasonMsgChitwanMonsoon =>
+      'वर्षाले बाहिरी गतिविधि र सफारीमा असर गर्न सक्छ।';
+
+  @override
+  String seasonMsgChitwanOk(Object season) {
+    return '$season चितवन घुम्न उपयुक्त समय हुन सक्छ।';
+  }
+
+  @override
+  String get seasonMsgTrekMonsoon =>
+      'मनसुनमा वर्षा, बादल र बाटोको अवस्थाले पदयात्रा झन् कठिन बनाउन सक्छ।';
+
+  @override
+  String seasonMsgTrekGood(Object season) {
+    return '$season सामान्यतया पदयात्राका लागि अनुकूल समय हो। बाटो र मौसमको हालको अवस्था सधैं बुझ्नुहोस्।';
+  }
+
+  @override
+  String seasonMsgTrekCold(Object season) {
+    return '$season मा उच्च स्थानमा धेरै चिसो हुन सक्छ। तयारी र हालको मौसम जानकारी महत्त्वपूर्ण छ।';
+  }
+
+  @override
+  String seasonMsgKathmandu(Object season) {
+    return '$season काठमाडौं घुम्न उपयुक्त समय हुन सक्छ। बाहिरी गतिविधि योजना गर्दा मौसम हेर्नुहोस्।';
+  }
+
+  @override
+  String recDaysRange(Object minimum, Object maximum) {
+    return '$minimum-$maximum दिन';
+  }
+
+  @override
+  String recTripTitle(Object time) {
+    return 'सिफारिस गरिएको $time को यात्रा';
+  }
+
+  @override
+  String recDurationFor(Object destination, Object time) {
+    return '$destination का लागि हामी $time सिफारिस गर्छौं।';
+  }
+
+  @override
+  String get recDurationTooShortTitle => 'यात्राको अवधि धेरै छोटो छ';
+
+  @override
+  String get recDurationExtraTitle => 'तपाईंसँग थप दिनहरू छन्';
+
+  @override
+  String get recDurationTitle => 'सिफारिस गरिएको अवधि';
+
+  @override
+  String recDurationShort(Object selected, Object minimum, Object shortage) {
+    return 'तपाईंसँग $selected दिन छ, तर सिफारिस गरिएको यात्राका लागि कम्तीमा $minimum दिन चाहिन्छ। तपाईंलाई करिब $shortage दिन थप चाहिन्छ।';
+  }
+
+  @override
+  String recDurationLong(Object selected, Object minimum, Object extra) {
+    return 'तपाईंसँग $selected दिन छ। वास्तविक यात्रामा करिब $minimum दिन लाग्छ, बाँकी $extra दिन अन्य गन्तव्यका लागि उपलब्ध छन्।';
+  }
+
+  @override
+  String recDurationFits(Object selected) {
+    return 'तपाईंले छान्नुभएको $selected दिनको अवधि सिफारिस गरिएको यात्रा अवधिसँग मिल्छ।';
+  }
+
+  @override
+  String recRemainingNone(Object destination) {
+    return 'तपाईंले छान्नुभएको अवधि $destination का लागि सिफारिस गरिएको समयको नजिकै छ।';
+  }
+
+  @override
+  String recRemaining(
+    Object destination,
+    Object minimum,
+    Object remaining,
+    Object selected,
+  ) {
+    return '$destination यात्रामा करिब $minimum दिन लाग्छ। तपाईंको $selected दिनको यात्रामा $remaining दिन बाँकी छन्। यी दिनहरू $destination को यात्रा योजनामा थपिएका छैनन्। यिनलाई नेपालका अन्य गन्तव्य घुम्न प्रयोग गर्न सक्नुहुन्छ।';
+  }
+
+  @override
+  String get recScoreExcellent => 'उत्कृष्ट';
+
+  @override
+  String get recScoreVeryGood => 'धेरै राम्रो';
+
+  @override
+  String get recScoreGood => 'राम्रो';
+
+  @override
+  String get recScoreModerate => 'मध्यम';
+
+  @override
+  String get recScoreCaution => 'सावधानी आवश्यक';
+
+  @override
+  String get recFactorIntl =>
+      'अन्तर्राष्ट्रिय यात्रुहरूलाई नेपालको स्थानीय यातायात, अनुकूलन र यात्राको अवस्थामा थप ध्यान चाहिन सक्छ भन्ने कुरा सिफारिसले विचार गरेको छ।';
+
+  @override
+  String get recFactorDomestic =>
+      'आन्तरिक यात्रुहरू नेपालभित्रै यात्रा गर्दै छन् र स्थानीय यात्राको अवस्थासँग परिचित हुन सक्छन् भन्ने कुरा सिफारिसले विचार गरेको छ।';
+
+  @override
+  String get recFactorSeason =>
+      'यात्राको उपयुक्तता छानिएको मौसम र गन्तव्यमा आधारित छ।';
+
+  @override
+  String get recFactorRoute =>
+      'छानिएको मार्ग र यातायात यात्राको हिसाबमा समावेश छन्।';
+
+  @override
+  String recFactorGroup(Object adults, Object children) {
+    return 'यात्रा समूहमा $adults वयस्क र $children बालबालिका छन्।';
+  }
+
+  @override
+  String get recFactorVeryYoung =>
+      'सानो बच्चाका लागि सजिला गतिविधि, छोटो घुमघाम र थप आरामलाई प्राथमिकता दिएर यात्रा योजना मिलाइएको छ।';
+
+  @override
+  String get recFactorChild =>
+      'बच्चाको उमेर हेरेर परिवारमैत्री गतिविधि, मध्यम घुमघाम र नियमित आरामलाई प्राथमिकता दिइएको छ।';
+
+  @override
+  String get recFactorOlderChild =>
+      'बच्चाको उमेर हेरेर मध्यम घुमघामका धेरै विकल्प राखिएका छन्।';
+
+  @override
+  String get recFactorTeen =>
+      'किशोरकिशोरीको उमेर हेरेर गतिविधि र घुमघाममा बढी लचिलोपन दिइएको छ।';
+
+  @override
+  String recFactorChildAges(Object ages) {
+    return 'सिफारिसले विचार गरेका बालबालिकाका उमेरहरू: $ages।';
+  }
+
+  @override
+  String get recFactorAdults =>
+      'सबै यात्रु वयस्क भएकाले यात्रा योजनामा बढी लचिलो घुमघाम तालिका राख्न सकिन्छ।';
+
+  @override
+  String get recFactorSenior =>
+      'ज्येष्ठ यात्रुहरूका लागि सजिला गतिविधि र आरामको समय राखिएको छ।';
+
+  @override
+  String get recFactorGroupSupport =>
+      'समूहमा यात्रा गर्दा बाटोमा थप सहयोग पाइन्छ।';
+
+  @override
+  String get recFactorSolo =>
+      'एक्लै यात्रा गर्दा यातायात र सुरक्षामा थप ध्यान चाहिन्छ।';
+
+  @override
+  String get recFactorMustang =>
+      'मुस्ताङ यात्रामा परिवर्तनशील हिमाली मौसम र सडकको अवस्थालाई ध्यान दिनुपर्छ।';
+
+  @override
+  String get recFactorFamily =>
+      'पारिवारिक यात्रामा थप आराम र लचिला गतिविधि राख्दा फाइदा हुन्छ।';
+
+  @override
+  String get recFactorMonsoonMustang =>
+      'मनसुनले मुस्ताङको सडक यात्रा र पहुँचमा असर गर्न सक्छ।';
+
+  @override
+  String get recReasonIntl =>
+      'सिफारिसले नेपाल आउने अन्तर्राष्ट्रिय यात्रुहरूको आवश्यकता, स्थानीय यात्राको अवस्था र अनुकूलनलाई विचार गरेको छ।';
+
+  @override
+  String get recReasonDomestic =>
+      'आन्तरिक यात्रुहरू नेपालभित्रै यात्रा गर्दै छन् र स्थानीय यात्राको अवस्थासँग बढी परिचित हुन सक्छन् भन्ने कुरा सिफारिसले विचार गरेको छ।';
+
+  @override
+  String recReasonGroup(Object adults, Object children) {
+    return 'यो यात्रा $adults वयस्क र $children बालबालिकाका लागि योजना गरिएको हो।';
+  }
+
+  @override
+  String recReasonVeryYoung(Object age) {
+    return 'सबैभन्दा सानो बच्चा $age वर्षको भएकाले सजिला गतिविधि, छोटो घुमघाम र थप आरामलाई प्राथमिकता दिइएको छ।';
+  }
+
+  @override
+  String recReasonYoung(Object age) {
+    return 'सबैभन्दा सानो बच्चा $age वर्षको भएकाले परिवारमैत्री गतिविधि र नियमित आरामलाई प्राथमिकता दिइएको छ।';
+  }
+
+  @override
+  String recReasonOlder(Object age) {
+    return 'सबैभन्दा सानो बच्चा $age वर्षको भएकाले मध्यम घुमघामका धेरै विकल्प राखिएका छन्।';
+  }
+
+  @override
+  String recReasonTeen(Object age) {
+    return '१८ वर्षमुनिका सबैभन्दा सानो यात्रु $age वर्षको भएकाले गतिविधिमा बढी लचिलोपन दिइएको छ।';
+  }
+
+  @override
+  String recReasonChildAges(Object ages) {
+    return 'विचार गरिएका बालबालिकाका उमेर: $ages।';
+  }
+
+  @override
+  String get recReasonRoute =>
+      'सिफारिस गरिएको अवधि तपाईंको वास्तविक यात्रा मार्गबाट हिसाब गरिएको हो।';
+
+  @override
+  String get recReasonSeparate =>
+      'यातायातको समय र गन्तव्य घुम्ने समय छुट्टाछुट्टै हिसाब गरिएको छ।';
+
+  @override
+  String get recReasonRoundTrip =>
+      'तपाईंको दोहोरो यात्रामा जाने र फर्कने दुवै यात्रा समावेश छन्।';
+
+  @override
+  String get recReasonOneWay =>
+      'तपाईंको एकतर्फी यात्रामा फर्कने यात्रा नजोडी गन्तव्यसम्मको यात्रा मात्र हिसाब गरिएको छ।';
+
+  @override
+  String get recReasonMustang =>
+      'जोमसोम, कागबेनी र मार्फाजस्ता आकर्षण घुम्न मुस्ताङमा थप समय चाहिन्छ।';
+
+  @override
+  String get recReasonEverest =>
+      'सगरमाथा यात्रामा पदयात्रा र अनुकूलनका लागि थप समय चाहिन्छ।';
+
+  @override
+  String get recReasonFamily =>
+      'पारिवारिक यात्राका लागि बढी आरामदायी र लचिलो यात्रा योजना राखिएको छ।';
+
+  @override
+  String get recReasonNotExpanded =>
+      'यात्रुसँग धेरै दिन उपलब्ध भएकै कारण सिफारिस लम्ब्याइएको छैन।';
 }

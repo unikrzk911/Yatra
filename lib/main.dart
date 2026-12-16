@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -25,6 +26,14 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  // Offline trip tracking: Firestore's on-device cache serves the profile,
+  // bookings and itineraries without a connection. Unlimited so a booked trip
+  // is never evicted mid-journey.
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: true,
+    cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
+  );
 
   // App Check attests that requests come from this app. Debug builds use the
   // debug provider (register the token printed in logcat in the Firebase
@@ -107,7 +116,9 @@ class _YatraAppState extends State<YatraApp> {
         child: ListenableBuilder(
           listenable: _profileSession,
           builder: (context, _) => MaterialApp(
-            locale: localeForLanguage(_profileSession.profile?.language),
+            locale: useAppLocale(
+              localeForLanguage(_profileSession.profile?.language),
+            ),
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             debugShowCheckedModeBanner: false,

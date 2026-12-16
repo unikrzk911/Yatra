@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../screens/sos/sos_screen.dart';
 import '../theme/app_theme.dart';
 
@@ -31,21 +32,20 @@ Future<void> confirmSosAndOpen(BuildContext context) async {
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      title: const Text('Send Emergency SOS?'),
-      content: const Text(
-        'Your current location and emergency message will be prepared for '
-        'your emergency contact.',
+      title: Text(context.l10n.sosConfirmTitle),
+      content: Text(
+        context.l10n.sosConfirmBody,
         textAlign: TextAlign.center,
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialogContext, false),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.commonCancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(dialogContext, true),
           style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
-          child: const Text('Send SOS'),
+          child: Text(context.l10n.sosSend),
         ),
       ],
     ),

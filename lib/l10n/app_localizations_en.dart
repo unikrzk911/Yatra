@@ -538,7 +538,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineIntro =>
-      'These features are coming with the offline-sync phase. This screen is a preview of the roadmap.';
+      'Your trips keep working without internet. Open Yatra once on a connection after booking, and your bookings, itineraries and trip progress are saved on this phone.';
 
   @override
   String get offlineComing => 'Coming with Offline Sync';
@@ -552,13 +552,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineComingSoon => 'Coming soon';
-
-  @override
-  String get offlineSavedPlans => 'Saved Tour Plans';
-
-  @override
-  String get offlineSavedPlansHint =>
-      'Keep your generated itineraries readable without data — route, stops, costs and your booked itinerary status.';
 
   @override
   String get offlineSos => 'Offline SOS Data';
@@ -580,6 +573,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get offlineWorksRoute =>
       'Route is generated offline, no connection needed.';
+
+  @override
+  String get offlineWorksTrips =>
+      'My Bookings, day-by-day itineraries and the trip progress bar open offline. Status changes sync when you reconnect.';
 
   @override
   String get commonTryAgain => 'Try Again';
@@ -1713,4 +1710,465 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get offlineMapsOpenFailed =>
       'Could not open Google Maps. Install or update it from the Play Store.';
+
+  @override
+  String get sosConfirmTitle => 'Send Emergency SOS?';
+
+  @override
+  String get sosConfirmBody =>
+      'Your current location and emergency message will be prepared for your emergency contact.';
+
+  @override
+  String get sosSend => 'Send SOS';
+
+  @override
+  String get bookingCancelRequest => 'Cancel Booking Request';
+
+  @override
+  String get commonCall => 'Call';
+
+  @override
+  String get mapsOpenFailed => 'Unable to open Google Maps on this device.';
+
+  @override
+  String get mapsOfflineTitle => 'Map & Offline Access';
+
+  @override
+  String get mapsOfflineBody =>
+      'Yatra uses Google Maps for navigation. If you may travel without internet, download the required area in Google Maps before your trip for offline use.';
+
+  @override
+  String get mapsOpen => 'Open Google Maps';
+
+  @override
+  String get transportBus => 'Bus';
+
+  @override
+  String get transportLocalBus => 'Local Bus';
+
+  @override
+  String get transportFlight => 'Flight';
+
+  @override
+  String get transportJeep => 'Jeep';
+
+  @override
+  String get transportMotorbike => 'Motorbike';
+
+  @override
+  String get transportPrivateVehicle => 'Private Vehicle';
+
+  @override
+  String get transportTrek => 'Trek';
+
+  @override
+  String get transportWalking => 'Walking';
+
+  @override
+  String get transportTaxi => 'Taxi';
+
+  @override
+  String get localWalkingDesc => 'Explore nearby attractions on foot';
+
+  @override
+  String get localWalkingDetails =>
+      'Best for short distances and walking-friendly areas';
+
+  @override
+  String get localBusDesc => 'Use local public bus services';
+
+  @override
+  String get localBusDetails =>
+      'Budget-friendly option for longer local journeys';
+
+  @override
+  String get localTaxiDesc => 'Travel between attractions by taxi';
+
+  @override
+  String get localTaxiDetails =>
+      'Convenient and flexible for local sightseeing';
+
+  @override
+  String get localMotorbikeDesc => 'Explore locally by motorbike';
+
+  @override
+  String get localMotorbikeDetails => 'Suitable for experienced riders';
+
+  @override
+  String get localPrivateDesc => 'Travel in a private car or vehicle';
+
+  @override
+  String get localPrivateDetails =>
+      'Comfortable option for families and groups';
+
+  @override
+  String routeLocalTransport(Object transport) {
+    return 'Local Transportation: $transport';
+  }
+
+  @override
+  String get routeNoTransport => 'No transportation selected';
+
+  @override
+  String routeExploreLocally(Object destination) {
+    return 'Explore $destination Locally';
+  }
+
+  @override
+  String get dayActivity => 'Activity';
+
+  @override
+  String get dayUnknownAttraction => 'Unknown attraction';
+
+  @override
+  String get dayRecommendedActivity => 'Recommended activity';
+
+  @override
+  String dayExploreExtra(Object place) {
+    return 'Spend extra time exploring $place and its surroundings at your own pace';
+  }
+
+  @override
+  String get dayEasyFamilyBreaks =>
+      'Easy family-friendly exploration with frequent rest breaks';
+
+  @override
+  String get dayRestVeryYoung =>
+      'Rest day and light acclimatization suitable for a very young child';
+
+  @override
+  String get dayEasySightseeing =>
+      'Easy sightseeing and family-friendly exploration';
+
+  @override
+  String get dayRestChildren =>
+      'Rest, easy exploration and acclimatization suitable for children';
+
+  @override
+  String get dayEverestAcclim =>
+      'Acclimatization, rest and exploration of the Everest region';
+
+  @override
+  String get dayNamche =>
+      'Acclimatization and exploration around Namche Bazaar';
+
+  @override
+  String get dayTrekPrep =>
+      'Trekking preparation and exploration of the Everest region';
+
+  @override
+  String get dayRestReturn =>
+      'Rest, acclimatization and preparation for the return journey';
+
+  @override
+  String get dayFinalEverest =>
+      'Final Everest region exploration and trek preparation';
+
+  @override
+  String get dayEverestNext =>
+      'Explore the Everest region and prepare for the next stage';
+
+  @override
+  String get dayRestFamilyBreaks =>
+      'Rest, family-friendly activities and frequent breaks';
+
+  @override
+  String get dayEasyVeryYoung =>
+      'Easy local exploration suitable for a very young child';
+
+  @override
+  String get dayEasyRegularRest =>
+      'Easy sightseeing, family-friendly activities and regular rest breaks';
+
+  @override
+  String get dayRestGroup =>
+      'Rest and easy local exploration suitable for the group';
+
+  @override
+  String get budgetVerdictLow => 'Budget Too Low';
+
+  @override
+  String get budgetVerdictOk => 'Budget Sufficient';
+
+  @override
+  String get budgetVerdictHigh => 'Budget More Than Enough';
+
+  @override
+  String budgetMsgLow(Object budget, Object total, Object shortfall) {
+    return 'Your budget of $budget is not enough for this trip. The estimated total is $total. You are about $shortfall short. Consider increasing your budget or reducing optional expenses.';
+  }
+
+  @override
+  String budgetMsgOk(Object budget, Object total) {
+    return 'Your budget of $budget is suitable for this trip (estimated $total). You have enough for the journey and the recommended comfort level.';
+  }
+
+  @override
+  String budgetMsgHigh(Object budget, Object total, Object spare) {
+    return 'Your budget of $budget exceeds the estimated $total by about $spare. You have significant room for upgrades or extra activities.';
+  }
+
+  @override
+  String budgetMinShortfall(Object budget, Object minimum, Object shortfall) {
+    return 'Your budget is not enough for this trip.\nYour budget: $budget\nEstimated minimum: $minimum\nAdditional amount needed: $shortfall.\nIncrease your budget or adjust your trip.';
+  }
+
+  @override
+  String get seasonMsgMustangMonsoon =>
+      'Monsoon can bring rainfall, difficult road conditions and possible landslides. Travel may require extra planning.';
+
+  @override
+  String seasonMsgMustangGood(Object season) {
+    return '$season is generally a favorable period for visiting Mustang.';
+  }
+
+  @override
+  String get seasonMsgMustangWinter =>
+      'Winter can bring colder temperatures and challenging conditions in higher areas. Check local conditions before travelling.';
+
+  @override
+  String get seasonMsgPokharaMonsoon =>
+      'Rain may affect outdoor activities and visibility. Plan activities with weather conditions in mind.';
+
+  @override
+  String seasonMsgPokharaOk(Object season) {
+    return '$season can be a good time to visit Pokhara. Check the weather before outdoor activities.';
+  }
+
+  @override
+  String get seasonMsgChitwanMonsoon =>
+      'Rain can affect outdoor activities and safari conditions.';
+
+  @override
+  String seasonMsgChitwanOk(Object season) {
+    return '$season can be a suitable period for visiting Chitwan.';
+  }
+
+  @override
+  String get seasonMsgTrekMonsoon =>
+      'Rain, clouds and trail conditions can make trekking more challenging during monsoon.';
+
+  @override
+  String seasonMsgTrekGood(Object season) {
+    return '$season is generally a favorable trekking period. Always check current trail and weather conditions.';
+  }
+
+  @override
+  String seasonMsgTrekCold(Object season) {
+    return '$season may bring colder conditions at higher elevations. Preparation and current weather information are important.';
+  }
+
+  @override
+  String seasonMsgKathmandu(Object season) {
+    return '$season can be a suitable time to explore Kathmandu. Check the weather when planning outdoor activities.';
+  }
+
+  @override
+  String recDaysRange(Object minimum, Object maximum) {
+    return '$minimum-$maximum days';
+  }
+
+  @override
+  String recTripTitle(Object time) {
+    return 'Recommended $time Trip';
+  }
+
+  @override
+  String recDurationFor(Object destination, Object time) {
+    return 'For $destination, we recommend $time.';
+  }
+
+  @override
+  String get recDurationTooShortTitle => 'Trip Duration Is Too Short';
+
+  @override
+  String get recDurationExtraTitle => 'You Have Extra Days';
+
+  @override
+  String get recDurationTitle => 'Recommended Duration';
+
+  @override
+  String recDurationShort(Object selected, Object minimum, Object shortage) {
+    return 'You have $selected day(s), but the recommended trip needs at least $minimum days. You need approximately $shortage more day(s).';
+  }
+
+  @override
+  String recDurationLong(Object selected, Object minimum, Object extra) {
+    return 'You have $selected day(s). The actual journey uses about $minimum day(s), leaving $extra extra day(s) available for other destinations.';
+  }
+
+  @override
+  String recDurationFits(Object selected) {
+    return 'Your selected $selected-day duration fits the recommended travel duration.';
+  }
+
+  @override
+  String recRemainingNone(Object destination) {
+    return 'Your selected duration is already close to the recommended time for $destination.';
+  }
+
+  @override
+  String recRemaining(
+    Object destination,
+    Object minimum,
+    Object remaining,
+    Object selected,
+  ) {
+    return 'The $destination journey uses about $minimum day(s). You have $remaining remaining day(s) from your $selected-day trip. These days are not added to the $destination itinerary. You can use them to explore other destinations in Nepal.';
+  }
+
+  @override
+  String get recScoreExcellent => 'Excellent';
+
+  @override
+  String get recScoreVeryGood => 'Very Good';
+
+  @override
+  String get recScoreGood => 'Good';
+
+  @override
+  String get recScoreModerate => 'Moderate';
+
+  @override
+  String get recScoreCaution => 'Needs Caution';
+
+  @override
+  String get recFactorIntl =>
+      'The recommendation considers that international travellers may need additional attention to local transportation, acclimatization and travel conditions in Nepal.';
+
+  @override
+  String get recFactorDomestic =>
+      'The recommendation considers that domestic travellers are travelling within Nepal and may already be familiar with local travel conditions.';
+
+  @override
+  String get recFactorSeason =>
+      'Travel suitability is based on the selected season and destination.';
+
+  @override
+  String get recFactorRoute =>
+      'The selected route and transportation are included in the trip calculation.';
+
+  @override
+  String recFactorGroup(Object adults, Object children) {
+    return 'The travelling group contains $adults adult(s) and $children child(ren).';
+  }
+
+  @override
+  String get recFactorVeryYoung =>
+      'The itinerary is adjusted for a very young child by prioritizing easier activities, shorter sightseeing periods and additional rest.';
+
+  @override
+  String get recFactorChild =>
+      'The itinerary considers the child age by prioritizing family-friendly activities, moderate sightseeing and regular rest.';
+
+  @override
+  String get recFactorOlderChild =>
+      'The itinerary considers the child age and allows a wider range of moderate sightseeing activities.';
+
+  @override
+  String get recFactorTeen =>
+      'The itinerary considers the teenager age and allows greater flexibility for activities and sightseeing.';
+
+  @override
+  String recFactorChildAges(Object ages) {
+    return 'The individual child ages considered by the recommendation are: $ages.';
+  }
+
+  @override
+  String get recFactorAdults =>
+      'All travellers are adults, so the itinerary can use a more flexible sightseeing schedule.';
+
+  @override
+  String get recFactorSenior =>
+      'The itinerary considers senior travellers by allowing easier activities and rest periods.';
+
+  @override
+  String get recFactorGroupSupport =>
+      'Travelling as a group can provide additional support during the journey.';
+
+  @override
+  String get recFactorSolo =>
+      'Solo travel requires additional attention to transportation and safety.';
+
+  @override
+  String get recFactorMustang =>
+      'Mustang travel should account for changing mountain weather and road conditions.';
+
+  @override
+  String get recFactorFamily =>
+      'Family travel benefits from allowing additional rest and flexible activities.';
+
+  @override
+  String get recFactorMonsoonMustang =>
+      'Monsoon conditions may affect Mustang road travel and accessibility.';
+
+  @override
+  String get recReasonIntl =>
+      'The recommendation considers the needs of international travellers visiting Nepal, including local travel conditions and acclimatization.';
+
+  @override
+  String get recReasonDomestic =>
+      'The recommendation considers that domestic travellers are travelling within Nepal and may have greater familiarity with local travel conditions.';
+
+  @override
+  String recReasonGroup(Object adults, Object children) {
+    return 'The trip is planned for $adults adult(s) and $children child(ren).';
+  }
+
+  @override
+  String recReasonVeryYoung(Object age) {
+    return 'The youngest child is $age years old, so the itinerary prioritizes easy activities, shorter sightseeing periods and additional rest.';
+  }
+
+  @override
+  String recReasonYoung(Object age) {
+    return 'The youngest child is $age years old, so the itinerary prioritizes family-friendly activities and regular rest.';
+  }
+
+  @override
+  String recReasonOlder(Object age) {
+    return 'The youngest child is $age years old, allowing a wider range of moderate sightseeing activities.';
+  }
+
+  @override
+  String recReasonTeen(Object age) {
+    return 'The youngest traveller under 18 is $age years old, so the itinerary allows greater flexibility for activities.';
+  }
+
+  @override
+  String recReasonChildAges(Object ages) {
+    return 'Individual child ages considered: $ages.';
+  }
+
+  @override
+  String get recReasonRoute =>
+      'The recommended duration is calculated from your actual travel route.';
+
+  @override
+  String get recReasonSeparate =>
+      'Transportation time and destination exploration time are calculated separately.';
+
+  @override
+  String get recReasonRoundTrip =>
+      'Your round-trip selection includes both the outbound and return journeys.';
+
+  @override
+  String get recReasonOneWay =>
+      'Your one-way selection calculates the journey to the destination without adding a return journey.';
+
+  @override
+  String get recReasonMustang =>
+      'Mustang requires additional time to explore attractions such as Jomsom, Kagbeni and Marpha.';
+
+  @override
+  String get recReasonEverest =>
+      'Everest trips require additional time for trekking and acclimatization.';
+
+  @override
+  String get recReasonFamily =>
+      'Family travel is considered with a more comfortable and flexible itinerary.';
+
+  @override
+  String get recReasonNotExpanded =>
+      'The recommendation is not expanded just because the traveller has more available days.';
 }

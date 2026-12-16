@@ -1,3 +1,5 @@
+import '../l10n/l10n.dart';
+
 class SeasonResult {
   final String season;
   final String suitability;
@@ -36,14 +38,17 @@ class SeasonService {
     required String destination,
     required String season,
   }) {
+    final l10n = appL10n;
+    final label = l10n.season(season);
+
     switch (destination) {
       case 'Mustang':
         if (season == 'Monsoon') {
-          return const SeasonResult(
+          return SeasonResult(
             season: 'Monsoon',
             suitability: 'Less Suitable',
             message:
-                'Monsoon can bring rainfall, difficult road conditions and possible landslides. Travel may require extra planning.',
+                l10n.seasonMsgMustangMonsoon,
           );
         }
 
@@ -52,7 +57,7 @@ class SeasonService {
             season: season,
             suitability: 'Highly Suitable',
             message:
-                '$season is generally a favorable period for visiting Mustang.',
+                l10n.seasonMsgMustangGood(label),
           );
         }
 
@@ -60,16 +65,16 @@ class SeasonService {
           season: season,
           suitability: 'Moderately Suitable',
           message:
-              'Winter can bring colder temperatures and challenging conditions in higher areas. Check local conditions before travelling.',
+              l10n.seasonMsgMustangWinter,
         );
 
       case 'Pokhara':
         if (season == 'Monsoon') {
-          return const SeasonResult(
+          return SeasonResult(
             season: 'Monsoon',
             suitability: 'Moderately Suitable',
             message:
-                'Rain may affect outdoor activities and visibility. Plan activities with weather conditions in mind.',
+                l10n.seasonMsgPokharaMonsoon,
           );
         }
 
@@ -77,33 +82,33 @@ class SeasonService {
           season: season,
           suitability: 'Suitable',
           message:
-              '$season can be a good time to visit Pokhara. Check the weather before outdoor activities.',
+              l10n.seasonMsgPokharaOk(label),
         );
 
       case 'Chitwan':
         if (season == 'Monsoon') {
-          return const SeasonResult(
+          return SeasonResult(
             season: 'Monsoon',
             suitability: 'Moderately Suitable',
             message:
-                'Rain can affect outdoor activities and safari conditions.',
+                l10n.seasonMsgChitwanMonsoon,
           );
         }
 
         return SeasonResult(
           season: season,
           suitability: 'Suitable',
-          message: '$season can be a suitable period for visiting Chitwan.',
+          message: l10n.seasonMsgChitwanOk(label),
         );
 
       case 'Everest':
       case 'Annapurna':
         if (season == 'Monsoon') {
-          return const SeasonResult(
+          return SeasonResult(
             season: 'Monsoon',
             suitability: 'Less Suitable',
             message:
-                'Rain, clouds and trail conditions can make trekking more challenging during monsoon.',
+                l10n.seasonMsgTrekMonsoon,
           );
         }
 
@@ -112,7 +117,7 @@ class SeasonService {
             season: season,
             suitability: 'Highly Suitable',
             message:
-                '$season is generally a favorable trekking period. Always check current trail and weather conditions.',
+                l10n.seasonMsgTrekGood(label),
           );
         }
 
@@ -120,7 +125,7 @@ class SeasonService {
           season: season,
           suitability: 'Moderately Suitable',
           message:
-              '$season may bring colder conditions at higher elevations. Preparation and current weather information are important.',
+              l10n.seasonMsgTrekCold(label),
         );
 
       case 'Kathmandu':
@@ -129,7 +134,7 @@ class SeasonService {
           season: season,
           suitability: 'Suitable',
           message:
-              '$season can be a suitable time to explore Kathmandu. Check the weather when planning outdoor activities.',
+              l10n.seasonMsgKathmandu(label),
         );
     }
   }

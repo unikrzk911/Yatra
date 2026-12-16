@@ -1052,7 +1052,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineIntro.
   ///
   /// In en, this message translates to:
-  /// **'These features are coming with the offline-sync phase. This screen is a preview of the roadmap.'**
+  /// **'Your trips keep working without internet. Open Yatra once on a connection after booking, and your bookings, itineraries and trip progress are saved on this phone.'**
   String get offlineIntro;
 
   /// No description provided for @offlineComing.
@@ -1078,18 +1078,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming soon'**
   String get offlineComingSoon;
-
-  /// No description provided for @offlineSavedPlans.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved Tour Plans'**
-  String get offlineSavedPlans;
-
-  /// No description provided for @offlineSavedPlansHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep your generated itineraries readable without data — route, stops, costs and your booked itinerary status.'**
-  String get offlineSavedPlansHint;
 
   /// No description provided for @offlineSos.
   ///
@@ -1126,6 +1114,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Route is generated offline, no connection needed.'**
   String get offlineWorksRoute;
+
+  /// No description provided for @offlineWorksTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'My Bookings, day-by-day itineraries and the trip progress bar open offline. Status changes sync when you reconnect.'**
+  String get offlineWorksTrips;
 
   /// No description provided for @commonTryAgain.
   ///
@@ -3022,6 +3016,707 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open Google Maps. Install or update it from the Play Store.'**
   String get offlineMapsOpenFailed;
+
+  /// No description provided for @sosConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Emergency SOS?'**
+  String get sosConfirmTitle;
+
+  /// No description provided for @sosConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current location and emergency message will be prepared for your emergency contact.'**
+  String get sosConfirmBody;
+
+  /// No description provided for @sosSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send SOS'**
+  String get sosSend;
+
+  /// No description provided for @bookingCancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Booking Request'**
+  String get bookingCancelRequest;
+
+  /// No description provided for @commonCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get commonCall;
+
+  /// No description provided for @mapsOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open Google Maps on this device.'**
+  String get mapsOpenFailed;
+
+  /// No description provided for @mapsOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Map & Offline Access'**
+  String get mapsOfflineTitle;
+
+  /// No description provided for @mapsOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Yatra uses Google Maps for navigation. If you may travel without internet, download the required area in Google Maps before your trip for offline use.'**
+  String get mapsOfflineBody;
+
+  /// No description provided for @mapsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Google Maps'**
+  String get mapsOpen;
+
+  /// No description provided for @transportBus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus'**
+  String get transportBus;
+
+  /// No description provided for @transportLocalBus.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Bus'**
+  String get transportLocalBus;
+
+  /// No description provided for @transportFlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight'**
+  String get transportFlight;
+
+  /// No description provided for @transportJeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Jeep'**
+  String get transportJeep;
+
+  /// No description provided for @transportMotorbike.
+  ///
+  /// In en, this message translates to:
+  /// **'Motorbike'**
+  String get transportMotorbike;
+
+  /// No description provided for @transportPrivateVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private Vehicle'**
+  String get transportPrivateVehicle;
+
+  /// No description provided for @transportTrek.
+  ///
+  /// In en, this message translates to:
+  /// **'Trek'**
+  String get transportTrek;
+
+  /// No description provided for @transportWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking'**
+  String get transportWalking;
+
+  /// No description provided for @transportTaxi.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxi'**
+  String get transportTaxi;
+
+  /// No description provided for @localWalkingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore nearby attractions on foot'**
+  String get localWalkingDesc;
+
+  /// No description provided for @localWalkingDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Best for short distances and walking-friendly areas'**
+  String get localWalkingDetails;
+
+  /// No description provided for @localBusDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Use local public bus services'**
+  String get localBusDesc;
+
+  /// No description provided for @localBusDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget-friendly option for longer local journeys'**
+  String get localBusDetails;
+
+  /// No description provided for @localTaxiDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel between attractions by taxi'**
+  String get localTaxiDesc;
+
+  /// No description provided for @localTaxiDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Convenient and flexible for local sightseeing'**
+  String get localTaxiDetails;
+
+  /// No description provided for @localMotorbikeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore locally by motorbike'**
+  String get localMotorbikeDesc;
+
+  /// No description provided for @localMotorbikeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Suitable for experienced riders'**
+  String get localMotorbikeDetails;
+
+  /// No description provided for @localPrivateDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel in a private car or vehicle'**
+  String get localPrivateDesc;
+
+  /// No description provided for @localPrivateDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable option for families and groups'**
+  String get localPrivateDetails;
+
+  /// No description provided for @routeLocalTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Transportation: {transport}'**
+  String routeLocalTransport(Object transport);
+
+  /// No description provided for @routeNoTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'No transportation selected'**
+  String get routeNoTransport;
+
+  /// No description provided for @routeExploreLocally.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore {destination} Locally'**
+  String routeExploreLocally(Object destination);
+
+  /// No description provided for @dayActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get dayActivity;
+
+  /// No description provided for @dayUnknownAttraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown attraction'**
+  String get dayUnknownAttraction;
+
+  /// No description provided for @dayRecommendedActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended activity'**
+  String get dayRecommendedActivity;
+
+  /// No description provided for @dayExploreExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend extra time exploring {place} and its surroundings at your own pace'**
+  String dayExploreExtra(Object place);
+
+  /// No description provided for @dayEasyFamilyBreaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy family-friendly exploration with frequent rest breaks'**
+  String get dayEasyFamilyBreaks;
+
+  /// No description provided for @dayRestVeryYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest day and light acclimatization suitable for a very young child'**
+  String get dayRestVeryYoung;
+
+  /// No description provided for @dayEasySightseeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy sightseeing and family-friendly exploration'**
+  String get dayEasySightseeing;
+
+  /// No description provided for @dayRestChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest, easy exploration and acclimatization suitable for children'**
+  String get dayRestChildren;
+
+  /// No description provided for @dayEverestAcclim.
+  ///
+  /// In en, this message translates to:
+  /// **'Acclimatization, rest and exploration of the Everest region'**
+  String get dayEverestAcclim;
+
+  /// No description provided for @dayNamche.
+  ///
+  /// In en, this message translates to:
+  /// **'Acclimatization and exploration around Namche Bazaar'**
+  String get dayNamche;
+
+  /// No description provided for @dayTrekPrep.
+  ///
+  /// In en, this message translates to:
+  /// **'Trekking preparation and exploration of the Everest region'**
+  String get dayTrekPrep;
+
+  /// No description provided for @dayRestReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest, acclimatization and preparation for the return journey'**
+  String get dayRestReturn;
+
+  /// No description provided for @dayFinalEverest.
+  ///
+  /// In en, this message translates to:
+  /// **'Final Everest region exploration and trek preparation'**
+  String get dayFinalEverest;
+
+  /// No description provided for @dayEverestNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore the Everest region and prepare for the next stage'**
+  String get dayEverestNext;
+
+  /// No description provided for @dayRestFamilyBreaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest, family-friendly activities and frequent breaks'**
+  String get dayRestFamilyBreaks;
+
+  /// No description provided for @dayEasyVeryYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy local exploration suitable for a very young child'**
+  String get dayEasyVeryYoung;
+
+  /// No description provided for @dayEasyRegularRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy sightseeing, family-friendly activities and regular rest breaks'**
+  String get dayEasyRegularRest;
+
+  /// No description provided for @dayRestGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest and easy local exploration suitable for the group'**
+  String get dayRestGroup;
+
+  /// No description provided for @budgetVerdictLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget Too Low'**
+  String get budgetVerdictLow;
+
+  /// No description provided for @budgetVerdictOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget Sufficient'**
+  String get budgetVerdictOk;
+
+  /// No description provided for @budgetVerdictHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget More Than Enough'**
+  String get budgetVerdictHigh;
+
+  /// No description provided for @budgetMsgLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your budget of {budget} is not enough for this trip. The estimated total is {total}. You are about {shortfall} short. Consider increasing your budget or reducing optional expenses.'**
+  String budgetMsgLow(Object budget, Object total, Object shortfall);
+
+  /// No description provided for @budgetMsgOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Your budget of {budget} is suitable for this trip (estimated {total}). You have enough for the journey and the recommended comfort level.'**
+  String budgetMsgOk(Object budget, Object total);
+
+  /// No description provided for @budgetMsgHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Your budget of {budget} exceeds the estimated {total} by about {spare}. You have significant room for upgrades or extra activities.'**
+  String budgetMsgHigh(Object budget, Object total, Object spare);
+
+  /// No description provided for @budgetMinShortfall.
+  ///
+  /// In en, this message translates to:
+  /// **'Your budget is not enough for this trip.\nYour budget: {budget}\nEstimated minimum: {minimum}\nAdditional amount needed: {shortfall}.\nIncrease your budget or adjust your trip.'**
+  String budgetMinShortfall(Object budget, Object minimum, Object shortfall);
+
+  /// No description provided for @seasonMsgMustangMonsoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Monsoon can bring rainfall, difficult road conditions and possible landslides. Travel may require extra planning.'**
+  String get seasonMsgMustangMonsoon;
+
+  /// No description provided for @seasonMsgMustangGood.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} is generally a favorable period for visiting Mustang.'**
+  String seasonMsgMustangGood(Object season);
+
+  /// No description provided for @seasonMsgMustangWinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter can bring colder temperatures and challenging conditions in higher areas. Check local conditions before travelling.'**
+  String get seasonMsgMustangWinter;
+
+  /// No description provided for @seasonMsgPokharaMonsoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain may affect outdoor activities and visibility. Plan activities with weather conditions in mind.'**
+  String get seasonMsgPokharaMonsoon;
+
+  /// No description provided for @seasonMsgPokharaOk.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} can be a good time to visit Pokhara. Check the weather before outdoor activities.'**
+  String seasonMsgPokharaOk(Object season);
+
+  /// No description provided for @seasonMsgChitwanMonsoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain can affect outdoor activities and safari conditions.'**
+  String get seasonMsgChitwanMonsoon;
+
+  /// No description provided for @seasonMsgChitwanOk.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} can be a suitable period for visiting Chitwan.'**
+  String seasonMsgChitwanOk(Object season);
+
+  /// No description provided for @seasonMsgTrekMonsoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain, clouds and trail conditions can make trekking more challenging during monsoon.'**
+  String get seasonMsgTrekMonsoon;
+
+  /// No description provided for @seasonMsgTrekGood.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} is generally a favorable trekking period. Always check current trail and weather conditions.'**
+  String seasonMsgTrekGood(Object season);
+
+  /// No description provided for @seasonMsgTrekCold.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} may bring colder conditions at higher elevations. Preparation and current weather information are important.'**
+  String seasonMsgTrekCold(Object season);
+
+  /// No description provided for @seasonMsgKathmandu.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} can be a suitable time to explore Kathmandu. Check the weather when planning outdoor activities.'**
+  String seasonMsgKathmandu(Object season);
+
+  /// No description provided for @recDaysRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{minimum}-{maximum} days'**
+  String recDaysRange(Object minimum, Object maximum);
+
+  /// No description provided for @recTripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended {time} Trip'**
+  String recTripTitle(Object time);
+
+  /// No description provided for @recDurationFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For {destination}, we recommend {time}.'**
+  String recDurationFor(Object destination, Object time);
+
+  /// No description provided for @recDurationTooShortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Duration Is Too Short'**
+  String get recDurationTooShortTitle;
+
+  /// No description provided for @recDurationExtraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You Have Extra Days'**
+  String get recDurationExtraTitle;
+
+  /// No description provided for @recDurationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended Duration'**
+  String get recDurationTitle;
+
+  /// No description provided for @recDurationShort.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {selected} day(s), but the recommended trip needs at least {minimum} days. You need approximately {shortage} more day(s).'**
+  String recDurationShort(Object selected, Object minimum, Object shortage);
+
+  /// No description provided for @recDurationLong.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {selected} day(s). The actual journey uses about {minimum} day(s), leaving {extra} extra day(s) available for other destinations.'**
+  String recDurationLong(Object selected, Object minimum, Object extra);
+
+  /// No description provided for @recDurationFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Your selected {selected}-day duration fits the recommended travel duration.'**
+  String recDurationFits(Object selected);
+
+  /// No description provided for @recRemainingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your selected duration is already close to the recommended time for {destination}.'**
+  String recRemainingNone(Object destination);
+
+  /// No description provided for @recRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'The {destination} journey uses about {minimum} day(s). You have {remaining} remaining day(s) from your {selected}-day trip. These days are not added to the {destination} itinerary. You can use them to explore other destinations in Nepal.'**
+  String recRemaining(
+    Object destination,
+    Object minimum,
+    Object remaining,
+    Object selected,
+  );
+
+  /// No description provided for @recScoreExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get recScoreExcellent;
+
+  /// No description provided for @recScoreVeryGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Good'**
+  String get recScoreVeryGood;
+
+  /// No description provided for @recScoreGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get recScoreGood;
+
+  /// No description provided for @recScoreModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get recScoreModerate;
+
+  /// No description provided for @recScoreCaution.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Caution'**
+  String get recScoreCaution;
+
+  /// No description provided for @recFactorIntl.
+  ///
+  /// In en, this message translates to:
+  /// **'The recommendation considers that international travellers may need additional attention to local transportation, acclimatization and travel conditions in Nepal.'**
+  String get recFactorIntl;
+
+  /// No description provided for @recFactorDomestic.
+  ///
+  /// In en, this message translates to:
+  /// **'The recommendation considers that domestic travellers are travelling within Nepal and may already be familiar with local travel conditions.'**
+  String get recFactorDomestic;
+
+  /// No description provided for @recFactorSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel suitability is based on the selected season and destination.'**
+  String get recFactorSeason;
+
+  /// No description provided for @recFactorRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected route and transportation are included in the trip calculation.'**
+  String get recFactorRoute;
+
+  /// No description provided for @recFactorGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'The travelling group contains {adults} adult(s) and {children} child(ren).'**
+  String recFactorGroup(Object adults, Object children);
+
+  /// No description provided for @recFactorVeryYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'The itinerary is adjusted for a very young child by prioritizing easier activities, shorter sightseeing periods and additional rest.'**
+  String get recFactorVeryYoung;
+
+  /// No description provided for @recFactorChild.
+  ///
+  /// In en, this message translates to:
+  /// **'The itinerary considers the child age by prioritizing family-friendly activities, moderate sightseeing and regular rest.'**
+  String get recFactorChild;
+
+  /// No description provided for @recFactorOlderChild.
+  ///
+  /// In en, this message translates to:
+  /// **'The itinerary considers the child age and allows a wider range of moderate sightseeing activities.'**
+  String get recFactorOlderChild;
+
+  /// No description provided for @recFactorTeen.
+  ///
+  /// In en, this message translates to:
+  /// **'The itinerary considers the teenager age and allows greater flexibility for activities and sightseeing.'**
+  String get recFactorTeen;
+
+  /// No description provided for @recFactorChildAges.
+  ///
+  /// In en, this message translates to:
+  /// **'The individual child ages considered by the recommendation are: {ages}.'**
+  String recFactorChildAges(Object ages);
+
+  /// No description provided for @recFactorAdults.
+  ///
+  /// In en, this message translates to:
+  /// **'All travellers are adults, so the itinerary can use a more flexible sightseeing schedule.'**
+  String get recFactorAdults;
+
+  /// No description provided for @recFactorSenior.
+  ///
+  /// In en, this message translates to:
+  /// **'The itinerary considers senior travellers by allowing easier activities and rest periods.'**
+  String get recFactorSenior;
+
+  /// No description provided for @recFactorGroupSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Travelling as a group can provide additional support during the journey.'**
+  String get recFactorGroupSupport;
+
+  /// No description provided for @recFactorSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo travel requires additional attention to transportation and safety.'**
+  String get recFactorSolo;
+
+  /// No description provided for @recFactorMustang.
+  ///
+  /// In en, this message translates to:
+  /// **'Mustang travel should account for changing mountain weather and road conditions.'**
+  String get recFactorMustang;
+
+  /// No description provided for @recFactorFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family travel benefits from allowing additional rest and flexible activities.'**
+  String get recFactorFamily;
+
+  /// No description provided for @recFactorMonsoonMustang.
+  ///
+  /// In en, this message translates to:
+  /// **'Monsoon conditions may affect Mustang road travel and accessibility.'**
+  String get recFactorMonsoonMustang;
+
+  /// No description provided for @recReasonIntl.
+  ///
+  /// In en, this message translates to:
+  /// **'The recommendation considers the needs of international travellers visiting Nepal, including local travel conditions and acclimatization.'**
+  String get recReasonIntl;
+
+  /// No description provided for @recReasonDomestic.
+  ///
+  /// In en, this message translates to:
+  /// **'The recommendation considers that domestic travellers are travelling within Nepal and may have greater familiarity with local travel conditions.'**
+  String get recReasonDomestic;
+
+  /// No description provided for @recReasonGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip is planned for {adults} adult(s) and {children} child(ren).'**
+  String recReasonGroup(Object adults, Object children);
+
+  /// No description provided for @recReasonVeryYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'The youngest child is {age} years old, so the itinerary prioritizes easy activities, shorter sightseeing periods and additional rest.'**
+  String recReasonVeryYoung(Object age);
+
+  /// No description provided for @recReasonYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'The youngest child is {age} years old, so the itinerary prioritizes family-friendly activities and regular rest.'**
+  String recReasonYoung(Object age);
+
+  /// No description provided for @recReasonOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'The youngest child is {age} years old, allowing a wider range of moderate sightseeing activities.'**
+  String recReasonOlder(Object age);
+
+  /// No description provided for @recReasonTeen.
+  ///
+  /// In en, this message translates to:
+  /// **'The youngest traveller under 18 is {age} years old, so the itinerary allows greater flexibility for activities.'**
+  String recReasonTeen(Object age);
+
+  /// No description provided for @recReasonChildAges.
+  ///
+  /// In en, this message translates to:
+  /// **'Individual child ages considered: {ages}.'**
+  String recReasonChildAges(Object ages);
+
+  /// No description provided for @recReasonRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'The recommended duration is calculated from your actual travel route.'**
+  String get recReasonRoute;
+
+  /// No description provided for @recReasonSeparate.
+  ///
+  /// In en, this message translates to:
+  /// **'Transportation time and destination exploration time are calculated separately.'**
+  String get recReasonSeparate;
+
+  /// No description provided for @recReasonRoundTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Your round-trip selection includes both the outbound and return journeys.'**
+  String get recReasonRoundTrip;
+
+  /// No description provided for @recReasonOneWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Your one-way selection calculates the journey to the destination without adding a return journey.'**
+  String get recReasonOneWay;
+
+  /// No description provided for @recReasonMustang.
+  ///
+  /// In en, this message translates to:
+  /// **'Mustang requires additional time to explore attractions such as Jomsom, Kagbeni and Marpha.'**
+  String get recReasonMustang;
+
+  /// No description provided for @recReasonEverest.
+  ///
+  /// In en, this message translates to:
+  /// **'Everest trips require additional time for trekking and acclimatization.'**
+  String get recReasonEverest;
+
+  /// No description provided for @recReasonFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family travel is considered with a more comfortable and flexible itinerary.'**
+  String get recReasonFamily;
+
+  /// No description provided for @recReasonNotExpanded.
+  ///
+  /// In en, this message translates to:
+  /// **'The recommendation is not expanded just because the traveller has more available days.'**
+  String get recReasonNotExpanded;
 }
 
 class _AppLocalizationsDelegate

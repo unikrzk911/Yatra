@@ -13,6 +13,18 @@ const List<String> kSupportedLanguages = ['English', 'नेपाली'];
 Locale localeForLanguage(String? language) =>
     language == 'नेपाली' ? const Locale('ne') : const Locale('en');
 
+/// Strings for code without a BuildContext (services, models).
+///
+/// Follows the app locale via [useAppLocale]; English until the app builds,
+/// which is also what unit tests see.
+AppLocalizations appL10n = lookupAppLocalizations(const Locale('en'));
+
+/// Points [appL10n] at [locale] and returns it, for `MaterialApp.locale`.
+Locale useAppLocale(Locale locale) {
+  appL10n = lookupAppLocalizations(locale);
+  return locale;
+}
+
 extension AppLocalizationsContext on BuildContext {
   /// Translated strings for the current locale: `context.l10n.someKey`.
   AppLocalizations get l10n => AppLocalizations.of(this);
@@ -47,6 +59,19 @@ extension StoredValueLabels on AppLocalizations {
     'Suitable' => suitabilitySuitable,
     'Moderately Suitable' => suitabilityModerate,
     'Less Suitable' => suitabilityLess,
+    _ => value,
+  };
+
+  String transport(String value) => switch (value) {
+    'Bus' => transportBus,
+    'Local Bus' => transportLocalBus,
+    'Flight' => transportFlight,
+    'Jeep' => transportJeep,
+    'Motorbike' => transportMotorbike,
+    'Private Vehicle' => transportPrivateVehicle,
+    'Trek' => transportTrek,
+    'Walking' => transportWalking,
+    'Taxi' => transportTaxi,
     _ => value,
   };
 

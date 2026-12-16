@@ -1,3 +1,4 @@
+import '../l10n/l10n.dart';
 import 'journey_stop_plan.dart';
 
 enum TripDirection { oneWay, roundTrip }
@@ -103,17 +104,20 @@ class TravelRoute {
   String get transportationDescription {
     // Local exploration transportation.
     if (isLocalExploration) {
-      return 'Local Transportation: $localTransportation';
+      return appL10n.routeLocalTransport(
+        appL10n.transport(localTransportation ?? ''),
+      );
     }
 
     if (segments.isEmpty) {
-      return 'No transportation selected';
+      return appL10n.routeNoTransport;
     }
 
     return segments
         .map(
           (segment) =>
-              '${segment.from} → ${segment.to} (${segment.transportation})',
+              '${segment.from} → ${segment.to} '
+              '(${appL10n.transport(segment.transportation)})',
         )
         .join(' • ');
   }
@@ -121,7 +125,7 @@ class TravelRoute {
   String get routeDescription {
     // Local exploration.
     if (isLocalExploration) {
-      return 'Explore $destination Locally';
+      return appL10n.routeExploreLocally(destination);
     }
 
     if (segments.isEmpty) {
@@ -172,7 +176,7 @@ class TravelRoute {
   String get completeRouteDescription {
     // Local exploration.
     if (isLocalExploration) {
-      return 'Explore $destination Locally';
+      return appL10n.routeExploreLocally(destination);
     }
 
     final allSegments = completeSegments;

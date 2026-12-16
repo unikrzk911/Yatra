@@ -208,19 +208,18 @@
       }
     }
   },
-  "offlineIntro": "These features are coming with the offline-sync phase. This screen is a preview of the roadmap.",
+  "offlineIntro": "Your trips keep working without internet. Open Yatra once on a connection after booking, and your bookings, itineraries and trip progress are saved on this phone.",
   "offlineComing": "Coming with Offline Sync",
   "offlineMaps": "Offline Google Maps",
   "offlineMapsHint": "Download the Google Maps area for your destination so it works without a connection during an emergency or in remote areas.",
   "offlineComingSoon": "Coming soon",
-  "offlineSavedPlans": "Saved Tour Plans",
-  "offlineSavedPlansHint": "Keep your generated itineraries readable without data — route, stops, costs and your booked itinerary status.",
   "offlineSos": "Offline SOS Data",
   "offlineSosHint": "Keep the last-known location and emergency contact cached so SOS guidance is available without a connection.",
   "offlineWorksToday": "What works today",
   "offlineWorksMaps": "Google Maps links open for legs you tap.",
   "offlineWorksView": "View in Google Maps from both itinerary review and booking details.",
   "offlineWorksRoute": "Route is generated offline, no connection needed.",
+  "offlineWorksTrips": "My Bookings, day-by-day itineraries and the trip progress bar open offline. Status changes sync when you reconnect.",
   "commonTryAgain": "Try Again",
   "bookingsLoadFailed": "Could not load your bookings. Please try again.",
   "bookingsCount": "{count, plural, =1{1 booking} other{{count} bookings}}",
@@ -873,5 +872,284 @@
   "offlineMapsStep2": "In Google Maps, tap your profile picture → Offline maps → Select your own map.",
   "offlineMapsStep3": "Move the blue box to cover where you will travel, then tap Download.",
   "offlineMapsStep4": "Saved maps expire after about a year; Google Maps updates them on Wi-Fi.",
-  "offlineMapsOpenFailed": "Could not open Google Maps. Install or update it from the Play Store."
+  "offlineMapsOpenFailed": "Could not open Google Maps. Install or update it from the Play Store.",
+  "sosConfirmTitle": "Send Emergency SOS?",
+  "sosConfirmBody": "Your current location and emergency message will be prepared for your emergency contact.",
+  "sosSend": "Send SOS",
+  "bookingCancelRequest": "Cancel Booking Request",
+  "commonCall": "Call",
+  "mapsOpenFailed": "Unable to open Google Maps on this device.",
+  "mapsOfflineTitle": "Map & Offline Access",
+  "mapsOfflineBody": "Yatra uses Google Maps for navigation. If you may travel without internet, download the required area in Google Maps before your trip for offline use.",
+  "mapsOpen": "Open Google Maps",
+  "transportBus": "Bus",
+  "transportLocalBus": "Local Bus",
+  "transportFlight": "Flight",
+  "transportJeep": "Jeep",
+  "transportMotorbike": "Motorbike",
+  "transportPrivateVehicle": "Private Vehicle",
+  "transportTrek": "Trek",
+  "transportWalking": "Walking",
+  "transportTaxi": "Taxi",
+  "localWalkingDesc": "Explore nearby attractions on foot",
+  "localWalkingDetails": "Best for short distances and walking-friendly areas",
+  "localBusDesc": "Use local public bus services",
+  "localBusDetails": "Budget-friendly option for longer local journeys",
+  "localTaxiDesc": "Travel between attractions by taxi",
+  "localTaxiDetails": "Convenient and flexible for local sightseeing",
+  "localMotorbikeDesc": "Explore locally by motorbike",
+  "localMotorbikeDetails": "Suitable for experienced riders",
+  "localPrivateDesc": "Travel in a private car or vehicle",
+  "localPrivateDetails": "Comfortable option for families and groups",
+  "routeLocalTransport": "Local Transportation: {transport}",
+  "@routeLocalTransport": {
+    "placeholders": {
+      "transport": {}
+    }
+  },
+  "routeNoTransport": "No transportation selected",
+  "routeExploreLocally": "Explore {destination} Locally",
+  "@routeExploreLocally": {
+    "placeholders": {
+      "destination": {}
+    }
+  },
+  "dayActivity": "Activity",
+  "dayUnknownAttraction": "Unknown attraction",
+  "dayRecommendedActivity": "Recommended activity",
+  "dayExploreExtra": "Spend extra time exploring {place} and its surroundings at your own pace",
+  "@dayExploreExtra": {
+    "placeholders": {
+      "place": {}
+    }
+  },
+  "dayEasyFamilyBreaks": "Easy family-friendly exploration with frequent rest breaks",
+  "dayRestVeryYoung": "Rest day and light acclimatization suitable for a very young child",
+  "dayEasySightseeing": "Easy sightseeing and family-friendly exploration",
+  "dayRestChildren": "Rest, easy exploration and acclimatization suitable for children",
+  "dayEverestAcclim": "Acclimatization, rest and exploration of the Everest region",
+  "dayNamche": "Acclimatization and exploration around Namche Bazaar",
+  "dayTrekPrep": "Trekking preparation and exploration of the Everest region",
+  "dayRestReturn": "Rest, acclimatization and preparation for the return journey",
+  "dayFinalEverest": "Final Everest region exploration and trek preparation",
+  "dayEverestNext": "Explore the Everest region and prepare for the next stage",
+  "dayRestFamilyBreaks": "Rest, family-friendly activities and frequent breaks",
+  "dayEasyVeryYoung": "Easy local exploration suitable for a very young child",
+  "dayEasyRegularRest": "Easy sightseeing, family-friendly activities and regular rest breaks",
+  "dayRestGroup": "Rest and easy local exploration suitable for the group",
+  "budgetVerdictLow": "Budget Too Low",
+  "budgetVerdictOk": "Budget Sufficient",
+  "budgetVerdictHigh": "Budget More Than Enough",
+  "budgetMsgLow": "Your budget of {budget} is not enough for this trip. The estimated total is {total}. You are about {shortfall} short. Consider increasing your budget or reducing optional expenses.",
+  "@budgetMsgLow": {
+    "placeholders": {
+      "budget": {},
+      "total": {},
+      "shortfall": {}
+    }
+  },
+  "budgetMsgOk": "Your budget of {budget} is suitable for this trip (estimated {total}). You have enough for the journey and the recommended comfort level.",
+  "@budgetMsgOk": {
+    "placeholders": {
+      "budget": {},
+      "total": {}
+    }
+  },
+  "budgetMsgHigh": "Your budget of {budget} exceeds the estimated {total} by about {spare}. You have significant room for upgrades or extra activities.",
+  "@budgetMsgHigh": {
+    "placeholders": {
+      "budget": {},
+      "total": {},
+      "spare": {}
+    }
+  },
+  "budgetMinShortfall": "Your budget is not enough for this trip.\nYour budget: {budget}\nEstimated minimum: {minimum}\nAdditional amount needed: {shortfall}.\nIncrease your budget or adjust your trip.",
+  "@budgetMinShortfall": {
+    "placeholders": {
+      "budget": {},
+      "minimum": {},
+      "shortfall": {}
+    }
+  },
+  "seasonMsgMustangMonsoon": "Monsoon can bring rainfall, difficult road conditions and possible landslides. Travel may require extra planning.",
+  "seasonMsgMustangGood": "{season} is generally a favorable period for visiting Mustang.",
+  "@seasonMsgMustangGood": {
+    "placeholders": {
+      "season": {}
+    }
+  },
+  "seasonMsgMustangWinter": "Winter can bring colder temperatures and challenging conditions in higher areas. Check local conditions before travelling.",
+  "seasonMsgPokharaMonsoon": "Rain may affect outdoor activities and visibility. Plan activities with weather conditions in mind.",
+  "seasonMsgPokharaOk": "{season} can be a good time to visit Pokhara. Check the weather before outdoor activities.",
+  "@seasonMsgPokharaOk": {
+    "placeholders": {
+      "season": {}
+    }
+  },
+  "seasonMsgChitwanMonsoon": "Rain can affect outdoor activities and safari conditions.",
+  "seasonMsgChitwanOk": "{season} can be a suitable period for visiting Chitwan.",
+  "@seasonMsgChitwanOk": {
+    "placeholders": {
+      "season": {}
+    }
+  },
+  "seasonMsgTrekMonsoon": "Rain, clouds and trail conditions can make trekking more challenging during monsoon.",
+  "seasonMsgTrekGood": "{season} is generally a favorable trekking period. Always check current trail and weather conditions.",
+  "@seasonMsgTrekGood": {
+    "placeholders": {
+      "season": {}
+    }
+  },
+  "seasonMsgTrekCold": "{season} may bring colder conditions at higher elevations. Preparation and current weather information are important.",
+  "@seasonMsgTrekCold": {
+    "placeholders": {
+      "season": {}
+    }
+  },
+  "seasonMsgKathmandu": "{season} can be a suitable time to explore Kathmandu. Check the weather when planning outdoor activities.",
+  "@seasonMsgKathmandu": {
+    "placeholders": {
+      "season": {}
+    }
+  },
+  "recDaysRange": "{minimum}-{maximum} days",
+  "@recDaysRange": {
+    "placeholders": {
+      "minimum": {},
+      "maximum": {}
+    }
+  },
+  "recTripTitle": "Recommended {time} Trip",
+  "@recTripTitle": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "recDurationFor": "For {destination}, we recommend {time}.",
+  "@recDurationFor": {
+    "placeholders": {
+      "destination": {},
+      "time": {}
+    }
+  },
+  "recDurationTooShortTitle": "Trip Duration Is Too Short",
+  "recDurationExtraTitle": "You Have Extra Days",
+  "recDurationTitle": "Recommended Duration",
+  "recDurationShort": "You have {selected} day(s), but the recommended trip needs at least {minimum} days. You need approximately {shortage} more day(s).",
+  "@recDurationShort": {
+    "placeholders": {
+      "selected": {},
+      "minimum": {},
+      "shortage": {}
+    }
+  },
+  "recDurationLong": "You have {selected} day(s). The actual journey uses about {minimum} day(s), leaving {extra} extra day(s) available for other destinations.",
+  "@recDurationLong": {
+    "placeholders": {
+      "selected": {},
+      "minimum": {},
+      "extra": {}
+    }
+  },
+  "recDurationFits": "Your selected {selected}-day duration fits the recommended travel duration.",
+  "@recDurationFits": {
+    "placeholders": {
+      "selected": {}
+    }
+  },
+  "recRemainingNone": "Your selected duration is already close to the recommended time for {destination}.",
+  "@recRemainingNone": {
+    "placeholders": {
+      "destination": {}
+    }
+  },
+  "recRemaining": "The {destination} journey uses about {minimum} day(s). You have {remaining} remaining day(s) from your {selected}-day trip. These days are not added to the {destination} itinerary. You can use them to explore other destinations in Nepal.",
+  "@recRemaining": {
+    "placeholders": {
+      "destination": {},
+      "minimum": {},
+      "remaining": {},
+      "selected": {}
+    }
+  },
+  "recScoreExcellent": "Excellent",
+  "recScoreVeryGood": "Very Good",
+  "recScoreGood": "Good",
+  "recScoreModerate": "Moderate",
+  "recScoreCaution": "Needs Caution",
+  "recFactorIntl": "The recommendation considers that international travellers may need additional attention to local transportation, acclimatization and travel conditions in Nepal.",
+  "recFactorDomestic": "The recommendation considers that domestic travellers are travelling within Nepal and may already be familiar with local travel conditions.",
+  "recFactorSeason": "Travel suitability is based on the selected season and destination.",
+  "recFactorRoute": "The selected route and transportation are included in the trip calculation.",
+  "recFactorGroup": "The travelling group contains {adults} adult(s) and {children} child(ren).",
+  "@recFactorGroup": {
+    "placeholders": {
+      "adults": {},
+      "children": {}
+    }
+  },
+  "recFactorVeryYoung": "The itinerary is adjusted for a very young child by prioritizing easier activities, shorter sightseeing periods and additional rest.",
+  "recFactorChild": "The itinerary considers the child age by prioritizing family-friendly activities, moderate sightseeing and regular rest.",
+  "recFactorOlderChild": "The itinerary considers the child age and allows a wider range of moderate sightseeing activities.",
+  "recFactorTeen": "The itinerary considers the teenager age and allows greater flexibility for activities and sightseeing.",
+  "recFactorChildAges": "The individual child ages considered by the recommendation are: {ages}.",
+  "@recFactorChildAges": {
+    "placeholders": {
+      "ages": {}
+    }
+  },
+  "recFactorAdults": "All travellers are adults, so the itinerary can use a more flexible sightseeing schedule.",
+  "recFactorSenior": "The itinerary considers senior travellers by allowing easier activities and rest periods.",
+  "recFactorGroupSupport": "Travelling as a group can provide additional support during the journey.",
+  "recFactorSolo": "Solo travel requires additional attention to transportation and safety.",
+  "recFactorMustang": "Mustang travel should account for changing mountain weather and road conditions.",
+  "recFactorFamily": "Family travel benefits from allowing additional rest and flexible activities.",
+  "recFactorMonsoonMustang": "Monsoon conditions may affect Mustang road travel and accessibility.",
+  "recReasonIntl": "The recommendation considers the needs of international travellers visiting Nepal, including local travel conditions and acclimatization.",
+  "recReasonDomestic": "The recommendation considers that domestic travellers are travelling within Nepal and may have greater familiarity with local travel conditions.",
+  "recReasonGroup": "The trip is planned for {adults} adult(s) and {children} child(ren).",
+  "@recReasonGroup": {
+    "placeholders": {
+      "adults": {},
+      "children": {}
+    }
+  },
+  "recReasonVeryYoung": "The youngest child is {age} years old, so the itinerary prioritizes easy activities, shorter sightseeing periods and additional rest.",
+  "@recReasonVeryYoung": {
+    "placeholders": {
+      "age": {}
+    }
+  },
+  "recReasonYoung": "The youngest child is {age} years old, so the itinerary prioritizes family-friendly activities and regular rest.",
+  "@recReasonYoung": {
+    "placeholders": {
+      "age": {}
+    }
+  },
+  "recReasonOlder": "The youngest child is {age} years old, allowing a wider range of moderate sightseeing activities.",
+  "@recReasonOlder": {
+    "placeholders": {
+      "age": {}
+    }
+  },
+  "recReasonTeen": "The youngest traveller under 18 is {age} years old, so the itinerary allows greater flexibility for activities.",
+  "@recReasonTeen": {
+    "placeholders": {
+      "age": {}
+    }
+  },
+  "recReasonChildAges": "Individual child ages considered: {ages}.",
+  "@recReasonChildAges": {
+    "placeholders": {
+      "ages": {}
+    }
+  },
+  "recReasonRoute": "The recommended duration is calculated from your actual travel route.",
+  "recReasonSeparate": "Transportation time and destination exploration time are calculated separately.",
+  "recReasonRoundTrip": "Your round-trip selection includes both the outbound and return journeys.",
+  "recReasonOneWay": "Your one-way selection calculates the journey to the destination without adding a return journey.",
+  "recReasonMustang": "Mustang requires additional time to explore attractions such as Jomsom, Kagbeni and Marpha.",
+  "recReasonEverest": "Everest trips require additional time for trekking and acclimatization.",
+  "recReasonFamily": "Family travel is considered with a more comfortable and flexible itinerary.",
+  "recReasonNotExpanded": "The recommendation is not expanded just because the traveller has more available days."
 }

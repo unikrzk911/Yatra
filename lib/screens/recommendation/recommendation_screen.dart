@@ -1496,7 +1496,10 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                   if (transportation != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
-                      child: Text(transportation, style: textTheme.bodySmall),
+                      child: Text(
+                        context.l10n.transport(transportation),
+                        style: textTheme.bodySmall,
+                      ),
                     ),
 
                   const SizedBox(height: AppSpacing.sm),

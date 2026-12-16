@@ -209,7 +209,9 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
                     ),
                     YatraInfoRow(
                       label: context.l10n.commonTripType,
-                      value: widget.route.tripDirectionDescription,
+                      value: widget.route.isRoundTrip
+                          ? context.l10n.boardRoundTrip
+                          : context.l10n.boardOneWay,
                     ),
                     YatraInfoRow(
                       label: context.l10n.commonDuration,

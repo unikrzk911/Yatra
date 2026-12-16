@@ -122,36 +122,36 @@ class _BoardingScreenState extends State<BoardingScreen> {
   // LOCAL TRANSPORTATION
   // ============================================================
 
-  static const List<_LocalTransportationOption> localTransportationOptions = [
+  static List<_LocalTransportationOption> get localTransportationOptions => [
     _LocalTransportationOption(
       name: 'Walking',
       icon: Icons.directions_walk,
-      description: 'Explore nearby attractions on foot',
-      details: 'Best for short distances and walking-friendly areas',
+      description: appL10n.localWalkingDesc,
+      details: appL10n.localWalkingDetails,
     ),
     _LocalTransportationOption(
       name: 'Local Bus',
       icon: Icons.directions_bus,
-      description: 'Use local public bus services',
-      details: 'Budget-friendly option for longer local journeys',
+      description: appL10n.localBusDesc,
+      details: appL10n.localBusDetails,
     ),
     _LocalTransportationOption(
       name: 'Taxi',
       icon: Icons.local_taxi,
-      description: 'Travel between attractions by taxi',
-      details: 'Convenient and flexible for local sightseeing',
+      description: appL10n.localTaxiDesc,
+      details: appL10n.localTaxiDetails,
     ),
     _LocalTransportationOption(
       name: 'Motorbike',
       icon: Icons.two_wheeler,
-      description: 'Explore locally by motorbike',
-      details: 'Suitable for experienced riders',
+      description: appL10n.localMotorbikeDesc,
+      details: appL10n.localMotorbikeDetails,
     ),
     _LocalTransportationOption(
       name: 'Private Vehicle',
       icon: Icons.directions_car,
-      description: 'Travel in a private car or vehicle',
-      details: 'Comfortable option for families and groups',
+      description: appL10n.localPrivateDesc,
+      details: appL10n.localPrivateDetails,
     ),
   ];
 
@@ -1432,7 +1432,10 @@ class _BoardingScreenState extends State<BoardingScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(option.name, style: AppType.bodyEmphasis),
+                  Text(
+                    context.l10n.transport(option.name),
+                    style: AppType.bodyEmphasis,
+                  ),
                   if (rt.requiresTransfer && rt.transferNote != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
@@ -1465,7 +1468,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              option.name,
+              context.l10n.transport(option.name),
               style: AppType.bodyEmphasis,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -1554,7 +1557,7 @@ class _BoardingScreenState extends State<BoardingScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                option.name,
+                                context.l10n.transport(option.name),
                                 style: selected
                                     ? textTheme.titleMedium?.copyWith(
                                         color: AppColors.primary,

@@ -1,3 +1,4 @@
+import '../l10n/l10n.dart';
 import 'place_model.dart';
 
 /// Represents one day in the recommended itinerary.
@@ -103,10 +104,10 @@ class DayPlanItem {
     }
 
     if (type == DayPlanItemType.activity) {
-      return activity ?? 'Activity';
+      return activity ?? appL10n.dayActivity;
     }
 
-    return place?.name ?? 'Unknown attraction';
+    return place?.name ?? appL10n.dayUnknownAttraction;
   }
 
   /// Text displayed below the title in RecommendationScreen.
@@ -116,7 +117,7 @@ class DayPlanItem {
     }
 
     if (type == DayPlanItemType.activity) {
-      return 'Recommended activity';
+      return appL10n.dayRecommendedActivity;
     }
 
     if (place == null) {

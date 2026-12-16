@@ -1,3 +1,4 @@
+import '../l10n/l10n.dart';
 import '../models/journey_stop_plan.dart';
 import '../models/place_model.dart';
 import '../models/travel_route_model.dart';
@@ -288,7 +289,7 @@ class RecommendationService {
 
     final int maximumDays = minimumDays + 1;
 
-    final String recommendedTime = '$minimumDays-$maximumDays days';
+    final String recommendedTime = appL10n.recDaysRange(minimumDays, maximumDays);
 
     // ==========================================================
     // 5. DAY-BY-DAY PLAN
@@ -334,7 +335,7 @@ class RecommendationService {
     // 8. GENERAL RECOMMENDATION
     // ==========================================================
 
-    final String title = 'Recommended $recommendedTime Trip';
+    final String title = appL10n.recTripTitle(recommendedTime);
 
     final String summary = _buildSummary(
       destination: route.destination,
@@ -421,8 +422,7 @@ class RecommendationService {
     final bool durationIsTooLong = duration > maximumDays;
 
     final String recommendedDurationMessage =
-        'For ${route.destination}, we recommend '
-        '$recommendedTime.';
+        appL10n.recDurationFor(route.destination, recommendedTime);
 
     final String durationMessage = _buildDurationMessage(
       selectedDuration: duration,
@@ -431,10 +431,10 @@ class RecommendationService {
     );
 
     final String recommendedDurationTitle = durationIsTooShort
-        ? 'Trip Duration Is Too Short'
+        ? appL10n.recDurationTooShortTitle
         : durationIsTooLong
-        ? 'You Have Extra Days'
-        : 'Recommended Duration';
+        ? appL10n.recDurationExtraTitle
+        : appL10n.recDurationTitle;
 
     // ==========================================================
     // 12. REMAINING DAYS
@@ -1097,9 +1097,7 @@ class RecommendationService {
         } else {
           items.add(
             DayPlanItem.activity(
-              activity:
-                  'Spend extra time exploring ${plan.location} and its '
-                  'surroundings at your own pace',
+              activity: appL10n.dayExploreExtra(plan.location),
             ),
           );
         }
@@ -1226,16 +1224,16 @@ class RecommendationService {
         if (hasVeryYoungChild) {
           if (i.isEven) {
             items.add(
-              const DayPlanItem.activity(
+              DayPlanItem.activity(
                 activity:
-                    'Easy family-friendly exploration with frequent rest breaks',
+                    appL10n.dayEasyFamilyBreaks,
               ),
             );
           } else {
             items.add(
-              const DayPlanItem.activity(
+              DayPlanItem.activity(
                 activity:
-                    'Rest day and light acclimatization suitable for a very young child',
+                    appL10n.dayRestVeryYoung,
               ),
             );
           }
@@ -1255,16 +1253,16 @@ class RecommendationService {
               items.add(DayPlanItem.attraction(place: places[i]));
             } else {
               items.add(
-                const DayPlanItem.activity(
-                  activity: 'Easy sightseeing and family-friendly exploration',
+                DayPlanItem.activity(
+                  activity: appL10n.dayEasySightseeing,
                 ),
               );
             }
           } else {
             items.add(
-              const DayPlanItem.activity(
+              DayPlanItem.activity(
                 activity:
-                    'Rest, easy exploration and acclimatization suitable for children',
+                    appL10n.dayRestChildren,
               ),
             );
           }
@@ -1283,9 +1281,9 @@ class RecommendationService {
             items.add(DayPlanItem.attraction(place: places[i]));
           } else {
             items.add(
-              const DayPlanItem.activity(
+              DayPlanItem.activity(
                 activity:
-                    'Acclimatization, rest and exploration of the Everest region',
+                    appL10n.dayEverestAcclim,
               ),
             );
           }
@@ -1305,45 +1303,45 @@ class RecommendationService {
           switch (i) {
             case 2:
               items.add(
-                const DayPlanItem.activity(
+                DayPlanItem.activity(
                   activity:
-                      'Acclimatization and exploration around Namche Bazaar',
+                      appL10n.dayNamche,
                 ),
               );
               break;
 
             case 3:
               items.add(
-                const DayPlanItem.activity(
+                DayPlanItem.activity(
                   activity:
-                      'Trekking preparation and exploration of the Everest region',
+                      appL10n.dayTrekPrep,
                 ),
               );
               break;
 
             case 4:
               items.add(
-                const DayPlanItem.activity(
+                DayPlanItem.activity(
                   activity:
-                      'Rest, acclimatization and preparation for the return journey',
+                      appL10n.dayRestReturn,
                 ),
               );
               break;
 
             case 5:
               items.add(
-                const DayPlanItem.activity(
+                DayPlanItem.activity(
                   activity:
-                      'Final Everest region exploration and trek preparation',
+                      appL10n.dayFinalEverest,
                 ),
               );
               break;
 
             default:
               items.add(
-                const DayPlanItem.activity(
+                DayPlanItem.activity(
                   activity:
-                      'Explore the Everest region and prepare for the next stage',
+                      appL10n.dayEverestNext,
                 ),
               );
           }
@@ -1398,10 +1396,10 @@ class RecommendationService {
           plans.add(
             DayPlan(
               day: startingDay + i,
-              items: const [
+              items: [
                 DayPlanItem.activity(
                   activity:
-                      'Rest, family-friendly activities and frequent breaks',
+                      appL10n.dayRestFamilyBreaks,
                 ),
               ],
             ),
@@ -1410,10 +1408,10 @@ class RecommendationService {
           plans.add(
             DayPlan(
               day: startingDay + i,
-              items: const [
+              items: [
                 DayPlanItem.activity(
                   activity:
-                      'Easy local exploration suitable for a very young child',
+                      appL10n.dayEasyVeryYoung,
                 ),
               ],
             ),
@@ -1434,10 +1432,10 @@ class RecommendationService {
           plans.add(
             DayPlan(
               day: startingDay + i,
-              items: const [
+              items: [
                 DayPlanItem.activity(
                   activity:
-                      'Easy sightseeing, family-friendly activities and regular rest breaks',
+                      appL10n.dayEasyRegularRest,
                 ),
               ],
             ),
@@ -1457,10 +1455,10 @@ class RecommendationService {
         plans.add(
           DayPlan(
             day: startingDay + i,
-            items: const [
+            items: [
               DayPlanItem.activity(
                 activity:
-                    'Rest and easy local exploration suitable for the group',
+                    appL10n.dayRestGroup,
               ),
             ],
           ),
@@ -1693,22 +1691,22 @@ class RecommendationService {
 
   static String _getOverallSuitability(int score) {
     if (score >= 90) {
-      return 'Excellent';
+      return appL10n.recScoreExcellent;
     }
 
     if (score >= 80) {
-      return 'Very Good';
+      return appL10n.recScoreVeryGood;
     }
 
     if (score >= 70) {
-      return 'Good';
+      return appL10n.recScoreGood;
     }
 
     if (score >= 60) {
-      return 'Moderate';
+      return appL10n.recScoreModerate;
     }
 
-    return 'Needs Caution';
+    return appL10n.recScoreCaution;
   }
 
   // ============================================================
@@ -1736,20 +1734,20 @@ class RecommendationService {
 
     if (touristTypeLower.contains('international')) {
       factors.add(
-        'The recommendation considers that international travellers may need additional attention to local transportation, acclimatization and travel conditions in Nepal.',
+        appL10n.recFactorIntl,
       );
     } else if (touristTypeLower.contains('domestic')) {
       factors.add(
-        'The recommendation considers that domestic travellers are travelling within Nepal and may already be familiar with local travel conditions.',
+        appL10n.recFactorDomestic,
       );
     }
 
     factors.add(
-      'Travel suitability is based on the selected season and destination.',
+      appL10n.recFactorSeason,
     );
 
     factors.add(
-      'The selected route and transportation are included in the trip calculation.',
+      appL10n.recFactorRoute,
     );
 
     // ----------------------------------------------------------
@@ -1757,7 +1755,7 @@ class RecommendationService {
     // ----------------------------------------------------------
 
     factors.add(
-      'The travelling group contains $adultCount adult(s) and $childCount child(ren).',
+      appL10n.recFactorGroup(adultCount, childCount),
     );
 
     // ----------------------------------------------------------
@@ -1775,34 +1773,34 @@ class RecommendationService {
 
       if (youngestChild <= 4) {
         factors.add(
-          'The itinerary is adjusted for a very young child by prioritizing easier activities, shorter sightseeing periods and additional rest.',
+          appL10n.recFactorVeryYoung,
         );
       } else if (youngestChild <= 8) {
         factors.add(
-          'The itinerary considers the child age by prioritizing family-friendly activities, moderate sightseeing and regular rest.',
+          appL10n.recFactorChild,
         );
       } else if (youngestChild <= 12) {
         factors.add(
-          'The itinerary considers the child age and allows a wider range of moderate sightseeing activities.',
+          appL10n.recFactorOlderChild,
         );
       } else {
         factors.add(
-          'The itinerary considers the teenager age and allows greater flexibility for activities and sightseeing.',
+          appL10n.recFactorTeen,
         );
       }
 
       factors.add(
-        'The individual child ages considered by the recommendation are: ${childAges.join(', ')}.',
+        appL10n.recFactorChildAges(childAges.join(', ')),
       );
     } else if (adultCount > 0 && childCount == 0) {
       factors.add(
-        'All travellers are adults, so the itinerary can use a more flexible sightseeing schedule.',
+        appL10n.recFactorAdults,
       );
     }
 
     if (ages.any((age) => age >= 60)) {
       factors.add(
-        'The itinerary considers senior travellers by allowing easier activities and rest periods.',
+        appL10n.recFactorSenior,
       );
     }
 
@@ -1812,11 +1810,11 @@ class RecommendationService {
 
     if (groupSize > 1) {
       factors.add(
-        'Travelling as a group can provide additional support during the journey.',
+        appL10n.recFactorGroupSupport,
       );
     } else {
       factors.add(
-        'Solo travel requires additional attention to transportation and safety.',
+        appL10n.recFactorSolo,
       );
     }
 
@@ -1826,7 +1824,7 @@ class RecommendationService {
 
     if (destination.toLowerCase().contains('mustang')) {
       factors.add(
-        'Mustang travel should account for changing mountain weather and road conditions.',
+        appL10n.recFactorMustang,
       );
     }
 
@@ -1836,7 +1834,7 @@ class RecommendationService {
 
     if (travelType.toLowerCase().contains('family')) {
       factors.add(
-        'Family travel benefits from allowing additional rest and flexible activities.',
+        appL10n.recFactorFamily,
       );
     }
 
@@ -1847,7 +1845,7 @@ class RecommendationService {
     if (season.toLowerCase().contains('monsoon') &&
         destination.toLowerCase().contains('mustang')) {
       factors.add(
-        'Monsoon conditions may affect Mustang road travel and accessibility.',
+        appL10n.recFactorMonsoonMustang,
       );
     }
 
@@ -1873,24 +1871,16 @@ class RecommendationService {
     if (selectedDuration < minimumDays) {
       final int shortage = minimumDays - selectedDuration;
 
-      return 'You have $selectedDuration day(s), '
-          'but the recommended trip needs at least '
-          '$minimumDays days. '
-          'You need approximately $shortage more day(s).';
+      return appL10n.recDurationShort(selectedDuration, minimumDays, shortage);
     }
 
     if (selectedDuration > maximumDays) {
       final int extra = selectedDuration - minimumDays;
 
-      return 'You have $selectedDuration day(s). '
-          'The actual journey uses about '
-          '$minimumDays day(s), leaving '
-          '$extra extra day(s) available for '
-          'other destinations.';
+      return appL10n.recDurationLong(selectedDuration, minimumDays, extra);
     }
 
-    return 'Your selected $selectedDuration-day duration '
-        'fits the recommended travel duration.';
+    return appL10n.recDurationFits(selectedDuration);
   }
 
   // ============================================================
@@ -1904,16 +1894,15 @@ class RecommendationService {
     required String destination,
   }) {
     if (remainingDays <= 0) {
-      return 'Your selected duration is already close to '
-          'the recommended time for $destination.';
+      return appL10n.recRemainingNone(destination);
     }
 
-    return 'The $destination journey uses about '
-        '$minimumDays day(s). You have $remainingDays '
-        'remaining day(s) from your $selectedDuration-day '
-        'trip. These days are not added to the $destination '
-        'itinerary. You can use them to explore other '
-        'destinations in Nepal.';
+    return appL10n.recRemaining(
+      destination,
+      minimumDays,
+      remainingDays,
+      selectedDuration,
+    );
   }
 
   // ============================================================
@@ -1979,11 +1968,11 @@ class RecommendationService {
 
     if (touristTypeLower.contains('international')) {
       reasons.add(
-        'The recommendation considers the needs of international travellers visiting Nepal, including local travel conditions and acclimatization.',
+        appL10n.recReasonIntl,
       );
     } else if (touristTypeLower.contains('domestic')) {
       reasons.add(
-        'The recommendation considers that domestic travellers are travelling within Nepal and may have greater familiarity with local travel conditions.',
+        appL10n.recReasonDomestic,
       );
     }
 
@@ -1992,7 +1981,7 @@ class RecommendationService {
     // ----------------------------------------------------------
 
     reasons.add(
-      'The trip is planned for $adultCount adult(s) and $childCount child(ren).',
+      appL10n.recReasonGroup(adultCount, childCount),
     );
 
     // ----------------------------------------------------------
@@ -2004,31 +1993,31 @@ class RecommendationService {
 
       if (youngestChild <= 4) {
         reasons.add(
-          'The youngest child is $youngestChild years old, so the itinerary prioritizes easy activities, shorter sightseeing periods and additional rest.',
+          appL10n.recReasonVeryYoung(youngestChild),
         );
       } else if (youngestChild <= 8) {
         reasons.add(
-          'The youngest child is $youngestChild years old, so the itinerary prioritizes family-friendly activities and regular rest.',
+          appL10n.recReasonYoung(youngestChild),
         );
       } else if (youngestChild <= 12) {
         reasons.add(
-          'The youngest child is $youngestChild years old, allowing a wider range of moderate sightseeing activities.',
+          appL10n.recReasonOlder(youngestChild),
         );
       } else {
         reasons.add(
-          'The youngest traveller under 18 is $youngestChild years old, so the itinerary allows greater flexibility for activities.',
+          appL10n.recReasonTeen(youngestChild),
         );
       }
 
-      reasons.add('Individual child ages considered: ${childAges.join(', ')}.');
+      reasons.add(appL10n.recReasonChildAges(childAges.join(', ')));
     }
 
     reasons.add(
-      'The recommended duration is calculated from your actual travel route.',
+      appL10n.recReasonRoute,
     );
 
     reasons.add(
-      'Transportation time and destination exploration time are calculated separately.',
+      appL10n.recReasonSeparate,
     );
 
     // ----------------------------------------------------------
@@ -2037,11 +2026,11 @@ class RecommendationService {
 
     if (route.isRoundTrip) {
       reasons.add(
-        'Your round-trip selection includes both the outbound and return journeys.',
+        appL10n.recReasonRoundTrip,
       );
     } else {
       reasons.add(
-        'Your one-way selection calculates the journey to the destination without adding a return journey.',
+        appL10n.recReasonOneWay,
       );
     }
 
@@ -2051,7 +2040,7 @@ class RecommendationService {
 
     if (destination.toLowerCase().contains('mustang')) {
       reasons.add(
-        'Mustang requires additional time to explore attractions such as Jomsom, Kagbeni and Marpha.',
+        appL10n.recReasonMustang,
       );
     }
 
@@ -2061,7 +2050,7 @@ class RecommendationService {
 
     if (destination.toLowerCase().contains('everest')) {
       reasons.add(
-        'Everest trips require additional time for trekking and acclimatization.',
+        appL10n.recReasonEverest,
       );
     }
 
@@ -2071,12 +2060,12 @@ class RecommendationService {
 
     if (travelType.toLowerCase().contains('family')) {
       reasons.add(
-        'Family travel is considered with a more comfortable and flexible itinerary.',
+        appL10n.recReasonFamily,
       );
     }
 
     reasons.add(
-      'The recommendation is not expanded just because the traveller has more available days.',
+      appL10n.recReasonNotExpanded,
     );
 
     return reasons;
